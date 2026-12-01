@@ -49,6 +49,13 @@ export class ElevenLabsService {
       return;
     }
 
+    if (!environment.elevenLabsAgentId.trim()) {
+      this.error.set(
+        'Asystent głosowy nie jest skonfigurowany. Uzupełnij AGENT_ID w frontend/.env i uruchom frontend ponownie.'
+      );
+      return;
+    }
+
     this.starting = true;
     this.cancelStart = false;
     this.status.set('connecting');

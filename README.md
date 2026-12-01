@@ -33,27 +33,69 @@ Wszystkie propozycje pochodzą z prawdziwych, aktualnych źródeł (każde wydar
 
 ## 4. Jak uruchomić projekt
 
-### Wymagania wstępne
-* [np. Node.js 20+, Python 3.11+ / Docker]
+### Wymagania i konfiguracja
 
-### Konfiguracja zmiennych środowiskowych
-Skopiuj plik `.env.example` do `.env` i uzupełnij wymagane klucze (m.in. ElevenLabs):
+Użyj Node.js 22.x, co najmniej 22.22 (zależność SDK `machina` w obecnym lockfile
+wymaga `>=22.22`), oraz npm. Trasowanie wymaga działającego OpenTripPlanner;
+konfiguracja Dockera, GTFS i grafu jest opisana w `server/README.md`.
+
+Przy pierwszej instalacji utwórz `server/.env` na podstawie `server/.env.example`.
+Nie nadpisuj istniejącego `.env`. Dla struktury tego repozytorium ustaw:
+
+```dotenv
+API_HOST=127.0.0.1
+API_PORT=3000
+EVENTS_FILE=../scraper/data/events.json
+OTP_URL=http://localhost:8080/otp/gtfs/v1
+```
+
+`server/data/events.json` w przesłanej wersji jest pusty. Właściwy plik ze scrapera
+znajduje się w `scraper/data/events.json`. Backend wczytuje go podczas startu;
+po aktualizacji danych uruchom backend ponownie. Nie podmieniaj go na fikcyjne dane demo.
+
+Opcjonalnie utwórz `frontend/.env` na podstawie `frontend/.env.example` i ustaw
+publiczny `AGENT_ID` dla ElevenLabs oraz `APP_NAME`. Bez `AGENT_ID` działa formularz
+planera i połączenie z backendem; niedostępna jest rozmowa głosowa.
+Klucza API ElevenLabs nie umieszczaj we frontendzie.
+
+### Backend i frontend
+
+Polecenia poniżej wykonuj z katalogu głównego repozytorium.
+
+Terminal 1 (uruchamia API; OTP musi działać oddzielnie):
+
 ```bash
-cp .env.example .env
+npm --prefix server ci
+npm --prefix server start
 ```
 
-### Uruchomienie lokalne
+Terminal 2:
+
 ```bash
-# Backend
-[komenda uruchomienia backendu]
-
-# Frontend
-[komenda uruchomienia frontendu]
+npm --prefix frontend ci
+npm --prefix frontend start
 ```
 
-# Scraper
+Otwórz `http://localhost:4200`. Nie wpisuj adresu backendu w konfiguracji przeglądarki:
+frontend wywołuje `POST /api/plan`, a proxy Angulara kieruje to samo żądanie do
+`http://127.0.0.1:3000/api/plan`. Prefiks `/api` pozostaje bez zmian.
+Mocki są domyślnie wyłączone. Po zmianie proxy zatrzymaj i uruchom frontend ponownie.
+
+Sprawdzenie uruchomionego połączenia, bez wywoływania OTP:
+
+```bash
+npm --prefix frontend run check:proxy
 ```
-npm i
+
+Test porównuje odpowiedzi backendu z odpowiedziami przez proxy (400, 404 i 405 JSON).
+Nie zastępuje testu generowania planu z rzeczywistymi danymi i działającym OTP.
+Szczegóły konfiguracji, testów i ograniczeń: `frontend/README.md` i `PROXY-FIX.md`.
+
+### Scraper
+
+```bash
+cd scraper
+npm ci
 npm run build
 npm start -- --sources jzg,ug,pg,pfb --days 5
 ```

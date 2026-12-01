@@ -68,8 +68,11 @@ Wymagane: Node.js 20+, npm oraz działający Docker Desktop z kontenerami Linux.
 `examples/events.json` zawiera 85 **fikcyjnych** wydarzeń (oznaczenie `DEMO`, adresy `example.org`). Nie wolno ich pokazywać jako rzeczywistych ofert Gdańska. W produkcji zapisz rzeczywiste dane scrapera do `data/events.json` lub zmień w `.env` wartość:
 
 ```dotenv
-EVENTS_FILE=data/events.json
+EVENTS_FILE=../scraper/data/events.json
 ```
+
+W zintegrowanym repozytorium tak ustawiony jest też `server/.env.example`.
+Istniejący `server/.env` nie jest automatycznie nadpisywany; sprawdź jego wartość osobno.
 
 Plik jest wczytywany **przy starcie backendu** — po zmianie `EVENTS_FILE` albo zawartości wydarzeń uruchom ponownie proces Node. Nie zmieniaj `.env` przy użyciu `start.cmd demo`, bo przełącza on ścieżkę tylko tymczasowo.
 
@@ -77,7 +80,7 @@ W czasie startu backend loguje liczbę wczytanych rekordów. Zwróć uwagę, czy
 
 **Nie dołączam do ZIP-a `.env`, `node_modules`, dużego grafu OTP ani surowych map.** Dla nowej instalacji jest `.env.example` i `data/events.json` jako pusta tablica. Archiwum z poprawką nie nadpisuje istniejących danych użytkownika.
 
-## CORS dla Angulara
+## Proxy Angulara i CORS
 
 W `.env.example` domyślnie:
 
@@ -88,7 +91,13 @@ ALLOWED_ORIGIN=http://localhost:4200
 OTP_URL=http://localhost:8080/otp/gtfs/v1
 ```
 
-Kod Angulara wywołuje `POST http://localhost:3000/api/plan` i otrzymuje JSON. Żądania frontendowe nie powinny trafiać do OTP na porcie 8080. Nie musisz wystawiać OTP na zewnątrz.
+Frontend wywołuje względny adres `POST /api/plan`. Proxy Angulara w
+`frontend/src/proxy.conf.json` przekazuje żądanie z portu 4200 do
+`http://127.0.0.1:3000/api/plan`, bez usuwania prefiksu `/api`.
+Backend pozostaje wyłącznie JSON-owym API; nie dodajemy do niego strony ani endpointu health.
+Dotychczasowy CORS pozostaje dla klientów łączących się bezpośrednio.
+Żądania frontendowe nie powinny trafiać do OTP na porcie 8080. Nie musisz wystawiać OTP na zewnątrz.
+Po zmianie konfiguracji proxy uruchom frontend ponownie.
 
 ## Budżet, dostępność, ograniczenia
 
