@@ -15,13 +15,6 @@ if (!agentId) {
   throw new Error('Missing AGENT_ID in .env');
 }
 
-const environment = {
-  appName: 'Gdańsk na dziś',
-  apiUrl: 'http://localhost:8000',
-  useMockData: true,
-  elevenLabsAgentId: agentId,
-};
-
 const directory = path.resolve(
   __dirname,
   '../src/environments'
@@ -30,8 +23,8 @@ const directory = path.resolve(
 fs.mkdirSync(directory, { recursive: true });
 
 fs.writeFileSync(
-  path.join(directory, 'environment.ts'),
-  `export const environment = ${JSON.stringify(environment, null, 2)};\n`
+  path.join(directory, 'agent.generated.ts'),
+  `export const AGENT_ID = ${JSON.stringify(agentId)};\n`
 );
 
-console.log('Environment generated successfully.');
+console.log('Agent configuration generated successfully.');
