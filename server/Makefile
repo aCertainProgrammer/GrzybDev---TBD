@@ -1,30 +1,21 @@
-# GNU Make on native Windows. No Make required when using start.cmd directly.
-SHELL := cmd.exe
-.SHELLFLAGS := /d /s /c
 .DEFAULT_GOAL := start
-.NOTPARALLEL:
-.PHONY: start setup demo server stop logs check help
+.PHONY: start
 
-start:
-	@call start.cmd start
+start: node_modules/.make-installed
+	npm start
 
-setup:
-	@call start.cmd setup
+node_modules/.make-installed: package.json package-lock.json
+	npm ci --no-audit --no-fund
+	node -e "require('node:fs').writeFileSync('node_modules/.make-installed', '')"
 
-demo:
-	@call start.cmd demo
+.PHONY: setup routing
+routing:
+	docker compose up --build -d otp
+	node scripts/wait-for-otp.mjs
 
-server:
-	@call start.cmd server
-
-stop:
-	@call start.cmd stop
-
-logs:
-	@call start.cmd logs
-
-check:
-	@call start.cmd check
-
-help:
-	@call start.cmd help
+setup: node_modules/.make-installed
+	npm run data:download
+	docker compose build otp
+	docker compose stop otp
+	docker compose run --rm otp-build
+	$(MAKE) routing

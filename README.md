@@ -91,13 +91,13 @@ Test porównuje odpowiedzi backendu z odpowiedziami przez proxy (400, 404 i 405 
 Nie zastępuje testu generowania planu z rzeczywistymi danymi i działającym OTP.
 Szczegóły konfiguracji, testów i ograniczeń: `frontend/README.md` i `PROXY-FIX.md`.
 
-### Scraper
+### Wywołwyanie moudłów
 
 ```bash
-cd scraper
-npm ci
-npm run build
-npm start -- --sources jzg,ug,pg,pfb --days 5
+make -C scraper
+make -C server routing
+make -C server
+make -C frontend
 ```
 
 ---
@@ -127,7 +127,9 @@ npm start -- --sources jzg,ug,pg,pfb --days 5
       "stroller_friendly": false,
       "induction_loop": false
     },
-    "indoor_only": false
+    "indoor_only": false,
+    "car_available": true,
+    "scooter/bike available": true
   }
 }
 ```
