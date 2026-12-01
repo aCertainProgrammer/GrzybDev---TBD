@@ -1,0 +1,6 @@
+{
+  "routingDefaults": {
+    "boardSlack": "PT1M",
+    "transferSlack": "PT2M"
+  }
+}

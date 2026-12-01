@@ -1,0 +1,96 @@
+{
+  "hash": "pln_9f8a2b1c",
+  "weather": {
+    "condition": "rain",
+    "temperature_c": 4,
+    "description": "Przelotne opady deszczu",
+    "indoor_recommended": true
+  },
+  "summary": {
+    "estimated_cost_pln": 25,
+    "has_unknown_prices": true,
+    "activities_count": 2,
+    "total_duration_minutes": 480
+  },
+  "timeline": [
+    {
+      "type": "activity",
+      "start_date_time": "01.12.2026 12:30",
+      "end_date_time": "01.12.2026 14:00",
+      "title": "Zajęcia ruchowe dla mieszkańców",
+      "category": "sport",
+      "description": "Otwarte zajęcia rozciągające w sali gimnastycznej.",
+      "location": {
+        "name": "Klub Sąsiedzki na Zaspie",
+        "address": "ul. Pilotów 15, Gdańsk",
+        "district": "Zaspa",
+        "lat": 54.3935,
+        "lng": 18.601,
+        "distance_from_start_km": 0.4
+      },
+      "cost": {
+        "amount_pln": 0,
+        "display": "Bezpłatne"
+      },
+      "is_indoor": true,
+      "accessibility": {
+        "step_free_access": true,
+        "elevator": null,
+        "accessible_toilet": true,
+        "induction_loop": null
+      },
+      "source": {
+        "name": "Gdański Archipelag Kultury",
+        "url": "https://gak.gda.pl/wydarzenia/przyklad-1"
+      }
+    },
+    {
+      "type": "transit",
+      "start_date_time": "01.12.2026 14:00",
+      "end_date_time": "01.12.2026 14:25",
+      "mode": "tram",
+      "line": "8",
+      "from_stop": "Zaspa",
+      "to_stop": "Brama Wyżynna",
+      "transfers": 0,
+      "duration_minutes": 25
+    },
+    {
+      "type": "break",
+      "start_date_time": "01.12.2026 14:25",
+      "end_date_time": "01.12.2026 15:30",
+      "note": "Przerwa na obiad i odpoczynek w okolicy Śródmieścia"
+    },
+    {
+      "type": "activity",
+      "start_date_time": "01.12.2026 15:30",
+      "end_date_time": "01.12.2026 17:30",
+      "title": "Kameralny koncert akustyczny",
+      "category": "muzyka",
+      "description": "Występ lokalnych zespołów w sali koncertowej.",
+      "location": {
+        "name": "Nadbałtyckie Centrum Kultury",
+        "address": "ul. Korzenna 33/35, Gdańsk",
+        "district": "Śródmieście",
+        "lat": 54.3541,
+        "lng": 18.6512,
+        "distance_from_start_km": 6.2
+      },
+      "cost": {
+        "amount_pln": null,
+        "display": "brak danych"
+      },
+      "is_indoor": true,
+      "accessibility": {
+        "step_free_access": true,
+        "elevator": true,
+        "accessible_toilet": true,
+        "induction_loop": false
+      },
+      "source": {
+        "name": "Nadbałtyckie Centrum Kultury",
+        "url": "https://nck.org.pl/wydarzenia/przyklad-2"
+      }
+    }
+  ]
+}

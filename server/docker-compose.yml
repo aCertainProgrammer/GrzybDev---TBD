@@ -1,0 +1,20 @@
+x-otp: &otp
+  image: gdansk-otp:2.8.1
+  build:
+    context: ./otp
+  environment:
+    JAVA_TOOL_OPTIONS: "-Xmx${OTP_HEAP:-6g}"
+  volumes:
+    - ./otp/data:/var/opentripplanner
+
+services:
+  otp-build:
+    <<: *otp
+    profiles: [build]
+    command: ["--build", "--save", "/var/opentripplanner"]
+  otp:
+    <<: *otp
+    ports:
+      - "127.0.0.1:${OTP_PORT:-8080}:8080"
+    command: ["--load", "--serve", "/var/opentripplanner"]
+    restart: unless-stopped

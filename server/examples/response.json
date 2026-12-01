@@ -1,0 +1,71 @@
+{
+  "hash": "pln_c9e07b0f",
+  "weather": {
+    "condition": null,
+    "temperature_c": null,
+    "description": "brak danych",
+    "indoor_recommended": null
+  },
+  "summary": {
+    "estimated_cost_pln": 0,
+    "has_unknown_prices": false,
+    "activities_count": 1,
+    "total_duration_minutes": 480
+  },
+  "timeline": [
+    {
+      "type": "break",
+      "start_date_time": "01.12.2026 12:00",
+      "end_date_time": "01.12.2026 12:18",
+      "note": "Czas wolny / przerwa na odpoczynek."
+    },
+    {
+      "type": "transit",
+      "start_date_time": "01.12.2026 12:18",
+      "end_date_time": "01.12.2026 12:30",
+      "mode": "walk",
+      "line": null,
+      "from_stop": "Zaspa",
+      "to_stop": "Klub Sąsiedzki na Zaspie",
+      "transfers": 0,
+      "duration_minutes": 12
+    },
+    {
+      "type": "activity",
+      "start_date_time": "01.12.2026 12:30",
+      "end_date_time": "01.12.2026 14:00",
+      "title": "Zajęcia ruchowe dla mieszkańców",
+      "category": "sport",
+      "description": "Otwarte zajęcia rozciągające w sali gimnastycznej.",
+      "location": {
+        "name": "Klub Sąsiedzki na Zaspie",
+        "address": "ul. Pilotów 15, Gdańsk",
+        "district": "Zaspa",
+        "lat": 54.3935,
+        "lng": 18.601,
+        "distance_from_start_km": 0.3
+      },
+      "cost": {
+        "amount_pln": 0,
+        "display": "Bezpłatne"
+      },
+      "is_indoor": true,
+      "accessibility": {
+        "step_free_access": true,
+        "elevator": null,
+        "accessible_toilet": true,
+        "induction_loop": null
+      },
+      "source": {
+        "name": "Gdański Archipelag Kultury",
+        "url": "https://gak.gda.pl/wydarzenia/przyklad-1"
+      }
+    },
+    {
+      "type": "break",
+      "start_date_time": "01.12.2026 14:00",
+      "end_date_time": "01.12.2026 20:00",
+      "note": "Czas wolny / przerwa na odpoczynek."
+    }
+  ]
+}

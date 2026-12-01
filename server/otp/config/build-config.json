@@ -1,0 +1,20 @@
+{
+  "transitModelTimeZone": "Europe/Warsaw",
+  "transitFeeds": [
+    {
+      "type": "gtfs",
+      "feedId": "ZTM",
+      "source": "file:///var/opentripplanner/ztm.gtfs.zip"
+    }
+  ],
+  "osm": [
+    {
+      "source": "file:///var/opentripplanner/pomorskie.osm.pbf",
+      "timeZone": "Europe/Warsaw"
+    }
+  ],
+  "transferRequests": [
+    { "modes": "WALK" },
+    { "modes": "WALK", "wheelchairAccessibility": { "enabled": true } }
+  ]
+}

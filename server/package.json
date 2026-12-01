@@ -1,0 +1,30 @@
+{
+  "name": "gdansk-planer-dnia",
+  "version": "1.2.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node scripts/plan.mjs",
+    "demo": "npm run build --silent && npm start --silent",
+    "test": "npm run build --silent && node --test tests/*.test.mjs",
+    "serve": "npm run build --silent && node scripts/server.mjs",
+    "plan:api": "npm run build --silent && node scripts/plan-async.mjs",
+    "data:download": "node scripts/download-data.mjs",
+    "data:refresh": "node scripts/download-data.mjs --gtfs-only",
+    "routing:check": "npm run build --silent && node scripts/check-routing.mjs",
+    "test:live": "npm run routing:check"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}
