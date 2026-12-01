@@ -10,13 +10,28 @@
       }
     </div>
     <p>{{ a.t("preferencesHint") }}</p>
+    <label class="check"><input type="checkbox" [checked]="allInterests()" (change)="allInterests.set(checked($event))" />{{ a.t("searchAll") }}</label>
   </div>
 
-  <label
-    >{{ a.t("start") }}
-    <input required aria-describedby="location-hint" [value]="query()" (input)="query.set(readInput($event))" />
-  </label>
-  <p id="location-hint">{{ a.t("locationHint") }}</p>
+  <fieldset class="origin-choice">
+    <legend>{{ a.t("start") }}</legend>
+    <p id="location-hint" role="status">
+      @if (store.resolvingOrigin()) {
+        {{ a.t("originResolving") }}
+      } @else {
+        @if (store.draftOrigin(); as origin) {
+          {{ a.t("originSelected") }}: {{ origin.query }}
+        } @else {
+          {{ a.t("locationHint") }}
+        }
+      }
+    </p>
+    @if (store.originError(); as error) { <p role="alert">{{ a.t(error) }}</p> }
+    <button class="origin-button" type="button" aria-controls="origin-map-host" aria-describedby="location-hint"
+      [disabled]="store.loading() || store.resolvingOrigin()" (click)="pickOrigin()">
+      {{ a.t(store.draftOrigin() ? (store.pickingOrigin() ? 'cancelOrigin' : 'changeOrigin') : 'pickOrigin') }}
+    </button>
+  </fieldset>
   <label
     >{{ a.t("date") }}
     <input
@@ -67,8 +82,9 @@
 
   <fieldset>
     <legend>{{ a.t("transportOptions") }}</legend>
+    <label class="check"><input type="checkbox" [checked]="walkOnly()" (change)="walkOnly.set(checked($event))" />{{ a.t("walkOnly") }}</label>
     <label class="check">
-      <input type="checkbox" [checked]="carAvailable()" (change)="carAvailable.set(checked($event))" />
+      <input type="checkbox" [disabled]="walkOnly()" [checked]="!walkOnly() && carAvailable()" (change)="carAvailable.set(checked($event))" />
       {{ a.t("carAvailable") }}
     </label>
     <label class="check">
@@ -79,6 +95,7 @@
       <input type="checkbox" [checked]="hasBikeOrScooter()" (change)="hasBikeOrScooter.set(checked($event))" />
       {{ a.t("hasBikeOrScooter") }}
     </label>
+    <p>{{ a.t("unsupportedTransport") }}</p>
   </fieldset>
 
   <fieldset>
@@ -105,7 +122,7 @@
   @if (invalid()) {
     <p role="alert">{{ a.t("invalid") }}</p>
   }
-  <button class="primary" type="submit" [disabled]="store.loading()">
+  <button class="primary" type="submit" [disabled]="store.loading() || store.resolvingOrigin() || !store.draftOrigin() || store.pickingOrigin()">
     {{ store.loading() ? a.t("loading") : a.t("submit") }}
   </button>
 </form>

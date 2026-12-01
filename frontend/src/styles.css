@@ -265,3 +265,14 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* One shared map: start selection and numbered roadmap activities. */
+.origin-choice { padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; }
+.origin-button, .origin-center { width: 100%; }
+.origin-center { margin-top: 0.75rem; }
+.map-frame { position: relative; }
+.selecting-origin .leaflet-container { cursor: crosshair; }
+.origin-crosshair { position: absolute; z-index: 500; top: 50%; left: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); pointer-events: none; }
+.origin-crosshair::before, .origin-crosshair::after { content: ''; position: absolute; background: #18343e; box-shadow: 0 0 0 1px white; }
+.origin-crosshair::before { width: 22px; height: 2px; left: 0; top: 10px; }
+.origin-crosshair::after { width: 2px; height: 22px; left: 10px; top: 0; }

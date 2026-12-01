@@ -16,7 +16,6 @@ export class PlannerFormComponent {
   readonly a = inject(AccessibilityService);
   readonly store = inject(PlanStoreService);
   readonly preferences = inject(UserPreferencesService);
-  readonly query = signal('Zaspa');
   readonly date = signal(new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Europe/Warsaw',
   }).format(new Date()));
@@ -25,6 +24,8 @@ export class PlannerFormComponent {
   readonly budget = signal('50');
   readonly allowUnknownPrices = signal(false);
   readonly carAvailable = signal(false);
+  readonly walkOnly = signal(false);
+  readonly allInterests = signal(false);
   readonly hasTransitPass = signal(false);
   readonly hasBikeOrScooter = signal(false);
   readonly indoor = signal(false);
@@ -45,22 +46,37 @@ export class PlannerFormComponent {
     muzyka: 'music',
     sport: 'sport',
     warsztaty: 'workshops',
+    teatr: 'theatre', film: 'film', wystawa: 'exhibition', rozrywka: 'entertainment',
+    spotkanie: 'meeting', konferencja: 'conference', inne: 'otherInterest',
   };
 
   constructor() {
     const context = this.store.lastRequest()?.user_context;
     if (!context) return;
-    this.query.set(context.start_location.query);
     this.date.set(context.date);
     this.start.set(context.time_window.start);
     this.end.set(context.time_window.end);
     this.budget.set(String(context.budget_pln));
     this.carAvailable.set(context.car_available);
+    this.walkOnly.set(context.transport_preferences?.modes?.includes('transit') === false);
+    this.allInterests.set(context.tags.length === 0 && this.preferences.active().interests.length > 0);
     this.hasTransitPass.set(context.has_transit_pass);
     this.hasBikeOrScooter.set(context.has_bike_or_scooter);
     this.indoor.set(context.indoor_only);
-    this.allowUnknownPrices.set(this.store.lastRequest()?.planner_options?.allow_unknown_event_prices === true);
+    this.allowUnknownPrices.set(this.store.lastRequest()?.planner_options?.allow_unknown_transport_prices === true);
     this.access.set({ ...context.accessibility_needs });
+  }
+
+  pickOrigin(): void {
+    if (this.store.loading() || this.store.resolvingOrigin()) return;
+    const selecting = !this.store.draftOrigin() || !this.store.pickingOrigin();
+    this.store.pickingOrigin.set(selecting);
+    this.store.originError.set(null);
+    if (selecting) {
+      const map = document.getElementById('origin-map-host');
+      map?.scrollIntoView({ block: 'center' });
+      map?.focus({ preventScroll: true });
+    }
   }
 
   readInput(event: Event): string {
@@ -77,8 +93,10 @@ export class PlannerFormComponent {
 
   submit(event: Event): void {
     event.preventDefault();
+    const origin = this.store.draftOrigin();
+    if (!origin || this.store.pickingOrigin() || this.store.resolvingOrigin()) return;
     const request = buildPlanRequest({
-      query: this.query(),
+      origin,
       date: this.date(),
       start: this.start(),
       end: this.end(),
@@ -89,6 +107,8 @@ export class PlannerFormComponent {
       hasBikeOrScooter: this.hasBikeOrScooter(),
       indoorOnly: this.indoor(),
       allowUnknownPrices: this.allowUnknownPrices(),
+      walkOnly: this.walkOnly(),
+      allInterests: this.allInterests(),
     }, this.preferences.active());
     this.invalid.set(request === null);
     if (request !== null) void this.store.generate(request);

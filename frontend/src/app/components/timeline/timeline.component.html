@@ -1,0 +1,151 @@
+<section class="roadmap" aria-live="polite" aria-labelledby="roadmap-title">
+  <h2 id="roadmap-title">{{ a.t('plan') }}</h2>
+  @if (store.loading()) {
+    <p role="status">{{ a.t('loading') }}</p>
+  }
+  @if (store.error(); as message) {
+    <p role="alert">{{ message }}</p>
+  }
+  @if (store.planSignal(); as plan) {
+    <div class="panel roadmap-summary">
+      @if (plan.timeline[0]; as first) {
+        <p class="summary-date">{{ first.start_date_time.slice(0, 10) }}</p>
+      }
+      <div class="summary-grid">
+        <div><span>{{ a.t('activityCount') }}</span><strong>{{ plan.summary.activities_count }}</strong></div>
+        <div><span>{{ a.t(plan.summary.has_unknown_prices ? 'knownCost' : 'cost') }}</span><strong>{{ a.value(plan.summary.estimated_cost_pln) }} @if (plan.summary.estimated_cost_pln !== null) { PLN }</strong></div>
+        <div><span>{{ a.t('duration') }}</span><strong>{{ plan.summary.total_duration_minutes }}</strong></div>
+      </div>
+      @if (plan.weather.condition || plan.weather.temperature_c !== null || (plan.weather.description && plan.weather.description !== 'brak danych')) {
+        <p>{{ plan.weather.description === 'brak danych' ? plan.weather.condition : (plan.weather.description || plan.weather.condition) }}
+          @if (plan.weather.temperature_c !== null) { {{ plan.weather.temperature_c }} °C }
+        </p>
+      }
+      @if (plan.weather.indoor_recommended || hasAlternative()) { <p>{{ a.t('weather') }}</p> }
+      @if (plan.summary.has_unknown_prices) { <p>{{ a.t('unknown') }}</p> }
+      <div class="chips roadmap-actions">
+        <button type="button" [disabled]="store.loading() || store.pickingOrigin()" (click)="store.modify('early')">{{ a.t('early') }}</button>
+        <button type="button" [disabled]="store.loading() || store.pickingOrigin()" (click)="store.modify('indoor')">{{ a.t('indoor') }}</button>
+      </div>
+    </div>
+    @if (store.activities().length === 0) { <p class="panel" role="status">{{ a.t('empty') }}. {{ a.t('emptyHint') }}</p> }
+    @if (plan.timeline.length > 0) {
+      <div class="roadmap-boundary">
+        <span class="boundary-dot" aria-hidden="true"></span>
+        <strong>{{ a.t('roadmapStart') }} · {{ plan.timeline[0].start_time }}</strong>
+      </div>
+      <ol class="roadmap-track" role="list" [attr.aria-label]="a.t('roadmapLabel')">
+        @for (step of plan.timeline; track step.id) {
+          <li class="roadmap-stop" [class.activity]="step.type === 'activity'" [class.transit]="step.type === 'transit'" [class.break]="step.type === 'break'" [class.selected]="store.selectedStepId() === step.id">
+            <div class="roadmap-node" [attr.aria-hidden]="step.type === 'activity' ? null : 'true'">
+              @switch (step.type) {
+                @case ('activity') { {{ activityNumbers().get(step.id) }} }
+                @case ('transit') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                }
+                @case ('break') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12m6-12v12"/></svg>
+                }
+              }
+            </div>
+            <div class="roadmap-content">
+              <div class="stop-meta">
+                <strong class="stop-time">{{ step.start_time }} – {{ step.end_time }}</strong>
+                <span class="stop-type">{{ a.t(step.type) }}</span>
+              </div>
+              <article class="stop-card">
+                @switch (step.type) {
+                  @case ('activity') {
+                    @if (step.category) { <p class="category">{{ step.category }}</p> }
+                    <h3>{{ step.title }}</h3>
+                    <p class="location">{{ a.value(step.location.name || step.location.address) }}
+                      @if (step.location.name && step.location.address && step.location.name !== step.location.address) { · {{ step.location.address }} }
+                      @if (step.location.district) { · {{ step.location.district }} }
+                    </p>
+                    <p class="activity-cost"><strong>{{ a.t('cost') }}:</strong>
+                      @if (step.cost.amount_pln === null) { {{ a.value(step.cost.display) }} }
+                      @else { {{ step.cost.amount_pln }} PLN @if (step.cost.display) { · {{ step.cost.display }} } }
+                    </p>
+                    @if (step.location.lat !== null && step.location.lng !== null) {
+                      <button type="button" class="map-action" [attr.aria-pressed]="store.selectedStepId() === step.id" (click)="store.selectedStepId.set(step.id)">{{ a.t('showmap') }}</button>
+                    } @else { <p>{{ a.t('map') }}: {{ a.t('missing') }}</p> }
+                    <details class="stop-details">
+                      <summary>{{ a.t('roadmapDetails') }}</summary>
+                      @if (step.description) { <p>{{ step.description }}</p> }
+                      <p>
+                        {{ a.t("distance") }}:
+                        {{ a.value(step.location.distance_from_start_km) }}
+                        @if (step.location.distance_from_start_km !== null) {
+                          km
+                        }
+                      </p>
+                      <p>{{ a.t("roadmapIndoor") }}: {{ a.value(step.is_indoor) }}</p>
+                      <div class="chips">
+                        <span
+                          >↗ {{ a.t("stepfree") }}:
+                          {{ a.value(step.accessibility.step_free_access) }}</span
+                        ><span
+                          >↕ {{ a.t("elevator") }}:
+                          {{ a.value(step.accessibility.elevator) }}</span
+                        ><span
+                          >WC {{ a.t("toilet") }}:
+                          {{ a.value(step.accessibility.accessible_toilet) }}</span
+                        ><span
+                          >◉ {{ a.t("loop") }}:
+                          {{ a.value(step.accessibility.induction_loop) }}</span
+                        >
+                      </div>
+                      <p>
+                        {{ a.t("source") }}:
+                        <a
+                          [href]="step.source.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          >{{ step.source.name || step.source.url }}</a
+                        >
+                      </p>
+                    </details>
+                    @if (step.plan_b; as alternative) {
+                      <div class="alternative">
+                        <button
+                          [attr.aria-expanded]="expanded().includes(step.id)"
+                          (click)="toggle(step.id)"
+                        >
+                          {{ a.t("alternative") }}
+                        </button>
+                        @if (expanded().includes(step.id)) {
+                          <h4>{{ alternative.title }}</h4>
+                          <p>{{ a.value(alternative.reason) }}</p>
+                          <p>
+                            {{ a.value(alternative.location_name) }} ·
+                            {{ a.value(alternative.cost_display) }}
+                          </p>
+                          <a
+                            [href]="alternative.source_url"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >{{ a.t("source") }}: {{ alternative.source_url }}</a
+                          >
+                        }
+                      </div>
+                    }
+                  }
+                  @case ('transit') {
+                    <h3>{{ a.value(step.mode) }} @if (step.line) { · {{ a.t('line') }} {{ step.line }} }</h3>
+                    <p>{{ a.value(step.from_stop) }} → {{ a.value(step.to_stop) }}</p>
+                    <p>{{ a.t('changes') }}: {{ a.value(step.transfers) }} · {{ a.t('duration') }}: {{ a.value(step.duration_minutes) }}</p>
+                  }
+                  @case ('break') { <p>{{ a.value(step.note) }}</p> }
+                }
+              </article>
+            </div>
+          </li>
+        }
+      </ol>
+      <div class="roadmap-boundary finish">
+        <span class="boundary-dot" aria-hidden="true"></span>
+        <strong>{{ a.t('roadmapEnd') }} · {{ plan.timeline[plan.timeline.length - 1].end_time }}</strong>
+      </div>
+    }
+  }
+</section>

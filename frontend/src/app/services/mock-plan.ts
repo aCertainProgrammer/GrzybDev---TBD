@@ -8,6 +8,8 @@ const first: ActivityStep = {
   id: "step_1",
   type: "activity",
   start_time: "12:30",
+  start_date_time: "01.12.2026 12:30",
+  end_date_time: "01.12.2026 14:00",
   end_time: "14:00",
   title: "Zajęcia ruchowe dla mieszkańców",
   category: "sport",
@@ -44,6 +46,8 @@ const second: ActivityStep = {
   id: "step_4",
   type: "activity",
   start_time: "15:30",
+  start_date_time: "01.12.2026 15:30",
+  end_date_time: "01.12.2026 17:30",
   end_time: "17:30",
   title: "Kameralny koncert akustyczny",
   category: "muzyka",
@@ -99,6 +103,8 @@ export function mockPlan(request: PlanRequest, nearby = false): PlanResponse {
             id: "step_2",
             type: "transit",
             start_time: "14:00",
+            start_date_time: "01.12.2026 14:00",
+            end_date_time: "01.12.2026 14:25",
             end_time: "14:25",
             mode: "tram",
             line: "8",
@@ -111,12 +117,20 @@ export function mockPlan(request: PlanRequest, nearby = false): PlanResponse {
             id: "step_3",
             type: "break",
             start_time: "14:25",
+            start_date_time: "01.12.2026 14:25",
+            end_date_time: "01.12.2026 15:30",
             end_time: "15:30",
             note: "Przerwa na obiad i odpoczynek w okolicy Śródmieścia",
           },
           activities[1],
         ]
       : activities;
+  // Legacy test fixture only, never wired into ApiService.
+  const [year, month, day] = c.date.split("-");
+  for (const step of timeline) {
+    step.start_date_time = `${day}.${month}.${year} ${step.start_time}`;
+    step.end_date_time = `${day}.${month}.${year} ${step.end_time}`;
+  }
   return {
     hash: "pln_9f8a2b1c",
     weather: {

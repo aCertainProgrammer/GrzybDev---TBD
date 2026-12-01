@@ -53,6 +53,11 @@ function parseRequest(value: unknown): PlanRequest | null {
   if (options !== undefined && (!record(options) ||
       typeof options['allow_unknown_event_prices'] !== 'boolean' ||
       typeof options['allow_unknown_transport_prices'] !== 'boolean')) return null;
+  const transport = c['transport_preferences'];
+  if (transport !== undefined && (!record(transport) || !Array.isArray(transport['modes']) ||
+      !transport['modes'].length || !transport['modes'].every(m => m === 'walk' || m === 'transit' || m === 'car') ||
+      typeof transport['car_available'] !== 'boolean' || (transport['max_transfers'] !== undefined &&
+      (typeof transport['max_transfers'] !== 'number' || !Number.isSafeInteger(transport['max_transfers']) || transport['max_transfers'] < 0)))) return null;
   return { ...(options ? { planner_options: {
     allow_unknown_event_prices: options['allow_unknown_event_prices'] as boolean,
     allow_unknown_transport_prices: options['allow_unknown_transport_prices'] as boolean,
@@ -63,6 +68,12 @@ function parseRequest(value: unknown): PlanRequest | null {
     car_available: c['car_available'] === true,
     has_transit_pass: c['has_transit_pass'] === true,
     has_bike_or_scooter: c['has_bike_or_scooter'] === true,
+    ...(typeof c['scooter/bike available'] === 'boolean' ? { 'scooter/bike available': c['scooter/bike available'] } : {}),
+    ...(transport ? { transport_preferences: {
+      modes: [...transport['modes'] as NonNullable<PlanRequest['user_context']['transport_preferences']>['modes']],
+      car_available: transport['car_available'] as boolean,
+      ...(typeof transport['max_transfers'] === 'number' ? { max_transfers: transport['max_transfers'] } : {}),
+    } } : {}),
     budget_pln: budget, tags: [...tags], indoor_only: indoor,
     accessibility_needs: {
       avoid_stairs: needs['avoid_stairs'], avoid_transfers: needs['avoid_transfers'],
@@ -97,7 +108,7 @@ export function readPlanSession(
       return null;
     }
     const request = parseRequest(value['request']);
-    if (!request || !sameTags(request.user_context.tags, interests)) {
+    if (!request || (request.user_context.tags.length > 0 && !sameTags(request.user_context.tags, interests))) {
       clearPlanSession(storage);
       return null;
     }

@@ -40,6 +40,7 @@ try {
     "src/app/models/user-preferences.model.ts",
     "src/app/utils/preferences-storage.ts",
     "src/app/utils/planner-request.ts",
+    "src/app/utils/district-lookup.ts",
     "src/app/services/mock-plan.ts",
     "src/app/i18n/translations.ts",
   ]);
