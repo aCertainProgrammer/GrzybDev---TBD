@@ -22,7 +22,7 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
-          "options": { "buildTarget": "gdansk-na-dzis:build" }
+          "options": { "buildTarget": "gdansk-na-dzis:build", "proxyConfig": "src/proxy.conf.json"}
         }
       }
     }
