@@ -14,8 +14,9 @@
 
   <label
     >{{ a.t("start") }}
-    <input required [value]="query()" (input)="query.set(readInput($event))" />
+    <input required aria-describedby="location-hint" [value]="query()" (input)="query.set(readInput($event))" />
   </label>
+  <p id="location-hint">{{ a.t("locationHint") }}</p>
   <label
     >{{ a.t("date") }}
     <input
@@ -57,6 +58,28 @@
     />
   </label>
   <button type="button" (click)="budget.set('0')">0 PLN</button>
+
+  <label class="check">
+    <input type="checkbox" [disabled]="+budget() <= 0" [checked]="+budget() > 0 && allowUnknownPrices()"
+      (change)="allowUnknownPrices.set(checked($event))" />
+    {{ a.t("allowUnknown") }}
+  </label>
+
+  <fieldset>
+    <legend>{{ a.t("transportOptions") }}</legend>
+    <label class="check">
+      <input type="checkbox" [checked]="carAvailable()" (change)="carAvailable.set(checked($event))" />
+      {{ a.t("carAvailable") }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="hasTransitPass()" (change)="hasTransitPass.set(checked($event))" />
+      {{ a.t("hasTransitPass") }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="hasBikeOrScooter()" (change)="hasBikeOrScooter.set(checked($event))" />
+      {{ a.t("hasBikeOrScooter") }}
+    </label>
+  </fieldset>
 
   <fieldset>
     <legend>{{ a.t("dayNeeds") }}</legend>

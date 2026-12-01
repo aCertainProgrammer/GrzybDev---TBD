@@ -9,29 +9,29 @@ import { PlanStoreService } from "../../services/plan-store.service";
     @if (store.loading()) {
       <p role="status">{{ a.t("loading") }}</p>
     }
-    @if (store.error()) {
-      <p role="alert">{{ a.t("error") }}</p>
+    @if (store.error(); as message) {
+      <p role="alert">{{ message }}</p>
     }
     @if (store.planSignal(); as plan) {
       <div class="panel">
-        <p>
-          {{ a.value(plan.weather.description) }} ·
-          {{ a.value(plan.weather.temperature_c) }} °C
-        </p>
+        @if (plan.weather.condition || plan.weather.temperature_c !== null || (plan.weather.description && plan.weather.description !== "brak danych")) {
+          <p>
+            {{ plan.weather.description === "brak danych" ? plan.weather.condition : (plan.weather.description || plan.weather.condition) }}
+            @if (plan.weather.temperature_c !== null) { {{ plan.weather.temperature_c }} °C }
+          </p>
+        }
         @if (plan.weather.indoor_recommended || hasAlternative()) {
           <p>{{ a.t("weather") }}</p>
         }
         <p>
-          {{ a.t("cost") }}: {{ a.value(plan.summary.estimated_cost_pln) }} PLN
+          {{ a.t(plan.summary.has_unknown_prices ? "knownCost" : "cost") }}: {{ a.value(plan.summary.estimated_cost_pln) }} PLN
           · {{ a.t("duration") }}: {{ plan.summary.total_duration_minutes }}
         </p>
         @if (plan.summary.has_unknown_prices) {
           <p>{{ a.t("unknown") }}</p>
         }
         <div class="chips">
-          <button [disabled]="store.loading()" (click)="store.modify('nearby')">
-            {{ a.t("nearby") }}</button
-          ><button [disabled]="store.loading()" (click)="store.modify('early')">
+          <button [disabled]="store.loading()" (click)="store.modify('early')">
             {{ a.t("early") }}</button
           ><button
             [disabled]="store.loading()"
@@ -74,7 +74,7 @@ import { PlanStoreService } from "../../services/plan-store.service";
               <p>
                 {{ a.t("cost") }}:
                 @if (step.cost.amount_pln === null) {
-                  {{ a.t("missing") }}
+                  {{ a.value(step.cost.display) }}
                 } @else {
                   {{ step.cost.amount_pln }} PLN ·
                   {{ a.value(step.cost.display) }}
@@ -102,7 +102,7 @@ import { PlanStoreService } from "../../services/plan-store.service";
                   [href]="step.source.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >{{ step.source.name }}</a
+                  >{{ step.source.name || step.source.url }}</a
                 >
               </p>
               @if (step.location.lat !== null && step.location.lng !== null) {
@@ -138,8 +138,6 @@ import { PlanStoreService } from "../../services/plan-store.service";
                     >
                   }
                 </div>
-              } @else {
-                <p>Plan B: {{ a.t("missing") }}</p>
               }
             }
             @case ("transit") {

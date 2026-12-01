@@ -8,7 +8,11 @@ export interface PlannerInput {
   end: string;
   budget: string;
   accessibilityNeeds: AccessibilityNeeds;
+  carAvailable: boolean;
+  hasTransitPass: boolean;
+  hasBikeOrScooter: boolean;
   indoorOnly: boolean;
+  allowUnknownPrices: boolean;
 }
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -40,20 +44,25 @@ export function buildPlanRequest(
     return null;
   }
 
-  const isZaspa = query.toLowerCase() === "zaspa";
   return {
+    ...(input.allowUnknownPrices && budget > 0 ? {
+      planner_options: { allow_unknown_event_prices: true, allow_unknown_transport_prices: true },
+    } : {}),
     user_context: {
       language: preferences.language,
       start_location: {
         query,
-        lat: isZaspa ? 54.3912 : null,
-        lng: isZaspa ? 18.6041 : null,
+        lat: null,
+        lng: null,
       },
       date: input.date,
       time_window: { start: input.start, end: input.end },
       budget_pln: budget,
       tags: [...preferences.interests],
       accessibility_needs: { ...input.accessibilityNeeds },
+      car_available: input.carAvailable,
+      has_transit_pass: input.hasTransitPass,
+      has_bike_or_scooter: input.hasBikeOrScooter,
       indoor_only: input.indoorOnly,
     },
   };

@@ -78,10 +78,6 @@ export class ElevenLabsService {
         agentId: environment.elevenLabsAgentId,
         connectionType: 'webrtc',
 
-        onConnect: () => {
-          console.log('[ElevenLabs] Connected');
-        },
-
         onDisconnect: () => {
           this.zone.run(() => {
             this.conversation = null;
@@ -174,16 +170,12 @@ export class ElevenLabsService {
     }
   }
 
-  // TOOL 1: Generowanie planu
-
   private async generatePlan(
     raw: unknown
   ): Promise<string> {
     if (this.preferences.onboardingOpen() || this.cancelStart) {
       return this.failure('Zakończ edycję preferencji i rozpocznij rozmowę ponownie.');
     }
-
-    console.log('[ElevenLabs] generate_plan', raw);
 
     if (!this.isRecord(raw)) {
       return this.failure('Nieprawidłowe parametry.');
@@ -238,6 +230,9 @@ export class ElevenLabsService {
       'avoid_transfers',
       'stroller_friendly',
       'induction_loop',
+      'car_available',
+      'has_transit_pass',
+      'has_bike_or_scooter',
       'indoor_only',
     ] as const;
 
@@ -262,6 +257,8 @@ export class ElevenLabsService {
       location.trim().toLowerCase();
 
     const request: PlanRequest = {
+      ...(this.store.lastRequest()?.planner_options && budget > 0
+        ? { planner_options: this.store.lastRequest()?.planner_options } : {}),
       user_context: {
         language: this.accessibility.language(),
 
@@ -312,6 +309,9 @@ export class ElevenLabsService {
           ),
         },
 
+        car_available: this.readBoolean(raw, 'car_available', previous?.car_available),
+        has_transit_pass: this.readBoolean(raw, 'has_transit_pass', previous?.has_transit_pass),
+        has_bike_or_scooter: this.readBoolean(raw, 'has_bike_or_scooter', previous?.has_bike_or_scooter),
         indoor_only: this.readBoolean(
           raw,
           'indoor_only',
@@ -324,20 +324,15 @@ export class ElevenLabsService {
 
     if (!plan) {
       return this.failure(
-        'Nie udało się wygenerować planu lub trwa inne żądanie.'
+        this.store.error() ?? 'Nie udało się wygenerować planu lub trwa inne żądanie.'
       );
     }
 
-    console.log('[ElevenLabs] Plan generated', plan);
-
     return JSON.stringify({
       success: true,
-      mock: this.store.isMock,
       plan,
     });
   }
-
-  // TOOL 2: Modyfikowanie planu
 
   private async modifyPlan(
     raw: unknown
@@ -346,8 +341,6 @@ export class ElevenLabsService {
       return this.failure('Zakończ edycję preferencji i rozpocznij rozmowę ponownie.');
     }
 
-    console.log('[ElevenLabs] modify_plan', raw);
-
     if (!this.isRecord(raw)) {
       return this.failure('Nieprawidłowe parametry.');
     }
@@ -355,24 +348,17 @@ export class ElevenLabsService {
     const kind = raw['kind'];
 
     if (
-      kind !== 'nearby' &&
       kind !== 'early' &&
       kind !== 'indoor'
     ) {
       return this.failure(
-        'Dozwolone modyfikacje: nearby, early, indoor.'
+        'Dozwolone modyfikacje: early, indoor.'
       );
     }
 
     if (!this.store.lastRequest()) {
       return this.failure(
         'Najpierw należy wygenerować plan.'
-      );
-    }
-
-    if (kind === 'nearby' && !this.store.isMock) {
-      return this.failure(
-        'Backend nie obsługuje jeszcze opcji bliżej.'
       );
     }
 
@@ -386,24 +372,17 @@ export class ElevenLabsService {
       );
     }
 
-    console.log('[ElevenLabs] Plan modified', plan);
-
     return JSON.stringify({
       success: true,
-      mock: this.store.isMock,
       modification,
       plan,
     });
   }
 
-  // TOOL 3: Odczytywanie aktualnego planu
-
   private getCurrentPlan(): string {
     if (this.preferences.onboardingOpen() || this.cancelStart) {
       return this.failure('Zakończ edycję preferencji i rozpocznij rozmowę ponownie.');
     }
-
-    console.log('[ElevenLabs] get_current_plan');
 
     const plan = this.store.planSignal();
 
@@ -415,13 +394,10 @@ export class ElevenLabsService {
 
     return JSON.stringify({
       success: true,
-      mock: this.store.isMock,
       plan,
       request: this.store.lastRequest(),
     });
   }
-
-  // TOOL 4: Tryb seniora
 
   private setAccessibilityMode(
     raw: unknown
@@ -441,8 +417,6 @@ export class ElevenLabsService {
       'Wygląd aplikacji zmienisz w sekcji Moje preferencje.'
     );
   }
-
-  // Metody pomocnicze
 
   private isRecord(
     value: unknown
@@ -486,7 +460,6 @@ export class ElevenLabsService {
   private failure(message: string): string {
     return JSON.stringify({
       success: false,
-      mock: this.store.isMock,
       message,
     });
   }

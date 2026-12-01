@@ -15,9 +15,17 @@ export const words = {
   transfers: ["Unikaj przesiadek", "Avoid transfers", "Без пересадок"],
   stroller: ["Dla wózków", "Stroller friendly", "Для візочків"],
   loop: ["Pętla indukcyjna", "Hearing loop", "Індукційна петля"],
+  transportOptions: ["Transport", "Transport", "Транспорт"],
+  carAvailable: ["Mam do dyspozycji samochód", "I have access to a car", "Маю доступ до автомобіля"],
+  hasTransitPass: ["Mam bilet miesięczny na tramwaje i autobusy", "I have a monthly tram and bus pass", "Маю місячний проїзний на трамваї та автобуси"],
+  hasBikeOrScooter: ["Mam do dyspozycji rower lub hulajnogę", "I have access to a bicycle or scooter", "Маю доступ до велосипеда або самоката"],
   indoor: ["Tylko pod dachem", "Indoors only", "Лише в приміщенні"],
   submit: ["Ułóż plan", "Create plan", "Створити план"],
   loading: ["Ładowanie…", "Loading…", "Завантаження…"],
+  locationHint: ["Podaj Zaspę, dokładny adres lub nazwę miejsca z listy wydarzeń albo współrzędne (np. 54.3912, 18.6041).", "Enter Zaspa, an exact event address or venue name, or coordinates (e.g. 54.3912, 18.6041).", "Введіть Zaspa, точну адресу чи назву місця події або координати (наприклад 54.3912, 18.6041)."],
+  feedUnavailable: ["Dane wydarzeń są niedostępne. Sprawdź eksport scrapera.", "Event data is unavailable. Check the scraper export.", "Дані подій недоступні. Перевірте експорт скрапера."],
+  scheduleUnavailable: ["Rozkład komunikacji nie obejmuje wybranej daty.", "The transit timetable does not cover this date.", "Розклад транспорту не охоплює вибрану дату."],
+  routingUnavailable: ["Nie udało się wyznaczyć trasy. Sprawdź, czy działa OpenTripPlanner.", "Routing failed. Check that OpenTripPlanner is running.", "Не вдалося побудувати маршрут. Перевірте, чи працює OpenTripPlanner."],
   error: [
     "Nie udało się pobrać planu",
     "Could not load plan",
@@ -35,7 +43,6 @@ export const words = {
   break: ["Przerwa", "Break", "Перерва"],
   source: ["Źródło", "Source", "Джерело"],
   alternative: ["Pokaż Plan B", "Show plan B", "Показати план Б"],
-  nearby: ["Coś bliżej", "Something closer", "Щось ближче"],
   early: ["Bez wieczoru", "No evening", "Без вечора"],
   weather: [
     "Polecamy aktywności pod dachem lub Plan B",
@@ -45,11 +52,6 @@ export const words = {
   elevator: ["Winda", "Lift", "Ліфт"],
   toilet: ["Dostępna toaleta", "Accessible toilet", "Доступний туалет"],
   stepfree: ["Bez schodów", "Step-free access", "Без сходів"],
-  demo: [
-    "DEMO – przykładowe, niezweryfikowane wydarzenia i pogoda.",
-    "DEMO – unverified sample events and weather.",
-    "ДЕМО – неперевірені приклади подій і погоди.",
-  ],
   empty: [
     "Brak pasujących aktywności",
     "No matching activities",
@@ -58,6 +60,8 @@ export const words = {
   cost: ["Koszt", "Cost", "Вартість"],
   distance: ["Odległość", "Distance", "Відстань"],
   duration: ["Czas (min)", "Duration (min)", "Час (хв)"],
+  allowUnknown: ["Uwzględnij wydarzenia i przejazdy z nieznaną ceną (mogą przekroczyć budżet)", "Include events and journeys with unknown prices (may exceed budget)", "Включити події та поїздки з невідомою ціною (можуть перевищити бюджет)"],
+  knownCost: ["Suma znanych cen", "Total of known prices", "Сума відомих цін"],
   unknown: [
     "Nie wszystkie ceny są znane",
     "Some prices are unknown",

@@ -23,6 +23,10 @@ export class PlannerFormComponent {
   readonly start = signal('12:00');
   readonly end = signal('20:00');
   readonly budget = signal('50');
+  readonly allowUnknownPrices = signal(false);
+  readonly carAvailable = signal(false);
+  readonly hasTransitPass = signal(false);
+  readonly hasBikeOrScooter = signal(false);
   readonly indoor = signal(false);
   readonly invalid = signal(false);
   readonly access = signal<AccessibilityNeeds>({
@@ -51,7 +55,11 @@ export class PlannerFormComponent {
     this.start.set(context.time_window.start);
     this.end.set(context.time_window.end);
     this.budget.set(String(context.budget_pln));
+    this.carAvailable.set(context.car_available);
+    this.hasTransitPass.set(context.has_transit_pass);
+    this.hasBikeOrScooter.set(context.has_bike_or_scooter);
     this.indoor.set(context.indoor_only);
+    this.allowUnknownPrices.set(this.store.lastRequest()?.planner_options?.allow_unknown_event_prices === true);
     this.access.set({ ...context.accessibility_needs });
   }
 
@@ -76,7 +84,11 @@ export class PlannerFormComponent {
       end: this.end(),
       budget: this.budget(),
       accessibilityNeeds: this.access(),
+      carAvailable: this.carAvailable(),
+      hasTransitPass: this.hasTransitPass(),
+      hasBikeOrScooter: this.hasBikeOrScooter(),
       indoorOnly: this.indoor(),
+      allowUnknownPrices: this.allowUnknownPrices(),
     }, this.preferences.active());
     this.invalid.set(request === null);
     if (request !== null) void this.store.generate(request);

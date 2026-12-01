@@ -8,6 +8,7 @@ export interface AccessibilityNeeds {
 }
 
 export interface PlanRequest {
+  planner_options?: { allow_unknown_event_prices: boolean; allow_unknown_transport_prices: boolean };
   user_context: {
     language: Language;
     start_location: { query: string; lat: number | null; lng: number | null };
@@ -16,6 +17,9 @@ export interface PlanRequest {
     budget_pln: number;
     tags: string[];
     accessibility_needs: AccessibilityNeeds;
+    car_available: boolean;
+    has_transit_pass: boolean;
+    has_bike_or_scooter: boolean;
     indoor_only: boolean;
   };
 }
@@ -24,9 +28,8 @@ export interface StepBase {
   id: string;
   start_time: string;
   end_time: string;
-  // Backend wall-clock dates; optional for the legacy local mock.
-  start_date_time?: string;
-  end_date_time?: string;
+  start_date_time: string;
+  end_date_time: string;
 }
 
 export interface PlanB {
@@ -58,7 +61,7 @@ export interface ActivityStep extends StepBase {
     accessible_toilet: boolean | null;
     induction_loop: boolean | null;
   };
-  source: { name: string; url: string };
+  source: { name: string | null; url: string };
   plan_b: PlanB | null;
 }
 
@@ -110,4 +113,4 @@ export type BackendPlanResponse = Omit<PlanResponse, 'timeline'> & {
   timeline: BackendTimelineStep[];
 };
 
-export type Modification = 'nearby' | 'early' | 'indoor';
+export type Modification = 'early' | 'indoor';

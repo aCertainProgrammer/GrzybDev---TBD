@@ -133,7 +133,7 @@ function parseStep(value: unknown, index: number): BackendTimelineStep {
           induction_loop: nullable(a['induction_loop'], `${path}.accessibility.induction_loop`, bool),
         },
         source: {
-          name: nonEmpty(s['name'], `${path}.source.name`),
+          name: nullable(s['name'], `${path}.source.name`, text),
           url: url(s['url'], `${path}.source.url`),
         },
         plan_b: parsePlanB(step['plan_b'], `${path}.plan_b`),

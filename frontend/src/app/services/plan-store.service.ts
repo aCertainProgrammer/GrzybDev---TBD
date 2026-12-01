@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ActivityStep, Modification, PlanRequest, PlanResponse } from '../models/plan.model';
@@ -14,21 +15,18 @@ export class PlanStoreService {
   private readonly preferences = inject(UserPreferencesService);
   private readonly storage = this.getStorage();
   private readonly last = signal<PlanRequest | null>(null);
-  private nearby = false;
   private generation = 0;
 
-  readonly isMock = this.api.useMockData;
   readonly lastRequest = this.last.asReadonly();
   readonly planSignal = signal<PlanResponse | null>(null);
   readonly loading = signal(false);
-  readonly error = signal(false);
+  readonly error = signal<string | null>(null);
   readonly selectedStepId = signal<string | null>(null);
   readonly activities = computed(() => this.planSignal()?.timeline.filter(
     (step): step is ActivityStep => step.type === 'activity',
   ) ?? []);
 
   constructor() {
-    if (this.isMock) return;
     const restored = readPlanSession(this.storage, this.preferences.saved()?.interests ?? null);
     if (restored) {
       this.last.set(restored.request);
@@ -54,34 +52,39 @@ export class PlanStoreService {
     this.generation += 1;
     clearPlanSession(this.storage);
     this.last.set(null);
-    this.nearby = false;
     this.planSignal.set(null);
     this.selectedStepId.set(null);
     this.loading.set(false);
-    this.error.set(false);
+    this.error.set(null);
   }
 
-  async generate(request: PlanRequest, nearby = false): Promise<PlanResponse | null> {
+  async generate(request: PlanRequest): Promise<PlanResponse | null> {
     if (this.loading()) return null;
 
     const generation = ++this.generation;
     const snapshot = structuredClone(request);
     this.loading.set(true);
-    this.error.set(false);
+    this.error.set(null);
 
     try {
-      const plan = await this.api.generate(snapshot, nearby);
+      const plan = await this.api.generate(snapshot);
       if (generation !== this.generation) return null;
 
       this.last.set(snapshot);
-      this.nearby = nearby;
       this.setPlan(plan);
-      if (!this.isMock) writePlanSession(this.storage, { request: snapshot, plan });
+      writePlanSession(this.storage, { request: snapshot, plan });
       return plan;
     } catch (error: unknown) {
       if (generation === this.generation) {
         console.error('[PlanStore] Generation failed:', error);
-        this.error.set(true);
+        const code = error instanceof HttpErrorResponse ? error.error?.error : null;
+        switch (code) {
+          case 'NO_EVENTS_LOADED': this.error.set(this.a.t('feedUnavailable')); break;
+          case 'GTFS_DATE_UNAVAILABLE': this.error.set(this.a.t('scheduleUnavailable')); break;
+          case 'ROUTING_UNAVAILABLE': this.error.set(this.a.t('routingUnavailable')); break;
+          case 'UNKNOWN_START_LOCATION': this.error.set(this.a.t('locationHint')); break;
+          default: this.error.set(this.a.t('error'));
+        }
       }
       return null;
     } finally {
@@ -92,7 +95,6 @@ export class PlanStoreService {
   async modify(kind: Modification): Promise<PlanResponse | null> {
     const previousRequest = this.last();
     if (previousRequest === null || this.loading()) return null;
-    if (kind === 'nearby' && !this.isMock) return null;
 
     const request = structuredClone(previousRequest);
     const context = request.user_context;
@@ -104,6 +106,6 @@ export class PlanStoreService {
     }
     if (kind === 'indoor') context.indoor_only = true;
 
-    return this.generate(request, this.nearby || kind === 'nearby');
+    return this.generate(request);
   }
 }

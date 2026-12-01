@@ -49,10 +49,20 @@ function parseRequest(value: unknown): PlanRequest | null {
       typeof indoor !== 'boolean' || typeof needs['avoid_stairs'] !== 'boolean' ||
       typeof needs['avoid_transfers'] !== 'boolean' || typeof needs['stroller_friendly'] !== 'boolean' ||
       typeof needs['induction_loop'] !== 'boolean') return null;
-  return { user_context: {
+  const options = value['planner_options'];
+  if (options !== undefined && (!record(options) ||
+      typeof options['allow_unknown_event_prices'] !== 'boolean' ||
+      typeof options['allow_unknown_transport_prices'] !== 'boolean')) return null;
+  return { ...(options ? { planner_options: {
+    allow_unknown_event_prices: options['allow_unknown_event_prices'] as boolean,
+    allow_unknown_transport_prices: options['allow_unknown_transport_prices'] as boolean,
+  } } : {}), user_context: {
     language,
     start_location: { query: location['query'], lat: location['lat'], lng: location['lng'] },
     date: c['date'], time_window: { start: window['start'], end: window['end'] },
+    car_available: c['car_available'] === true,
+    has_transit_pass: c['has_transit_pass'] === true,
+    has_bike_or_scooter: c['has_bike_or_scooter'] === true,
     budget_pln: budget, tags: [...tags], indoor_only: indoor,
     accessibility_needs: {
       avoid_stairs: needs['avoid_stairs'], avoid_transfers: needs['avoid_transfers'],

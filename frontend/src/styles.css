@@ -169,7 +169,6 @@ input[type="radio"] {
 a {
   color: var(--accent);
 }
-.demo,
 .notice {
   padding: 0.75rem;
   border: 2px solid var(--border);

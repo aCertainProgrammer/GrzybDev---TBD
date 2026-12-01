@@ -41,9 +41,6 @@ import { UserPreferencesService } from './services/user-preferences.service';
           @if (preferences.sessionOnly()) {
             <p class="notice" role="status">{{ a.t('sessionOnly') }}</p>
           }
-          @if (store.isMock) {
-            <p class="demo" role="note">{{ a.t('demo') }}</p>
-          }
           @if (preferencesChanged() && !store.planSignal() && !store.loading()) {
             <p class="notice" role="status">{{ a.t('changePlanNotice') }}</p>
           }
