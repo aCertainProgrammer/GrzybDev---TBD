@@ -1,26 +1,37 @@
-import { existsSync, writeFileSync, mkdirSync } from 'node:fs';
-import { loadEnvFile } from 'node:process';
+import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import dotenv from 'dotenv';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
-const envPath = resolve(root, '.env');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-if (existsSync(envPath)) {
-  loadEnvFile(envPath);
+dotenv.config({
+  path: path.resolve(__dirname, '../.env'),
+});
+
+const agentId = process.env.AGENT_ID?.trim();
+
+if (!agentId) {
+  throw new Error('Missing AGENT_ID in .env');
 }
 
-const appName = process.env.APP_NAME?.trim() || 'Gdańsk na dziś';
+const environment = {
+  appName: 'Gdańsk na dziś',
+  apiUrl: 'http://localhost:8000',
+  useMockData: true,
+  elevenLabsAgentId: agentId,
+};
 
-const outputDir = resolve(root, 'src/environments');
-const outputFile = resolve(outputDir, 'app-name.generated.ts');
-
-mkdirSync(outputDir, { recursive: true });
-
-writeFileSync(
-  outputFile,
-  `export const appName = ${JSON.stringify(appName)};\n`,
-  'utf8'
+const directory = path.resolve(
+  __dirname,
+  '../src/environments'
 );
 
-console.log(`[ENV] APP_NAME: ${appName}`);
+fs.mkdirSync(directory, { recursive: true });
+
+fs.writeFileSync(
+  path.join(directory, 'environment.ts'),
+  `export const environment = ${JSON.stringify(environment, null, 2)};\n`
+);
+
+console.log('Environment generated successfully.');
