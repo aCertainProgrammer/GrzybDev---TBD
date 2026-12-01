@@ -6,7 +6,7 @@ try {
   const args = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
   const [events, request] = await Promise.all([
     args[0] ?? new URL('../examples/events.json', import.meta.url),
-    args[1] ?? new URL('../examples/request.transport.json', import.meta.url),
+    args[1] ?? new URL('../examples/request.json', import.meta.url),
   ].map(async p => JSON.parse(await readFile(p, 'utf8'))));
   const response = await buildPlanAsync(request, readEvents(events), {
     travelProvider: createOtpTravelProvider({ endpoint: process.env.OTP_URL }),

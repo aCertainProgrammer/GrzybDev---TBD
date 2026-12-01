@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { buildPlan, readEvents, createWalkingProvider } from '../dist/index.js';
 
 const sourceRequest = JSON.parse(readFileSync(new URL('../examples/request.json', import.meta.url), 'utf8'));
-const [sourceEvent] = JSON.parse(readFileSync(new URL('../examples/events.json', import.meta.url), 'utf8'));
+const sourceEvent = JSON.parse(readFileSync(new URL('./fixtures/source-event.json', import.meta.url), 'utf8'));
 const req = (changes = {}) => ({ user_context: { ...structuredClone(sourceRequest.user_context), ...changes } });
 // Synthetic data for algorithm tests only; never included in the demo data set.
 function event(title, start, end, extra = {}) {

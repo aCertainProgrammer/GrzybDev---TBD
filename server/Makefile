@@ -3,13 +3,16 @@ SHELL := cmd.exe
 .SHELLFLAGS := /d /s /c
 .DEFAULT_GOAL := start
 .NOTPARALLEL:
-.PHONY: start setup server stop logs check help
+.PHONY: start setup demo server stop logs check help
 
 start:
 	@call start.cmd start
 
 setup:
 	@call start.cmd setup
+
+demo:
+	@call start.cmd demo
 
 server:
 	@call start.cmd server

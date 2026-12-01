@@ -1,25 +1,29 @@
-# Walidacja wydania 1.2.1 po audycie ZIP
+# Walidacja poprawionej wersji — v1.3.0
 
-## Stan wejściowy
+## Stan wejściowy z przesłanego ZIP-a
 
-Zbadano pełny `planer-dnia-response-exact.zip`: 64 pliki, SHA256 w `AUDYT-ORIGINAL-MANIFEST.txt`.
-Wersja 1.2.0 przechodziła 97 testów — nie oznaczało to jednak, że jej test gotowości
-wykrywa brak połączeń; pominięte scenariusze zostały odtworzone.
+- `npm run build`: OK.
+- `npm test`: **103/106** — 3 regresje wynikające z rozbieżnych przykładowych plików (`examples/request.json`, `examples/events.json`, `examples/response.json`).
+- `.env` wskazywał pusty `data/events.json`, mimo istnienia 85 testowych wydarzeń w innym pliku.
+- Dostępne były frontend HTML i wiele endpointów HTTP.
 
-## Sprawdzone polecenia
+## Stan po naprawie
 
-- `tsc -p tsconfig.json` — PASS (globalny TypeScript 5.8.3, Node 22.16.0).
-- `node --test tests/*.test.mjs` — **106/106 PASS**.
-- 240 dodatkowych deterministycznych planów fuzz (offline) — PASS, budżety i czas.
-- JSON Schema `schemas/plan-response.schema.json` sprawdzony z przykładem przez `jsonschema` 4.26.0 — PASS.
-- `docker-compose.yml` — poprawna składnia YAML, ale nie uruchomiony kontener.
-- Archiwum wejściowe — poprawne CRC, brak zdublowanych i niebezpiecznych ścieżek.
+- `npm run build` + `npm test` — wyniki w sekcji poniżej oraz w `AUDIT.md`.
+- Nowy test sprawdza niedostępność wszystkich dawnych podstron: `/`, `/demo.js`, `/demo.css`, `/health`, `/api/transport/options`.
+- Nowy test sprawdza, że pusty lub niepoprawny feed daje 503 `NO_EVENTS_LOADED`.
+- Nowy test sprawdza, że 85 DEMO wydarzeń daje niepusty plan z providerem testowym przy zgodnym requeście.
+- Nowy test sprawdza, że publiczny JSON nie zawiera pól `car_available`, `steps` i dodatkowych metadanych.
+- Sprawdzany jest poprawny CORS dla `http://localhost:4200` wyłącznie dla `/api/plan`.
+- Przewidziano jawne `start.cmd demo`, bez nadpisywania istniejącego `.env` i danych produkcyjnych.
 
-## Ograniczenia
+Nie zweryfikowano rzeczywistej instancji OTP na Windowsie — do tego służy `.\start.cmd check` na komputerze użytkownika.
 
-- Nie wykonano testu live OTP + Docker + aktualny GTFS na Windowsie ani w tej maszynie.
-- Testy adaptera OTP korzystają z kontrolowanych odpowiedzi, nie z faktycznych kursów ZTM.
-- Zmiana wewnętrznego limitu kandydatów to kompromis wydajności i pełności wyszukiwania.
-- `start.cmd` nie został uruchomiony w Windows CMD. Zapisany jest w CRLF i ASCII.
+## Wyniki końcowe
 
-Zobacz `AUDIT.md` i `AUDYT-ORIGINAL-MANIFEST.txt` po szczegóły wszystkich ustaleń.
+- `npm test`: **106/106 PASS**.
+- Uruchomienie rzeczywistego procesu `node scripts/server.mjs` z lokalnym symulatorem odpowiedzi OTP:
+  - przy `EVENTS_FILE=data/events.json`: HTTP **503** `NO_EVENTS_LOADED`;
+  - przy `EVENTS_FILE=examples/events.json`: HTTP **200** z **3 aktywnościami** dla `examples/request.json`;
+  - w obu przypadkach `GET /`: HTTP **404** w formacie JSON.
+- W tym teście symulowano odpowiedzi API OTP. Nie testowano prawdziwego rozkładu ani Javy w Dockerze.
