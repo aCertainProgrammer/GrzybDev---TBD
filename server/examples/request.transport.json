@@ -27,10 +27,8 @@
     "transport_preferences": {
       "modes": [
         "walk",
-        "transit",
-        "car"
+        "transit"
       ],
-      "car_available": false,
       "max_walk_minutes": 60,
       "max_transfers": 1
     }

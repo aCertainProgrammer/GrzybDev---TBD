@@ -1,12 +1,18 @@
+import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ActivityStep, Modification, PlanRequest, PlanResponse } from '../models/plan.model';
 import { AccessibilityService } from './accessibility.service';
 import { ApiService } from './api.service';
+import { UserPreferencesService } from './user-preferences.service';
+import { clearPlanSession, readPlanSession, writePlanSession, PlanSessionStorage } from '../utils/plan-session.storage';
 
 @Injectable({ providedIn: 'root' })
 export class PlanStoreService {
   private readonly api = inject(ApiService);
   private readonly a = inject(AccessibilityService);
+  private readonly document = inject(DOCUMENT);
+  private readonly preferences = inject(UserPreferencesService);
+  private readonly storage = this.getStorage();
   private readonly last = signal<PlanRequest | null>(null);
   private nearby = false;
   private generation = 0;
@@ -21,6 +27,23 @@ export class PlanStoreService {
     (step): step is ActivityStep => step.type === 'activity',
   ) ?? []);
 
+  constructor() {
+    if (this.isMock) return;
+    const restored = readPlanSession(this.storage, this.preferences.saved()?.interests ?? null);
+    if (restored) {
+      this.last.set(restored.request);
+      this.setPlan(restored.plan);
+    }
+  }
+
+  private getStorage(): PlanSessionStorage | null {
+    try {
+      return this.document.defaultView?.sessionStorage ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   setPlan(plan: PlanResponse): void {
     this.planSignal.set(plan);
     this.selectedStepId.set(null);
@@ -29,6 +52,7 @@ export class PlanStoreService {
   reset(): void {
     // Invalidate pending responses after interests change.
     this.generation += 1;
+    clearPlanSession(this.storage);
     this.last.set(null);
     this.nearby = false;
     this.planSignal.set(null);
@@ -52,6 +76,7 @@ export class PlanStoreService {
       this.last.set(snapshot);
       this.nearby = nearby;
       this.setPlan(plan);
+      if (!this.isMock) writePlanSession(this.storage, { request: snapshot, plan });
       return plan;
     } catch (error: unknown) {
       if (generation === this.generation) {

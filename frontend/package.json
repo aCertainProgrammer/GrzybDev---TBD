@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "generate:env": "node scripts/generate-env.mjs",
-    "test:onboarding": "node scripts/test-onboarding.mjs",
-    "prestart": "npm run generate:env",
-    "start": "ng serve",
-    "prebuild": "npm run generate:env",
-    "build": "ng build"
+  "generate:env": "node scripts/generate-env.mjs",
+  "test:onboarding": "node scripts/test-onboarding.mjs",
+  "test:api": "node scripts/test-plan-api.mjs",
+  "prestart": "npm run generate:env",
+  "start": "ng serve",
+  "prebuild": "npm run generate:env",
+  "build": "ng build"
   },
   "dependencies": {
     "@angular/common": "~19.2.0",

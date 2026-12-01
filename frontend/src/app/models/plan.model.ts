@@ -1,10 +1,12 @@
-export type Language = "pl" | "en" | "ua";
+export type Language = 'pl' | 'en' | 'ua';
+
 export interface AccessibilityNeeds {
   avoid_stairs: boolean;
   avoid_transfers: boolean;
   stroller_friendly: boolean;
   induction_loop: boolean;
 }
+
 export interface PlanRequest {
   user_context: {
     language: Language;
@@ -17,13 +19,26 @@ export interface PlanRequest {
     indoor_only: boolean;
   };
 }
+
 export interface StepBase {
   id: string;
   start_time: string;
   end_time: string;
+  // Backend wall-clock dates; optional for the legacy local mock.
+  start_date_time?: string;
+  end_date_time?: string;
 }
+
+export interface PlanB {
+  title: string;
+  reason: string | null;
+  location_name: string | null;
+  cost_display: string | null;
+  source_url: string;
+}
+
 export interface ActivityStep extends StepBase {
-  type: "activity";
+  type: 'activity';
   title: string;
   category: string | null;
   description: string | null;
@@ -46,15 +61,9 @@ export interface ActivityStep extends StepBase {
   source: { name: string; url: string };
   plan_b: PlanB | null;
 }
-export interface PlanB {
-  title: string;
-  reason: string | null;
-  location_name: string | null;
-  cost_display: string | null;
-  source_url: string;
-}
+
 export interface TransitStep extends StepBase {
-  type: "transit";
+  type: 'transit';
   mode: string | null;
   line: string | null;
   from_stop: string | null;
@@ -62,11 +71,14 @@ export interface TransitStep extends StepBase {
   transfers: number | null;
   duration_minutes: number | null;
 }
+
 export interface BreakStep extends StepBase {
-  type: "break";
+  type: 'break';
   note: string | null;
 }
+
 export type TimelineStep = ActivityStep | TransitStep | BreakStep;
+
 export interface PlanResponse {
   hash: string;
   weather: {
@@ -83,4 +95,19 @@ export interface PlanResponse {
   };
   timeline: TimelineStep[];
 }
-export type Modification = "nearby" | "early" | "indoor";
+
+// Contract returned by POST /api/plan. UI-only fields are added by the adapter.
+interface BackendStepBase {
+  start_date_time: string;
+  end_date_time: string;
+}
+export type BackendActivityStep = Omit<ActivityStep, keyof StepBase | 'plan_b'> &
+  BackendStepBase & { plan_b?: PlanB | null };
+export type BackendTransitStep = Omit<TransitStep, keyof StepBase> & BackendStepBase;
+export type BackendBreakStep = Omit<BreakStep, keyof StepBase> & BackendStepBase;
+export type BackendTimelineStep = BackendActivityStep | BackendTransitStep | BackendBreakStep;
+export type BackendPlanResponse = Omit<PlanResponse, 'timeline'> & {
+  timeline: BackendTimelineStep[];
+};
+
+export type Modification = 'nearby' | 'early' | 'indoor';

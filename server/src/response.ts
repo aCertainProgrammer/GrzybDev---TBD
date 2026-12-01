@@ -97,8 +97,8 @@ function journey(item: TransitItem): PublicTimeline {
         type: 'transit', start_date_time: formatTime(a), end_date_time: formatTime(b),
         mode: step.mode, line: step.line ?? null,
         from_stop: step.from.name ?? null, to_stop: step.to.name ?? null,
-        // A single vehicle/walk leg contains no transfers. The full journey's
-        // transfer count stays available from /api/transport/options.
+        // A single vehicle/walk leg contains no transfers. The full journey's transfer count is internal; the public
+        // contract has only this leg-level transfers field.
         transfers: 0, duration_minutes: b - a,
       });
     }

@@ -15,8 +15,8 @@
       "name": "Punkt DEMO – Zaspa",
       "address": "Gdańsk, Zaspa (punkt testowy)",
       "district": "Zaspa",
-      "lat": 54.392,
-      "lng": 18.602
+      "lat": 58.392,
+      "lng": 20.602
     },
     "cost": {
       "amount_pln": 0,
