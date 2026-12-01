@@ -24,3 +24,5 @@ export { PFB, pfbListing, pfbDetail } from './pfb/dom.js';
 
 export { collectCinema } from './cinema/runner.js';
 export { CINEMA, cinemaHome, cinemaPage, moviePage } from './cinema/dom.js';
+
+export { collectEscapetime, ESCAPETIME, ESCAPETIME_PAGE } from './escapetime/runner.js';

@@ -1,3 +1,4 @@
+import { collectEscapetime, ESCAPETIME } from './escapetime/runner.js';
 import { collectCinema } from './cinema/runner.js';
 import { CINEMA } from './cinema/dom.js';
 import { MAX_EVENTS_PER_URL, MAX_EVENT_PAGE_REQUESTS } from './limits.js';
@@ -12,13 +13,13 @@ import type { HtmlExtractor } from './dom.js';
 import type { Transport } from './http.js';
 import type { RunOptions, RunOutput } from './runner.js';
 
-export type SourceId='jzg'|'ug'|'pg'|'pfb'|'kino';
-export const SOURCE_URLS={jzg:BASE,ug:UNIVERSITIES.ug.url,pg:UNIVERSITIES.pg.url,pfb:PFB.url,kino:CINEMA.url};
+export type SourceId='jzg'|'ug'|'pg'|'pfb'|'kino'|'escapetime';
+export const SOURCE_URLS={jzg:BASE,ug:UNIVERSITIES.ug.url,pg:UNIVERSITIES.pg.url,pfb:PFB.url,kino:CINEMA.url,escapetime:ESCAPETIME};
 export type SourceReport=RunOutput['report']&{id:SourceId;status:'ok'|'partial'|'failed';fatal_error?:string};
 export interface MultiRunOutput extends Omit<RunOutput,'report'>{report:RunOutput['report']&{sources:SourceReport[];sources_failed:number}}
 export function parseSources(value:string):SourceId[]{
   const ids=[...new Set(value.split(',').map(s=>s.trim().toLowerCase()).map(s=>s==='jestemzgdanska'?'jzg':s))];
-  if(!ids.length||ids.some(s=>!['jzg','ug','pg','pfb','kino'].includes(s)))throw new Error('Invalid --sources: use jzg,ug,pg,pfb,kino. GAK is not an enabled source.');
+  if(!ids.length||ids.some(s=>!['jzg','ug','pg','pfb','kino','escapetime'].includes(s)))throw new Error('Invalid --sources: use jzg,ug,pg,pfb,kino,escapetime. GAK is not an enabled source.');
   return ids as SourceId[];
 }
 export async function collectSources(sources:SourceId[],options:RunOptions,extractor:HtmlExtractor,clientFor?:(id:SourceId)=>Transport):Promise<MultiRunOutput>{
@@ -26,7 +27,7 @@ export async function collectSources(sources:SourceId[],options:RunOptions,extra
   for(const id of sources){
     try{
       const opts={...options,onProgress:options.onProgress?(p:Parameters<NonNullable<RunOptions['onProgress']>>[0])=>options.onProgress!({...p,message:`[${id}] ${p.message}`}):undefined};
-      const r=id==='jzg'?await collect(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):id==='pfb'?await collectPfb(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):id==='kino'?await collectCinema(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):await collectUniversity(id,opts,extractor,options.offlineDir?undefined:clientFor?.(id));
+      const r=id==='jzg'?await collect(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):id==='pfb'?await collectPfb(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):id==='kino'?await collectCinema(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):id==='escapetime'?await collectEscapetime(opts,extractor,options.offlineDir?undefined:clientFor?.(id)):await collectUniversity(id,opts,extractor,options.offlineDir?undefined:clientFor?.(id));
       outputs.push(r);reports.push({...r.report,id,status:r.report.collection_complete?'ok':'partial'});
     }catch(error){
       const now=new Date().toISOString();

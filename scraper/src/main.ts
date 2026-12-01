@@ -71,7 +71,8 @@ node dist/src/main.js [--from YYYY-MM-DD] [--days 5] [--output data/events.json]
   --sources jzg,ug,pg     Enabled sources (default all three); jzg retains legacy behavior
   --sources jzg,ug,pg,pfb Add the Baltic Philharmonic (pfb); defaults above unchanged
   --sources kino         Cinema schedules (Gdansk); first cinema pages + movie metadata
-  --sources jzg,ug,pg,pfb,kino  All supported sources; old defaults unchanged
+  --sources escapetime   Escape Time Metropolia bookable room slots
+  --sources jzg,ug,pg,pfb,kino,escapetime  All supported sources; old defaults unchanged
   --max-events N          Optional output-record ceiling (default: unlimited)
   --max-events-per-url N  Alias for --max-events
   --max-details N         Process at most N source event cards: 1..200 (default 200)
