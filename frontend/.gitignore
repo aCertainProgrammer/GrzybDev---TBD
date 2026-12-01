@@ -9,3 +9,4 @@ dist/
 !.env.example
 
 /src/environments/app-name.generated.ts
+/src/environments/agent.generated.ts
