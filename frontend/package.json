@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve",
-    "build": "ng build"
+  "generate:env": "node scripts/generate-env.mjs",
+  "prestart": "npm run generate:env",
+  "start": "ng serve",
+  "prebuild": "npm run generate:env",
+  "build": "ng build"
   },
   "dependencies": {
     "@angular/core": "~19.2.0",
