@@ -52,7 +52,7 @@ export class HttpClient implements Transport {
   private readonly origin: string;
   constructor(private options:HttpOptions,private fetcher:typeof fetch=fetch){
     this.origin=options.origin??'https://jestemzgdanska.pl';
-    if(!['https://jestemzgdanska.pl','https://ug.edu.pl','https://pg.edu.pl','https://www.filharmonia.gda.pl','https://www.trojmiasto.pl'].includes(this.origin))throw new Error('URL_NOT_ALLOWED: unsupported source origin');
+    if(!['https://jestemzgdanska.pl','https://ug.edu.pl','https://pg.edu.pl','https://www.filharmonia.gda.pl','https://www.trojmiasto.pl','https://widget.lock.me'].includes(this.origin))throw new Error('URL_NOT_ALLOWED: unsupported source origin');
   }
   private safe(url:string):void {const u=new URL(url);if(u.protocol!=='https:'||u.origin!==this.origin||u.port||u.username||u.password)throw new Error(`URL_NOT_ALLOWED: ${url}`);}
   private async wire(url:string,method:string,body?:URLSearchParams):Promise<{response:Response;html:string}> {

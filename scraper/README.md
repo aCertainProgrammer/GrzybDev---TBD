@@ -152,3 +152,16 @@ Przy wdrazaniu rozpakuj paczke do nowego katalogu. Nadpisanie plikow ZIP-em w st
 katalogu nie usuwa samo z siebie pozostawionego tam `tests/` ani starego `dist/tests/`.
 Nie uruchamiano testow; wykonano kompilacje i zwykle uruchomienie adaptera na zalaczonych
 plikach z rzeczywistym Cheerio. Pobieranie na zywo nie zostalo zweryfikowane.
+
+
+## Escape Time (escape roomy)
+
+Nowe źródło `escapetime` z rezerwacjami Escape Time Metropolia z widgetu Lock.me. Każdy dostępny slot jest odrębnym wydarzeniem z faktyczną datą, godziną rozpoczęcia oraz końcem wyliczonym z czasu gry. Rezerwacje zajęte i wyłączone są pomijane.
+
+```bash
+npm start -- --sources escapetime --days 5
+npm start -- --sources jzg,ug,pg,pfb,kino,escapetime --days 5
+npm start -- --sources escapetime --offline fixtures --from 2026-12-01 --days 5
+```
+
+Limit 200 zapytań HTTP na źródło pozostaje zachowany. Standardowo brak limitu liczby rekordów; opcjonalny `--max-events` nadal działa. Pozostałe źródła i domyślna lista `jzg,ug,pg` są niezmienione.
