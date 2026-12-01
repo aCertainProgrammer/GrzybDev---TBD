@@ -37,3 +37,15 @@ confirm the city for existing UG building addresses, not to supply event dates/p
 The registry is separate in src/university/venues.ts and every such use is audited.
 Explicit Sopot or another city still overrides the registry. No campus-wide GPS
 coordinates from CollegeOrUniversity JSON-LD are copied into an event.
+
+
+## Cinema adapter
+
+Based solely on three uploaded HTML files copied to fixtures/cinema/:
+- listing.html: cinema groups and inline film tooltips.
+- cinema-69882.html: venue address and dated/language-specific screenings.
+- movie-9672.html: full movie description, runtime and metadata.
+
+The adapter does not infer a screening date from a movie premiere, and does not use
+pseudo-map pixels as GPS. Source-specific metadata fallback is recorded per field.
+No live web verification was performed for this update. No test suite is included.

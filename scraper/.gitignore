@@ -5,3 +5,4 @@ data/*.json
 data/cache/
 *.lock
 __pycache__/
+dist/
