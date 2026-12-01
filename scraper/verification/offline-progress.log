@@ -1,0 +1,35 @@
+Lista [|] | 0s | Gdansk 2026-12-01..2026-12-05 | tylko JZG | limit 30
+Lista [/] | 0s | Jestem z Gdanska: pobieranie listy
+Pliki HTML [................] 0/10 0% | 0s | Indeks lokalnych plikow: 150547727.html
+Pliki HTML [#...............] 1/10 10% | 0s | Indeks lokalnych plikow: 157994468.html
+Pliki HTML [###.............] 2/10 20% | 0s | Indeks lokalnych plikow: 163842625.html
+Pliki HTML [####............] 3/10 30% | 0s | Indeks lokalnych plikow: 167647169.html
+Pliki HTML [######..........] 4/10 40% | 0s | Indeks lokalnych plikow: 167696105.html
+Pliki HTML [########........] 5/10 50% | 0s | Indeks lokalnych plikow: 168017699.html
+Pliki HTML [#########.......] 6/10 60% | 0s | Indeks lokalnych plikow: 168431702.html
+Pliki HTML [###########.....] 7/10 70% | 0s | Indeks lokalnych plikow: 168528770.html
+Pliki HTML [############....] 8/10 80% | 0s | Indeks lokalnych plikow: 168597900.html
+Pliki HTML [##############..] 9/10 90% | 0s | Indeks lokalnych plikow: 168619245.html
+Pliki HTML [################] 10/10 100% | 0s | Indeks plikow gotowy
+Lista [################] 1/1 100% | 0s | Znaleziono 21; wybrano 21 kart
+Szczegoly [................] 0/21 0% | 0s | eventy 0 | bledy 0 | z listy 0 | Start pobierania szczegolow
+Szczegoly [................] 0/21 0% | 0s | eventy 0 | bledy 0 | z listy 0 | Pobieranie: 168528770 / Andrzej Trzaska. Kolor. Forma. Materia | Wystawa GCSW Powroźnicza 13/15
+Szczegoly [................] 1/21 4% | 1s | eventy 1 | bledy 0 | z listy 0 | Zakonczono: 168528770
+Szczegoly [................] 1/21 4% | 1s | eventy 1 | bledy 0 | z listy 0 | Pobieranie: 168253292 / Kurs zarządzania stresem - dla osób 60 +. Samopomoc Plus (SH+) - kurs bezpłatny opracowany przez Światową Organizację Zdrowia (WHO).
+Szczegoly [................] 1/21 4% | 1s | eventy 1 | bledy 0 | z listy 1 | Odzyskiwanie danych z listy: 168253292
+Szczegoly [#...............] 2/21 9% | 1s | eventy 2 | bledy 0 | z listy 1 | Zakonczono: 168253292
+Szczegoly [#...............] 2/21 9% | 1s | eventy 2 | bledy 0 | z listy 1 | Pobieranie: 168497461 / Konkurs plastyczny dla dzieci “Opowieść Wigilijna”
+Szczegoly [#...............] 2/21 9% | 1s | eventy 2 | bledy 0 | z listy 2 | Odzyskiwanie danych z listy: 168497461
+Szczegoly [##..............] 3/21 14% | 1s | eventy 3 | bledy 0 | z listy 2 | Zakonczono: 168497461
+Szczegoly [##..............] 3/21 14% | 1s | eventy 3 | bledy 0 | z listy 2 | Pobieranie: 157994468 / Warsztaty ceramiczne w Manufakturze Bolesławiec Gdańsk
+Szczegoly [###.............] 4/21 19% | 2s | eventy 28 | bledy 0 | z listy 2 | Zakonczono: 157994468
+Szczegoly [###.............] 4/21 19% | 2s | eventy 28 | bledy 0 | z listy 2 | Pobieranie: 168619245 / Jarmark świąteczny - Hala Targowa
+Szczegoly [###.............] 5/21 23% | 3s | eventy 30 | bledy 0 | z listy 2 | Zakonczono: 168619245
+Szczegoly [###.............] 5/21 23% | 3s | eventy 30 | bledy 0 | z listy 2 | Zatrzymano: event_limit
+Walidacja [................] 0/1 0% | 3s | Deduplikacja, walidacja i limit wyniku
+Walidacja [################] 1/1 100% | 3s | eventy 30 | bledy 0 | z listy 2 | Gotowe: 30 rekordow; odrzucono 0
+Zapis [................] 0/3 0% | 3s | eventy 30 | bledy 0 | z listy 2 | Raport odrzucen
+Zapis [#####...........] 1/3 33% | 3s | eventy 30 | bledy 0 | z listy 2 | Atomowy zapis events.json
+Zapis [##########......] 2/3 66% | 3s | eventy 30 | bledy 0 | z listy 2 | Raport koncowy
+Zapis [################] 3/3 100% | 3s | eventy 30 | bledy 0 | z listy 2 | Gotowe
+Zapisano 30/30 rekordow. Powod zakonczenia: event_limit.

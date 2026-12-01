@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: UG listing: six cards from the event view, never menu or footer links
+ok 1 - UG listing: six cards from the event view, never menu or footer links
+  ---
+  duration_ms: 1.777366
+  type: 'test'
+  ...
+# Subtest: PG listing: seven cards, dates and hour fields; categories filter is not an event
+ok 2 - PG listing: seven cards, dates and hour fields; categories filter is not an event
+  ---
+  duration_ms: 0.32557
+  type: 'test'
+  ...
+# Subtest: UG real fixture 10881 is parsed with an actual venue
+ok 3 - UG real fixture 10881 is parsed with an actual venue
+  ---
+  duration_ms: 1097.586953
+  type: 'test'
+  ...
+# Subtest: UG real fixture 10894 is parsed with an actual venue
+ok 4 - UG real fixture 10894 is parsed with an actual venue
+  ---
+  duration_ms: 1133.053219
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11040 is parsed with an actual venue
+ok 5 - UG real fixture 11040 is parsed with an actual venue
+  ---
+  duration_ms: 1097.791915
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11054 is parsed with an actual venue
+ok 6 - UG real fixture 11054 is parsed with an actual venue
+  ---
+  duration_ms: 1170.581738
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11093 is parsed with an actual venue
+ok 7 - UG real fixture 11093 is parsed with an actual venue
+  ---
+  duration_ms: 1084.126071
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11113 is parsed with an actual venue
+ok 8 - UG real fixture 11113 is parsed with an actual venue
+  ---
+  duration_ms: 1040.900794
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4674 keeps visible hours and actual location
+ok 9 - PG real fixture 4674 keeps visible hours and actual location
+  ---
+  duration_ms: 1231.392469
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4675 keeps visible hours and actual location
+ok 10 - PG real fixture 4675 keeps visible hours and actual location
+  ---
+  duration_ms: 1167.057522
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4713 keeps visible hours and actual location
+ok 11 - PG real fixture 4713 keeps visible hours and actual location
+  ---
+  duration_ms: 1165.808204
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4731 keeps visible hours and actual location
+ok 12 - PG real fixture 4731 keeps visible hours and actual location
+  ---
+  duration_ms: 1330.605106
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4735 keeps visible hours and actual location
+ok 13 - PG real fixture 4735 keeps visible hours and actual location
+  ---
+  duration_ms: 1235.732616
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4736 keeps visible hours and actual location
+ok 14 - PG real fixture 4736 keeps visible hours and actual location
+  ---
+  duration_ms: 1275.959332
+  type: 'test'
+  ...
+# Subtest: UG duplicate class attributes tolerated; title can be read without a listing fallback
+ok 15 - UG duplicate class attributes tolerated; title can be read without a listing fallback
+  ---
+  duration_ms: 2.478575
+  type: 'test'
+  ...
+# Subtest: UG UTC attributes normalize to Warsaw only when visible time is missing
+ok 16 - UG UTC attributes normalize to Warsaw only when visible time is missing
+  ---
+  duration_ms: 1.914903
+  type: 'test'
+  ...
+# Subtest: UG visible structural time wins over an inconsistent UTC attribute
+ok 17 - UG visible structural time wins over an inconsistent UTC attribute
+  ---
+  duration_ms: 1.700695
+  type: 'test'
+  ...
+# Subtest: UG MUG has two discrete dates, never a November-December continuous event
+ok 18 - UG MUG has two discrete dates, never a November-December continuous event
+  ---
+  duration_ms: 2.340049
+  type: 'test'
+  ...
+# Subtest: UG exhibition overlaps the five-day window but never gets invented daily hours
+ok 19 - UG exhibition overlaps the five-day window but never gets invented daily hours
+  ---
+  duration_ms: 0.818446
+  type: 'test'
+  ...
+# Subtest: UG dates of publication and historic past talks are not dates of the event
+ok 20 - UG dates of publication and historic past talks are not dates of the event
+  ---
+  duration_ms: 2.05592
+  type: 'test'
+  ...
+# Subtest: UG free ticket is free; open lecture does not itself imply free entry
+ok 21 - UG free ticket is free; open lecture does not itself imply free entry
+  ---
+  duration_ms: 2.755672
+  type: 'test'
+  ...
+# Subtest: PG conference venue is Kunszt Wodny, not the generic JSON-LD campus
+ok 22 - PG conference venue is Kunszt Wodny, not the generic JSON-LD campus
+  ---
+  duration_ms: 1.068653
+  type: 'test'
+  ...
+# Subtest: PG congress uses ECS and 09:00-16:35 from dot-formatted header
+ok 23 - PG congress uses ECS and 09:00-16:35 from dot-formatted header
+  ---
+  duration_ms: 1.169625
+  type: 'test'
+  ...
+# Subtest: PG range does not turn welcome reception/deadline/gala hours into main occurrences
+ok 24 - PG range does not turn welcome reception/deadline/gala hours into main occurrences
+  ---
+  duration_ms: 0.646769
+  type: 'test'
+  ...
+# Subtest: PG retains room 205 and does not use university-wide geo coordinates
+ok 25 - PG retains room 205 and does not use university-wide geo coordinates
+  ---
+  duration_ms: 1.899177
+  type: 'test'
+  ...
+# Subtest: missing physical venue is rejected even on a university website
+ok 26 - missing physical venue is rejected even on a university website
+  ---
+  duration_ms: 0.537307
+  type: 'test'
+  ...
+# Subtest: UG listing fallback preserves confirmed date/place without guessing end
+ok 27 - UG listing fallback preserves confirmed date/place without guessing end
+  ---
+  duration_ms: 0.974294
+  type: 'test'
+  ...
+# Subtest: PG listing without detail venue is rejected; footer campus is never borrowed
+ok 28 - PG listing without detail venue is rejected; footer campus is never borrowed
+  ---
+  duration_ms: 0.283539
+  type: 'test'
+  ...
+# Subtest: university HTML with no dates is rejected
+ok 29 - university HTML with no dates is rejected
+  ---
+  duration_ms: 0.098127
+  type: 'test'
+  ...
+# Subtest: explicit Sopot rejected despite UG identity and a known street
+ok 30 - explicit Sopot rejected despite UG identity and a known street
+  ---
+  duration_ms: 1.064684
+  type: 'test'
+  ...
+# Subtest: different canonical event ID is rejected
+ok 31 - different canonical event ID is rejected
+  ---
+  duration_ms: 0.215948
+  type: 'test'
+  ...
+# Subtest: abbreviated UG listing range has two dates and MUG enumeration has two slots
+ok 32 - abbreviated UG listing range has two dates and MUG enumeration has two slots
+  ---
+  duration_ms: 0.211633
+  type: 'test'
+  ...
+# Subtest: offline five days: UG yields three, PG two; later December dates are filtered
+ok 33 - offline five days: UG yields three, PG two; later December dates are filtered
+  ---
+  duration_ms: 9881.37502
+  type: 'test'
+  ...
+# Subtest: source selectors reject GAK and accept legacy alias
+ok 34 - source selectors reject GAK and accept legacy alias
+  ---
+  duration_ms: 1.607145
+  type: 'test'
+  ...
+# Subtest: a failed source does not erase the successful source data
+ok 35 - a failed source does not erase the successful source data
+  ---
+  duration_ms: 4570.630621
+  type: 'test'
+  ...
+# Subtest: all source failures throw instead of publishing an empty replacement
+ok 36 - all source failures throw instead of publishing an empty replacement
+  ---
+  duration_ms: 0.816464
+  type: 'test'
+  ...
+# Subtest: HTTP new origins are opt-in, cookies and robots stay source-scoped
+ok 37 - HTTP new origins are opt-in, cookies and robots stay source-scoped
+  ---
+  duration_ms: 57.541111
+  type: 'test'
+  ...
+# Subtest: PG generic campus JSON-LD is not a fallback for an unspecified event venue
+ok 38 - PG generic campus JSON-LD is not a fallback for an unspecified event venue
+  ---
+  duration_ms: 0.961622
+  type: 'test'
+  ...
+# Subtest: PG non-generic Event location may safely fill an absent description location
+ok 39 - PG non-generic Event location may safely fill an absent description location
+  ---
+  duration_ms: 5.234337
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31020.637655

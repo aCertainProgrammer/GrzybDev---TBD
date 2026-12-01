@@ -1,0 +1,25 @@
+{
+  "name": "gdansk-jzg-scraper",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/main.js",
+    "scrape": "node dist/src/main.js",
+    "offline": "node dist/src/main.js --offline fixtures --from 2026-12-01 --days 5 --output data/events.offline.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "test:compiled": "node --test dist/tests/*.test.js",
+    "check": "npm test"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "22.15.0"
+  }
+}

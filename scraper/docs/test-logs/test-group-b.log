@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: real fixture 157994468: 25 valid records
+ok 1 - real fixture 157994468: 25 valid records
+  ---
+  duration_ms: 1205.92454
+  type: 'test'
+  ...
+# Subtest: real fixture 150547727: 3 valid records
+ok 2 - real fixture 150547727: 3 valid records
+  ---
+  duration_ms: 1333.496684
+  type: 'test'
+  ...
+# Subtest: real fixture 168431702: 5 valid records
+ok 3 - real fixture 168431702: 5 valid records
+  ---
+  duration_ms: 1174.127874
+  type: 'test'
+  ...
+# Subtest: real fixture 167696105: 5 valid records
+ok 4 - real fixture 167696105: 5 valid records
+  ---
+  duration_ms: 1162.606721
+  type: 'test'
+  ...
+# Subtest: real fixture 168619245: 5 valid records
+ok 5 - real fixture 168619245: 5 valid records
+  ---
+  duration_ms: 1254.146264
+  type: 'test'
+  ...
+# Subtest: real fixture 168528770: 1 valid records
+ok 6 - real fixture 168528770: 1 valid records
+  ---
+  duration_ms: 1390.565062
+  type: 'test'
+  ...
+# Subtest: real fixture 168597900: 10 valid records
+ok 7 - real fixture 168597900: 10 valid records
+  ---
+  duration_ms: 1172.555758
+  type: 'test'
+  ...
+# Subtest: real fixture 167647169: 5 valid records
+ok 8 - real fixture 167647169: 5 valid records
+  ---
+  duration_ms: 1013.71226
+  type: 'test'
+  ...
+# Subtest: real fixture 163842625: 1 valid records
+ok 9 - real fixture 163842625: 1 valid records
+  ---
+  duration_ms: 1050.65287
+  type: 'test'
+  ...
+# Subtest: real fixture 168017699: 5 valid records
+ok 10 - real fixture 168017699: 5 valid records
+  ---
+  duration_ms: 1043.229552
+  type: 'test'
+  ...
+# Subtest: all ten fixtures produce 65 unique IDs
+ok 11 - all ten fixtures produce 65 unique IDs
+  ---
+  duration_ms: 48.42825
+  type: 'test'
+  ...
+# Subtest: listing: 21 cards, 470 is reported not fabricated as loaded count
+ok 12 - listing: 21 cards, 470 is reported not fabricated as loaded count
+  ---
+  duration_ms: 0.242797
+  type: 'test'
+  ...
+# Subtest: listing: explicit public POST endpoint, serialized date filters
+ok 13 - listing: explicit public POST endpoint, serialized date filters
+  ---
+  duration_ms: 0.684
+  type: 'test'
+  ...
+# Subtest: all 35 hardcoded districts accept compact/accentless tags
+ok 14 - all 35 hardcoded districts accept compact/accentless tags
+  ---
+  duration_ms: 0.248035
+  type: 'test'
+  ...
+# Subtest: main page restores Aniolki and Srodmiescie without leaking other tags
+ok 15 - main page restores Aniolki and Srodmiescie without leaking other tags
+  ---
+  duration_ms: 0.108711
+  type: 'test'
+  ...
+# Subtest: full title is taken from aria-label, not truncated visible text
+ok 16 - full title is taken from aria-label, not truncated visible text
+  ---
+  duration_ms: 0.236538
+  type: 'test'
+  ...
+# Subtest: 00:00 in a listing does not invent midnight
+ok 17 - 00:00 in a listing does not invent midnight
+  ---
+  duration_ms: 0.592741
+  type: 'test'
+  ...
+# Subtest: URL dataFiltra is NOT a date source
+ok 18 - URL dataFiltra is NOT a date source
+  ---
+  duration_ms: 0.133557
+  type: 'test'
+  ...
+# Subtest: slashes, punctuation and malformed og URL cannot corrupt source URL
+ok 19 - slashes, punctuation and malformed og URL cannot corrupt source URL
+  ---
+  duration_ms: 2.138417
+  type: 'test'
+  ...
+# Subtest: ceramics: daily hours from description only fill missing sidebar times
+ok 20 - ceramics: daily hours from description only fill missing sidebar times
+  ---
+  duration_ms: 18.719845
+  type: 'test'
+  ...
+# Subtest: scientists: three paired sessions, 70 minutes, no Cartesian product
+ok 21 - scientists: three paired sessions, 70 minutes, no Cartesian product
+  ---
+  duration_ms: 5.18218
+  type: 'test'
+  ...
+# Subtest: elves: 120-minute visit is not a nine-hour stay or a made-up 11:00 finish
+ok 22 - elves: 120-minute visit is not a nine-hour stay or a made-up 11:00 finish
+  ---
+  duration_ms: 1.758994
+  type: 'test'
+  ...
+# Subtest: exhibition: Monday is absent and inauguration 18:00 is not opening time
+ok 23 - exhibition: Monday is absent and inauguration 18:00 is not opening time
+  ---
+  duration_ms: 0.849936
+  type: 'test'
+  ...
+# Subtest: jarmark: SIDEBAR beats weekly description, no 07:00-20:00 hybrids
+ok 24 - jarmark: SIDEBAR beats weekly description, no 07:00-20:00 hybrids
+  ---
+  duration_ms: 1.815717
+  type: 'test'
+  ...
+# Subtest: jarmark: closure conflict is reported, not silently replacing sidebar
+ok 25 - jarmark: closure conflict is reported, not silently replacing sidebar
+  ---
+  duration_ms: 1.677623
+  type: 'test'
+  ...
+# Subtest: Trzaska: one overlapping date range, not five invented daily sessions
+ok 26 - Trzaska: one overlapping date range, not five invented daily sessions
+  ---
+  duration_ms: 3.544871
+  type: 'test'
+  ...
+# Subtest: Hala: five parent records + five child records; parent keeps 13:00
+ok 27 - Hala: five parent records + five child records; parent keeps 13:00
+  ---
+  duration_ms: 3.735167
+  type: 'test'
+  ...
+# Subtest: children can be disabled without losing parent data
+ok 28 - children can be disabled without losing parent data
+  ---
+  duration_ms: 1.983499
+  type: 'test'
+  ...
+# Subtest: movie: duplicate DOM dates become exactly five distinct sessions
+ok 29 - movie: duplicate DOM dates become exactly five distinct sessions
+  ---
+  duration_ms: 2.332773
+  type: 'test'
+  ...
+# Subtest: league: 17:00-20:00 and 24 zl, never registration at 10:00 or 30-minute round
+ok 30 - league: 17:00-20:00 and 24 zl, never registration at 10:00 or 30-minute round
+  ---
+  duration_ms: 2.848869
+  type: 'test'
+  ...
+# Subtest: jazz: duplicate slots removed without inventing closing time
+ok 31 - jazz: duplicate slots removed without inventing closing time
+  ---
+  duration_ms: 2.620734
+  type: 'test'
+  ...
+# Subtest: map: only event-bound coordinates, no global map center fallback
+ok 32 - map: only event-bound coordinates, no global map center fallback
+  ---
+  duration_ms: 27.279986
+  type: 'test'
+  ...
+# Subtest: generic wheelchair icon does not imply a lift/toilet/step-free entrance
+ok 33 - generic wheelchair icon does not imply a lift/toilet/step-free entrance
+  ---
+  duration_ms: 2.171085
+  type: 'test'
+  ...
+# Subtest: missing dates rejected even when URL has a dataFiltra parameter
+ok 34 - missing dates rejected even when URL has a dataFiltra parameter
+  ---
+  duration_ms: 1.322271
+  type: 'test'
+  ...
+# Subtest: missing location cannot be replaced with just a district
+ok 35 - missing location cannot be replaced with just a district
+  ---
+  duration_ms: 0.238263
+  type: 'test'
+  ...
+# Subtest: listing-only fallback retains known date and physical place
+ok 36 - listing-only fallback retains known date and physical place
+  ---
+  duration_ms: 0.488242
+  type: 'test'
+  ...
+# Subtest: known venue registry supplies proven city, not a guessed GPS city rectangle
+ok 37 - known venue registry supplies proven city, not a guessed GPS city rectangle
+  ---
+  duration_ms: 3.130438
+  type: 'test'
+  ...
+# Subtest: explicit Sopot overrides a misleading Srodmiescie tag
+ok 38 - explicit Sopot overrides a misleading Srodmiescie tag
+  ---
+  duration_ms: 2.544802
+  type: 'test'
+  ...
+# Subtest: fallback section links do not leak latest unrelated event dates
+ok 39 - fallback section links do not leak latest unrelated event dates
+  ---
+  duration_ms: 7.165474
+  type: 'test'
+  ...
+# Subtest: incorrect listing ID is never merged
+ok 40 - incorrect listing ID is never merged
+  ---
+  duration_ms: 0.804374
+  type: 'test'
+  ...
+# Subtest: live pipeline uses POST filter/show-all then detail, with mock transport
+ok 41 - live pipeline uses POST filter/show-all then detail, with mock transport
+  ---
+  duration_ms: 4441.289173
+  type: 'test'
+  ...
+# Subtest: day hydration only fills from a matching returned sidebar date
+ok 42 - day hydration only fills from a matching returned sidebar date
+  ---
+  duration_ms: 5529.351986
+  type: 'test'
+  ...
+# Subtest: day hydration never copies Dec 1 closing time to Dec 2 if server ignores filter
+ok 43 - day hydration never copies Dec 1 closing time to Dec 2 if server ignores filter
+  ---
+  duration_ms: 5316.845036
+  type: 'test'
+  ...
+# Subtest: failed detail still recovers this card date and address, without fabricating end
+ok 44 - failed detail still recovers this card date and address, without fabricating end
+  ---
+  duration_ms: 2832.72158
+  type: 'test'
+  ...
+# Subtest: real offline pipeline respects new result limit and stops fetching
+ok 45 - real offline pipeline respects new result limit and stops fetching
+  ---
+  duration_ms: 4730.4047
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22952.900114

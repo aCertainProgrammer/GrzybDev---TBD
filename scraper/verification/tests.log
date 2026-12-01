@@ -1,0 +1,544 @@
+TAP version 13
+# Subtest: five calendar days include today and pass year boundary
+ok 1 - five calendar days include today and pass year boundary
+  ---
+  duration_ms: 2.267201
+  type: 'test'
+  ...
+# Subtest: invalid dates and fractional windows rejected
+ok 2 - invalid dates and fractional windows rejected
+  ---
+  duration_ms: 0.28671
+  type: 'test'
+  ...
+# Subtest: sidebar midnight explicitly written stays midnight
+ok 3 - sidebar midnight explicitly written stays midnight
+  ---
+  duration_ms: 1.019118
+  type: 'test'
+  ...
+# Subtest: overnight range has next end date
+ok 4 - overnight range has next end date
+  ---
+  duration_ms: 0.576035
+  type: 'test'
+  ...
+# Subtest: minutes addition crosses midnight in Warsaw, independently of host TZ
+ok 5 - minutes addition crosses midnight in Warsaw, independently of host TZ
+  ---
+  duration_ms: 19.193
+  type: 'test'
+  ...
+# Subtest: DST spring skips nonexistent 02:xx
+ok 6 - DST spring skips nonexistent 02:xx
+  ---
+  duration_ms: 0.557727
+  type: 'test'
+  ...
+# Subtest: DST ambiguous/nonexistent starts are not guessed
+ok 7 - DST ambiguous/nonexistent starts are not guessed
+  ---
+  duration_ms: 0.65977
+  type: 'test'
+  ...
+# Subtest: all Polish named date groups preserve pairing
+ok 8 - all Polish named date groups preserve pairing
+  ---
+  duration_ms: 0.624607
+  type: 'test'
+  ...
+# Subtest: multiple months and invalid month days
+ok 9 - multiple months and invalid month days
+  ---
+  duration_ms: 0.445428
+  type: 'test'
+  ...
+# Subtest: duplicates by normalized date/start prefer explicit end
+ok 10 - duplicates by normalized date/start prefer explicit end
+  ---
+  duration_ms: 0.524908
+  type: 'test'
+  ...
+# Subtest: duration of a round is not event duration
+ok 11 - duration of a round is not event duration
+  ---
+  duration_ms: 0.743977
+  type: 'test'
+  ...
+# Subtest: approximate duration is not treated as exact
+ok 12 - approximate duration is not treated as exact
+  ---
+  duration_ms: 0.322744
+  type: 'test'
+  ...
+# Subtest: weekly rules and a New Year exception
+ok 13 - weekly rules and a New Year exception
+  ---
+  duration_ms: 1.037657
+  type: 'test'
+  ...
+# Subtest: nonparsable child is isolated while valid child remains
+ok 14 - nonparsable child is isolated while valid child remains
+  ---
+  duration_ms: 2.527441
+  type: 'test'
+  ...
+# Subtest: price: lower bounds/ranges retained without exact amount
+ok 15 - price: lower bounds/ranges retained without exact amount
+  ---
+  duration_ms: 0.376065
+  type: 'test'
+  ...
+# Subtest: price: dedicated bare numeric, decimal and standard ticket
+ok 16 - price: dedicated bare numeric, decimal and standard ticket
+  ---
+  duration_ms: 0.443425
+  type: 'test'
+  ...
+# Subtest: price: sidebar free always beats a description price
+ok 17 - price: sidebar free always beats a description price
+  ---
+  duration_ms: 0.300812
+  type: 'test'
+  ...
+# Subtest: price: sidebar exact amount beats description
+ok 18 - price: sidebar exact amount beats description
+  ---
+  duration_ms: 0.372189
+  type: 'test'
+  ...
+# Subtest: price: multiline description price fills paid-but-unknown sidebar
+ok 19 - price: multiline description price fills paid-but-unknown sidebar
+  ---
+  duration_ms: 0.384437
+  type: 'test'
+  ...
+# Subtest: robots longest match and agent specificity
+ok 20 - robots longest match and agent specificity
+  ---
+  duration_ms: 0.730216
+  type: 'test'
+  ...
+# Subtest: robots end anchor and wildcard
+ok 21 - robots end anchor and wildcard
+  ---
+  duration_ms: 0.270265
+  type: 'test'
+  ...
+# Subtest: Retry-After seconds and HTTP date
+ok 22 - Retry-After seconds and HTTP date
+  ---
+  duration_ms: 0.139009
+  type: 'test'
+  ...
+# Subtest: HTTP: form POST, session cookies, success GET cache
+ok 23 - HTTP: form POST, session cookies, success GET cache
+  ---
+  duration_ms: 50.486681
+  type: 'test'
+  ...
+# Subtest: HTTP: 403 never bypassed or retried
+ok 24 - HTTP: 403 never bypassed or retried
+  ---
+  duration_ms: 2.609163
+  type: 'test'
+  ...
+# Subtest: HTTP: external hosts and private addresses cannot be fetched
+ok 25 - HTTP: external hosts and private addresses cannot be fetched
+  ---
+  duration_ms: 0.351207
+  type: 'test'
+  ...
+# Subtest: comma-separated sidebar start times are separate sessions, not a duration
+ok 26 - comma-separated sidebar start times are separate sessions, not a duration
+  ---
+  duration_ms: 0.452258
+  type: 'test'
+  ...
+# Subtest: limit: 100 source events yield only 30 records and 30 detail requests
+ok 27 - limit: 100 source events yield only 30 records and 30 detail requests
+  ---
+  duration_ms: 135.078919
+  type: 'test'
+  ...
+# Subtest: limit: 40 sessions from a single detail are deduplicated then cut to 30
+ok 28 - limit: 40 sessions from a single detail are deduplicated then cut to 30
+  ---
+  duration_ms: 2.472058
+  type: 'test'
+  ...
+# Subtest: limit: duplicate sessions do not exhaust the record quota
+ok 29 - limit: duplicate sessions do not exhaust the record quota
+  ---
+  duration_ms: 11.902174
+  type: 'test'
+  ...
+# Subtest: limit: rejected records do not exhaust the result quota
+ok 30 - limit: rejected records do not exhaust the result quota
+  ---
+  duration_ms: 3.064938
+  type: 'test'
+  ...
+# Subtest: limit: failed HTTP pages still advance progress and can recover the card
+ok 31 - limit: failed HTTP pages still advance progress and can recover the card
+  ---
+  duration_ms: 1.591517
+  type: 'test'
+  ...
+# Subtest: limit: hydration and main detail fetches share a hard 30-request budget
+ok 32 - limit: hydration and main detail fetches share a hard 30-request budget
+  ---
+  duration_ms: 24.714567
+  type: 'test'
+  ...
+# Subtest: limit: --max-details lower than 30 is applied before detail I/O
+ok 33 - limit: --max-details lower than 30 is applied before detail I/O
+  ---
+  duration_ms: 4.569514
+  type: 'test'
+  ...
+# Subtest: limit: invalid library options fail before any transport call
+ok 34 - limit: invalid library options fail before any transport call
+  ---
+  duration_ms: 0.756305
+  type: 'test'
+  ...
+# Subtest: limit: no GAK/UG source appears in transport calls or exported records
+ok 35 - limit: no GAK/UG source appears in transport calls or exported records
+  ---
+  duration_ms: 1.442204
+  type: 'test'
+  ...
+# Subtest: progress: plain output has counts and statistics but no ANSI
+ok 36 - progress: plain output has counts and statistics but no ANSI
+  ---
+  duration_ms: 2.171948
+  type: 'test'
+  ...
+# Subtest: progress: auto uses ANSI only on an actual TTY
+ok 37 - progress: auto uses ANSI only on an actual TTY
+  ---
+  duration_ms: 0.510465
+  type: 'test'
+  ...
+# Subtest: progress: off is silent, including close/status
+ok 38 - progress: off is silent, including close/status
+  ---
+  duration_ms: 0.86011
+  type: 'test'
+  ...
+# Subtest: progress: non-TTY auto is line-based and suppresses identical updates
+ok 39 - progress: non-TTY auto is line-based and suppresses identical updates
+  ---
+  duration_ms: 0.228964
+  type: 'test'
+  ...
+# Subtest: progress: unknown/zero totals never produce NaN or Infinity
+ok 40 - progress: unknown/zero totals never produce NaN or Infinity
+  ---
+  duration_ms: 0.351197
+  type: 'test'
+  ...
+# Subtest: progress: hostile text cannot inject ANSI or extra log lines
+ok 41 - progress: hostile text cannot inject ANSI or extra log lines
+  ---
+  duration_ms: 1.818138
+  type: 'test'
+  ...
+# Subtest: HTTP: GAK, UG and subdomains are rejected before any fetch
+ok 42 - HTTP: GAK, UG and subdomains are rejected before any fetch
+  ---
+  duration_ms: 1.035283
+  type: 'test'
+  ...
+# Subtest: HTTP: redirect to GAK is rejected without following it
+ok 43 - HTTP: redirect to GAK is rejected without following it
+  ---
+  duration_ms: 33.783056
+  type: 'test'
+  ...
+# Subtest: HTTP: progress reports throttling retry and cache hits
+ok 44 - HTTP: progress reports throttling retry and cache hits
+  ---
+  duration_ms: 21.024728
+  type: 'test'
+  ...
+# Subtest: real fixture 157994468: 25 valid records
+ok 45 - real fixture 157994468: 25 valid records
+  ---
+  duration_ms: 1131.437207
+  type: 'test'
+  ...
+# Subtest: real fixture 150547727: 3 valid records
+ok 46 - real fixture 150547727: 3 valid records
+  ---
+  duration_ms: 985.703195
+  type: 'test'
+  ...
+# Subtest: real fixture 168431702: 5 valid records
+ok 47 - real fixture 168431702: 5 valid records
+  ---
+  duration_ms: 1006.553816
+  type: 'test'
+  ...
+# Subtest: real fixture 167696105: 5 valid records
+ok 48 - real fixture 167696105: 5 valid records
+  ---
+  duration_ms: 1012.684627
+  type: 'test'
+  ...
+# Subtest: real fixture 168619245: 5 valid records
+ok 49 - real fixture 168619245: 5 valid records
+  ---
+  duration_ms: 951.308755
+  type: 'test'
+  ...
+# Subtest: real fixture 168528770: 1 valid records
+ok 50 - real fixture 168528770: 1 valid records
+  ---
+  duration_ms: 864.72876
+  type: 'test'
+  ...
+# Subtest: real fixture 168597900: 10 valid records
+ok 51 - real fixture 168597900: 10 valid records
+  ---
+  duration_ms: 1137.959681
+  type: 'test'
+  ...
+# Subtest: real fixture 167647169: 5 valid records
+ok 52 - real fixture 167647169: 5 valid records
+  ---
+  duration_ms: 929.265669
+  type: 'test'
+  ...
+# Subtest: real fixture 163842625: 1 valid records
+ok 53 - real fixture 163842625: 1 valid records
+  ---
+  duration_ms: 1001.903309
+  type: 'test'
+  ...
+# Subtest: real fixture 168017699: 5 valid records
+ok 54 - real fixture 168017699: 5 valid records
+  ---
+  duration_ms: 838.293833
+  type: 'test'
+  ...
+# Subtest: all ten fixtures produce 65 unique IDs
+ok 55 - all ten fixtures produce 65 unique IDs
+  ---
+  duration_ms: 34.715455
+  type: 'test'
+  ...
+# Subtest: listing: 21 cards, 470 is reported not fabricated as loaded count
+ok 56 - listing: 21 cards, 470 is reported not fabricated as loaded count
+  ---
+  duration_ms: 0.256255
+  type: 'test'
+  ...
+# Subtest: listing: explicit public POST endpoint, serialized date filters
+ok 57 - listing: explicit public POST endpoint, serialized date filters
+  ---
+  duration_ms: 0.635643
+  type: 'test'
+  ...
+# Subtest: all 35 hardcoded districts accept compact/accentless tags
+ok 58 - all 35 hardcoded districts accept compact/accentless tags
+  ---
+  duration_ms: 0.282904
+  type: 'test'
+  ...
+# Subtest: main page restores Aniolki and Srodmiescie without leaking other tags
+ok 59 - main page restores Aniolki and Srodmiescie without leaking other tags
+  ---
+  duration_ms: 0.108123
+  type: 'test'
+  ...
+# Subtest: full title is taken from aria-label, not truncated visible text
+ok 60 - full title is taken from aria-label, not truncated visible text
+  ---
+  duration_ms: 0.224476
+  type: 'test'
+  ...
+# Subtest: 00:00 in a listing does not invent midnight
+ok 61 - 00:00 in a listing does not invent midnight
+  ---
+  duration_ms: 0.115543
+  type: 'test'
+  ...
+# Subtest: URL dataFiltra is NOT a date source
+ok 62 - URL dataFiltra is NOT a date source
+  ---
+  duration_ms: 0.135002
+  type: 'test'
+  ...
+# Subtest: slashes, punctuation and malformed og URL cannot corrupt source URL
+ok 63 - slashes, punctuation and malformed og URL cannot corrupt source URL
+  ---
+  duration_ms: 2.349634
+  type: 'test'
+  ...
+# Subtest: ceramics: daily hours from description only fill missing sidebar times
+ok 64 - ceramics: daily hours from description only fill missing sidebar times
+  ---
+  duration_ms: 12.83946
+  type: 'test'
+  ...
+# Subtest: scientists: three paired sessions, 70 minutes, no Cartesian product
+ok 65 - scientists: three paired sessions, 70 minutes, no Cartesian product
+  ---
+  duration_ms: 3.299439
+  type: 'test'
+  ...
+# Subtest: elves: 120-minute visit is not a nine-hour stay or a made-up 11:00 finish
+ok 66 - elves: 120-minute visit is not a nine-hour stay or a made-up 11:00 finish
+  ---
+  duration_ms: 1.914462
+  type: 'test'
+  ...
+# Subtest: exhibition: Monday is absent and inauguration 18:00 is not opening time
+ok 67 - exhibition: Monday is absent and inauguration 18:00 is not opening time
+  ---
+  duration_ms: 0.865258
+  type: 'test'
+  ...
+# Subtest: jarmark: SIDEBAR beats weekly description, no 07:00-20:00 hybrids
+ok 68 - jarmark: SIDEBAR beats weekly description, no 07:00-20:00 hybrids
+  ---
+  duration_ms: 1.344887
+  type: 'test'
+  ...
+# Subtest: jarmark: closure conflict is reported, not silently replacing sidebar
+ok 69 - jarmark: closure conflict is reported, not silently replacing sidebar
+  ---
+  duration_ms: 1.240131
+  type: 'test'
+  ...
+# Subtest: Trzaska: one overlapping date range, not five invented daily sessions
+ok 70 - Trzaska: one overlapping date range, not five invented daily sessions
+  ---
+  duration_ms: 3.428463
+  type: 'test'
+  ...
+# Subtest: Hala: five parent records + five child records; parent keeps 13:00
+ok 71 - Hala: five parent records + five child records; parent keeps 13:00
+  ---
+  duration_ms: 1.805308
+  type: 'test'
+  ...
+# Subtest: children can be disabled without losing parent data
+ok 72 - children can be disabled without losing parent data
+  ---
+  duration_ms: 1.201632
+  type: 'test'
+  ...
+# Subtest: movie: duplicate DOM dates become exactly five distinct sessions
+ok 73 - movie: duplicate DOM dates become exactly five distinct sessions
+  ---
+  duration_ms: 1.134132
+  type: 'test'
+  ...
+# Subtest: league: 17:00-20:00 and 24 zl, never registration at 10:00 or 30-minute round
+ok 74 - league: 17:00-20:00 and 24 zl, never registration at 10:00 or 30-minute round
+  ---
+  duration_ms: 2.39958
+  type: 'test'
+  ...
+# Subtest: jazz: duplicate slots removed without inventing closing time
+ok 75 - jazz: duplicate slots removed without inventing closing time
+  ---
+  duration_ms: 6.099089
+  type: 'test'
+  ...
+# Subtest: map: only event-bound coordinates, no global map center fallback
+ok 76 - map: only event-bound coordinates, no global map center fallback
+  ---
+  duration_ms: 18.163205
+  type: 'test'
+  ...
+# Subtest: generic wheelchair icon does not imply a lift/toilet/step-free entrance
+ok 77 - generic wheelchair icon does not imply a lift/toilet/step-free entrance
+  ---
+  duration_ms: 1.850015
+  type: 'test'
+  ...
+# Subtest: missing dates rejected even when URL has a dataFiltra parameter
+ok 78 - missing dates rejected even when URL has a dataFiltra parameter
+  ---
+  duration_ms: 0.743125
+  type: 'test'
+  ...
+# Subtest: missing location cannot be replaced with just a district
+ok 79 - missing location cannot be replaced with just a district
+  ---
+  duration_ms: 0.220852
+  type: 'test'
+  ...
+# Subtest: listing-only fallback retains known date and physical place
+ok 80 - listing-only fallback retains known date and physical place
+  ---
+  duration_ms: 0.417987
+  type: 'test'
+  ...
+# Subtest: known venue registry supplies proven city, not a guessed GPS city rectangle
+ok 81 - known venue registry supplies proven city, not a guessed GPS city rectangle
+  ---
+  duration_ms: 2.559278
+  type: 'test'
+  ...
+# Subtest: explicit Sopot overrides a misleading Srodmiescie tag
+ok 82 - explicit Sopot overrides a misleading Srodmiescie tag
+  ---
+  duration_ms: 0.855443
+  type: 'test'
+  ...
+# Subtest: fallback section links do not leak latest unrelated event dates
+ok 83 - fallback section links do not leak latest unrelated event dates
+  ---
+  duration_ms: 4.27318
+  type: 'test'
+  ...
+# Subtest: incorrect listing ID is never merged
+ok 84 - incorrect listing ID is never merged
+  ---
+  duration_ms: 0.205418
+  type: 'test'
+  ...
+# Subtest: live pipeline uses POST filter/show-all then detail, with mock transport
+ok 85 - live pipeline uses POST filter/show-all then detail, with mock transport
+  ---
+  duration_ms: 3873.023711
+  type: 'test'
+  ...
+# Subtest: day hydration only fills from a matching returned sidebar date
+ok 86 - day hydration only fills from a matching returned sidebar date
+  ---
+  duration_ms: 4705.462899
+  type: 'test'
+  ...
+# Subtest: day hydration never copies Dec 1 closing time to Dec 2 if server ignores filter
+ok 87 - day hydration never copies Dec 1 closing time to Dec 2 if server ignores filter
+  ---
+  duration_ms: 4102.632198
+  type: 'test'
+  ...
+# Subtest: failed detail still recovers this card date and address, without fabricating end
+ok 88 - failed detail still recovers this card date and address, without fabricating end
+  ---
+  duration_ms: 2310.784403
+  type: 'test'
+  ...
+# Subtest: real offline pipeline respects new result limit and stops fetching
+ok 89 - real offline pipeline respects new result limit and stops fetching
+  ---
+  duration_ms: 3399.414917
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18641.991786
