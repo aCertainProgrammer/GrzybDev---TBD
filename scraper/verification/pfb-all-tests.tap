@@ -1,0 +1,1132 @@
+TAP version 13
+# Subtest: five calendar days include today and pass year boundary
+ok 1 - five calendar days include today and pass year boundary
+  ---
+  duration_ms: 2.464998
+  type: 'test'
+  ...
+# Subtest: invalid dates and fractional windows rejected
+ok 2 - invalid dates and fractional windows rejected
+  ---
+  duration_ms: 0.302909
+  type: 'test'
+  ...
+# Subtest: sidebar midnight explicitly written stays midnight
+ok 3 - sidebar midnight explicitly written stays midnight
+  ---
+  duration_ms: 1.127338
+  type: 'test'
+  ...
+# Subtest: overnight range has next end date
+ok 4 - overnight range has next end date
+  ---
+  duration_ms: 0.434183
+  type: 'test'
+  ...
+# Subtest: minutes addition crosses midnight in Warsaw, independently of host TZ
+ok 5 - minutes addition crosses midnight in Warsaw, independently of host TZ
+  ---
+  duration_ms: 23.321848
+  type: 'test'
+  ...
+# Subtest: DST spring skips nonexistent 02:xx
+ok 6 - DST spring skips nonexistent 02:xx
+  ---
+  duration_ms: 1.309398
+  type: 'test'
+  ...
+# Subtest: DST ambiguous/nonexistent starts are not guessed
+ok 7 - DST ambiguous/nonexistent starts are not guessed
+  ---
+  duration_ms: 1.568231
+  type: 'test'
+  ...
+# Subtest: all Polish named date groups preserve pairing
+ok 8 - all Polish named date groups preserve pairing
+  ---
+  duration_ms: 0.910758
+  type: 'test'
+  ...
+# Subtest: multiple months and invalid month days
+ok 9 - multiple months and invalid month days
+  ---
+  duration_ms: 0.38543
+  type: 'test'
+  ...
+# Subtest: duplicates by normalized date/start prefer explicit end
+ok 10 - duplicates by normalized date/start prefer explicit end
+  ---
+  duration_ms: 0.678995
+  type: 'test'
+  ...
+# Subtest: duration of a round is not event duration
+ok 11 - duration of a round is not event duration
+  ---
+  duration_ms: 0.980291
+  type: 'test'
+  ...
+# Subtest: approximate duration is not treated as exact
+ok 12 - approximate duration is not treated as exact
+  ---
+  duration_ms: 1.379792
+  type: 'test'
+  ...
+# Subtest: weekly rules and a New Year exception
+ok 13 - weekly rules and a New Year exception
+  ---
+  duration_ms: 0.654218
+  type: 'test'
+  ...
+# Subtest: nonparsable child is isolated while valid child remains
+ok 14 - nonparsable child is isolated while valid child remains
+  ---
+  duration_ms: 0.699676
+  type: 'test'
+  ...
+# Subtest: price: lower bounds/ranges retained without exact amount
+ok 15 - price: lower bounds/ranges retained without exact amount
+  ---
+  duration_ms: 0.281757
+  type: 'test'
+  ...
+# Subtest: price: dedicated bare numeric, decimal and standard ticket
+ok 16 - price: dedicated bare numeric, decimal and standard ticket
+  ---
+  duration_ms: 0.425009
+  type: 'test'
+  ...
+# Subtest: price: sidebar free always beats a description price
+ok 17 - price: sidebar free always beats a description price
+  ---
+  duration_ms: 0.295767
+  type: 'test'
+  ...
+# Subtest: price: sidebar exact amount beats description
+ok 18 - price: sidebar exact amount beats description
+  ---
+  duration_ms: 0.211413
+  type: 'test'
+  ...
+# Subtest: price: multiline description price fills paid-but-unknown sidebar
+ok 19 - price: multiline description price fills paid-but-unknown sidebar
+  ---
+  duration_ms: 0.42508
+  type: 'test'
+  ...
+# Subtest: robots longest match and agent specificity
+ok 20 - robots longest match and agent specificity
+  ---
+  duration_ms: 0.688069
+  type: 'test'
+  ...
+# Subtest: robots end anchor and wildcard
+ok 21 - robots end anchor and wildcard
+  ---
+  duration_ms: 0.26355
+  type: 'test'
+  ...
+# Subtest: Retry-After seconds and HTTP date
+ok 22 - Retry-After seconds and HTTP date
+  ---
+  duration_ms: 0.135681
+  type: 'test'
+  ...
+# Subtest: HTTP: form POST, session cookies, success GET cache
+ok 23 - HTTP: form POST, session cookies, success GET cache
+  ---
+  duration_ms: 47.962593
+  type: 'test'
+  ...
+# Subtest: HTTP: 403 never bypassed or retried
+ok 24 - HTTP: 403 never bypassed or retried
+  ---
+  duration_ms: 2.05391
+  type: 'test'
+  ...
+# Subtest: HTTP: external hosts and private addresses cannot be fetched
+ok 25 - HTTP: external hosts and private addresses cannot be fetched
+  ---
+  duration_ms: 0.255067
+  type: 'test'
+  ...
+# Subtest: comma-separated sidebar start times are separate sessions, not a duration
+ok 26 - comma-separated sidebar start times are separate sessions, not a duration
+  ---
+  duration_ms: 0.314936
+  type: 'test'
+  ...
+# Subtest: all three hard limits are 200
+ok 27 - all three hard limits are 200
+  ---
+  duration_ms: 0.876537
+  type: 'test'
+  ...
+# Subtest: user JSON: 157 -> 151, six semantic duplicates; retained records unchanged
+ok 28 - user JSON: 157 -> 151, six semantic duplicates; retained records unchanged
+  ---
+  duration_ms: 15.345283
+  type: 'test'
+  ...
+# Subtest: different source IDs but exact same occurrence merge
+ok 29 - different source IDs but exact same occurrence merge
+  ---
+  duration_ms: 0.81816
+  type: 'test'
+  ...
+# Subtest: another start hour does not merge
+ok 30 - another start hour does not merge
+  ---
+  duration_ms: 0.246925
+  type: 'test'
+  ...
+# Subtest: unknown time is not proof of cross-ID duplication
+ok 31 - unknown time is not proof of cross-ID duplication
+  ---
+  duration_ms: 0.321155
+  type: 'test'
+  ...
+# Subtest: other street, room or GPS does not merge
+ok 32 - other street, room or GPS does not merge
+  ---
+  duration_ms: 0.626377
+  type: 'test'
+  ...
+# Subtest: different end times are preserved for review rather than silently reconciled
+ok 33 - different end times are preserved for review rather than silently reconciled
+  ---
+  duration_ms: 0.411499
+  type: 'test'
+  ...
+# Subtest: known end prefers richer original record without mixing conflicting fields
+ok 34 - known end prefers richer original record without mixing conflicting fields
+  ---
+  duration_ms: 0.298793
+  type: 'test'
+  ...
+# Subtest: parent and child do not merge
+ok 35 - parent and child do not merge
+  ---
+  duration_ms: 0.615881
+  type: 'test'
+  ...
+# Subtest: different calendar days do not merge
+ok 36 - different calendar days do not merge
+  ---
+  duration_ms: 0.624224
+  type: 'test'
+  ...
+# Subtest: all 65 parsed JZG fixture records equal the pre-upgrade snapshot field for field
+ok 37 - all 65 parsed JZG fixture records equal the pre-upgrade snapshot field for field
+  ---
+  duration_ms: 11868.909613
+  type: 'test'
+  ...
+# Subtest: limit: 100 source events yield only 30 records and 30 detail requests
+ok 38 - limit: 100 source events yield only 30 records and 30 detail requests
+  ---
+  duration_ms: 95.696653
+  type: 'test'
+  ...
+# Subtest: limit: 40 sessions from a single detail are deduplicated then cut to 30
+ok 39 - limit: 40 sessions from a single detail are deduplicated then cut to 30
+  ---
+  duration_ms: 2.592488
+  type: 'test'
+  ...
+# Subtest: limit: duplicate sessions do not exhaust the record quota
+ok 40 - limit: duplicate sessions do not exhaust the record quota
+  ---
+  duration_ms: 3.894994
+  type: 'test'
+  ...
+# Subtest: limit: rejected records do not exhaust the result quota
+ok 41 - limit: rejected records do not exhaust the result quota
+  ---
+  duration_ms: 1.820385
+  type: 'test'
+  ...
+# Subtest: limit: failed HTTP pages still advance progress and can recover the card
+ok 42 - limit: failed HTTP pages still advance progress and can recover the card
+  ---
+  duration_ms: 1.421654
+  type: 'test'
+  ...
+# Subtest: limit: hydration and main detail fetches share a hard 200-request budget
+ok 43 - limit: hydration and main detail fetches share a hard 200-request budget
+  ---
+  duration_ms: 208.505302
+  type: 'test'
+  ...
+# Subtest: limit: --max-details lower than 30 is applied before detail I/O
+ok 44 - limit: --max-details lower than 30 is applied before detail I/O
+  ---
+  duration_ms: 5.113678
+  type: 'test'
+  ...
+# Subtest: limit: invalid library options fail before any transport call
+ok 45 - limit: invalid library options fail before any transport call
+  ---
+  duration_ms: 3.382977
+  type: 'test'
+  ...
+# Subtest: limit: no GAK/UG source appears in transport calls or exported records
+ok 46 - limit: no GAK/UG source appears in transport calls or exported records
+  ---
+  duration_ms: 1.921063
+  type: 'test'
+  ...
+# Subtest: limit: new default allows 200 records, details and no more event pages
+ok 47 - limit: new default allows 200 records, details and no more event pages
+  ---
+  duration_ms: 305.976747
+  type: 'test'
+  ...
+# Subtest: PFB repertoire has 10 scoped cards, no ticket links or menu entries
+ok 48 - PFB repertoire has 10 scoped cards, no ticket links or menu entries
+  ---
+  duration_ms: 1.723571
+  type: 'test'
+  ...
+# Subtest: PFB next page is the actual next timeline page, not the last page
+ok 49 - PFB next page is the actual next timeline page, not the last page
+  ---
+  duration_ms: 1.073018
+  type: 'test'
+  ...
+# Subtest: PFB numeric dates and source month abbreviations use local Warsaw wall time
+ok 50 - PFB numeric dates and source month abbreviations use local Warsaw wall time
+  ---
+  duration_ms: 1.985478
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2061: date, location and URL produce one valid occurrence
+ok 51 - PFB real detail 2061: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 1191.741008
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2090: date, location and URL produce one valid occurrence
+ok 52 - PFB real detail 2090: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 1065.060802
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2077: date, location and URL produce one valid occurrence
+ok 53 - PFB real detail 2077: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 1030.380157
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2078: date, location and URL produce one valid occurrence
+ok 54 - PFB real detail 2078: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 1037.548459
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2181: date, location and URL produce one valid occurrence
+ok 55 - PFB real detail 2181: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 1130.137577
+  type: 'test'
+  ...
+# Subtest: PFB real detail 1889: date, location and URL produce one valid occurrence
+ok 56 - PFB real detail 1889: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 953.166497
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2014: date, location and URL produce one valid occurrence
+ok 57 - PFB real detail 2014: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 969.462057
+  type: 'test'
+  ...
+# Subtest: PFB real detail 2081: date, location and URL produce one valid occurrence
+ok 58 - PFB real detail 2081: date, location and URL produce one valid occurrence
+  ---
+  duration_ms: 960.477194
+  type: 'test'
+  ...
+# Subtest: PFB cancellation at 09:15 is rejected, invitation to 11:15 does not clone a session
+ok 59 - PFB cancellation at 09:15 is rejected, invitation to 11:15 does not clone a session
+  ---
+  duration_ms: 822.981466
+  type: 'test'
+  ...
+# Subtest: PFB closed registration is NOT cancellation and NOT proof of sold-out tickets
+ok 60 - PFB closed registration is NOT cancellation and NOT proof of sold-out tickets
+  ---
+  duration_ms: 0.768847
+  type: 'test'
+  ...
+# Subtest: PFB sold-out event is retained and explicitly marked, never zero-priced
+ok 61 - PFB sold-out event is retained and explicitly marked, never zero-priced
+  ---
+  duration_ms: 1.237932
+  type: 'test'
+  ...
+# Subtest: PFB tickets with an external organizer have unknown price and no external fetch requirement
+ok 62 - PFB tickets with an external organizer have unknown price and no external fetch requirement
+  ---
+  duration_ms: 1.340554
+  type: 'test'
+  ...
+# Subtest: PFB child-and-carer ticket qualification is preserved
+ok 63 - PFB child-and-carer ticket qualification is preserved
+  ---
+  duration_ms: 1.462694
+  type: 'test'
+  ...
+# Subtest: PFB approximate duration is retained but no precise end is invented
+ok 64 - PFB approximate duration is retained but no precise end is invented
+  ---
+  duration_ms: 1.113627
+  type: 'test'
+  ...
+# Subtest: PFB exact whole-event duration can determine the end, but piece/program durations cannot
+ok 65 - PFB exact whole-event duration can determine the end, but piece/program durations cannot
+  ---
+  duration_ms: 17.71432
+  type: 'test'
+  ...
+# Subtest: PFB exact hour-plus-minute duration works across midnight
+ok 66 - PFB exact hour-plus-minute duration works across midnight
+  ---
+  duration_ms: 1.548902
+  type: 'test'
+  ...
+# Subtest: PFB property table has priority over the list and random description times
+ok 67 - PFB property table has priority over the list and random description times
+  ---
+  duration_ms: 0.584615
+  type: 'test'
+  ...
+# Subtest: PFB differing card start cannot supply an incompatible end
+ok 68 - PFB differing card start cannot supply an incompatible end
+  ---
+  duration_ms: 0.734006
+  type: 'test'
+  ...
+# Subtest: PFB missing detail date/price/venue can be recovered only from its own card
+ok 69 - PFB missing detail date/price/venue can be recovered only from its own card
+  ---
+  duration_ms: 0.599677
+  type: 'test'
+  ...
+# Subtest: PFB real senior card is sufficient without the absent detail fixture
+ok 70 - PFB real senior card is sufficient without the absent detail fixture
+  ---
+  duration_ms: 1.026499
+  type: 'test'
+  ...
+# Subtest: PFB no date: rejected, not filled from publication text or current clock
+ok 71 - PFB no date: rejected, not filled from publication text or current clock
+  ---
+  duration_ms: 0.191513
+  type: 'test'
+  ...
+# Subtest: PFB no venue: footer address alone is insufficient
+ok 72 - PFB no venue: footer address alone is insufficient
+  ---
+  duration_ms: 0.309808
+  type: 'test'
+  ...
+# Subtest: PFB named hall without its source contact block is not guessed
+ok 73 - PFB named hall without its source contact block is not guessed
+  ---
+  duration_ms: 0.33102
+  type: 'test'
+  ...
+# Subtest: PFB unknown and outside-city venues never inherit the PFB contact address
+ok 74 - PFB unknown and outside-city venues never inherit the PFB contact address
+  ---
+  duration_ms: 1.253054
+  type: 'test'
+  ...
+# Subtest: PFB explicit external Gdansk venue is kept, without the PFB address
+ok 75 - PFB explicit external Gdansk venue is kept, without the PFB address
+  ---
+  duration_ms: 0.637714
+  type: 'test'
+  ...
+# Subtest: PFB identity and offsite URL checks forbid cross-event metadata
+ok 76 - PFB identity and offsite URL checks forbid cross-event metadata
+  ---
+  duration_ms: 0.348596
+  type: 'test'
+  ...
+# Subtest: PFB pagination ignores unsafe endpoints and backward offsets
+ok 77 - PFB pagination ignores unsafe endpoints and backward offsets
+  ---
+  duration_ms: 0.313674
+  type: 'test'
+  ...
+# Subtest: PFB missing optional fields remain null; unknown price is never free
+ok 78 - PFB missing optional fields remain null; unknown price is never free
+  ---
+  duration_ms: 0.266013
+  type: 'test'
+  ...
+# Subtest: PFB genuine free price and minimum/range prices have distinct meanings
+ok 79 - PFB genuine free price and minimum/range prices have distinct meanings
+  ---
+  duration_ms: 2.79814
+  type: 'test'
+  ...
+# Subtest: PFB same title in different time slots remains separate
+ok 80 - PFB same title in different time slots remains separate
+  ---
+  duration_ms: 2.990174
+  type: 'test'
+  ...
+# Subtest: PFB outside five-day window is counted, not rejected
+ok 81 - PFB outside five-day window is counted, not rejected
+  ---
+  duration_ms: 0.488052
+  type: 'test'
+  ...
+# Subtest: PFB complete supplied snapshot: 9 events, 1 cancellation, 1 listing fallback, explicit partial pagination
+ok 82 - PFB complete supplied snapshot: 9 events, 1 cancellation, 1 listing fallback, explicit partial pagination
+  ---
+  duration_ms: 46.152607
+  type: 'test'
+  ...
+# Subtest: PFB --no-listing-fallback does not fabricate the absent senior detail
+ok 83 - PFB --no-listing-fallback does not fabricate the absent senior detail
+  ---
+  duration_ms: 10.041293
+  type: 'test'
+  ...
+# Subtest: PFB event limit stops HTTP fetching and has an independent 200 budget
+ok 84 - PFB event limit stops HTTP fetching and has an independent 200 budget
+  ---
+  duration_ms: 3.04159
+  type: 'test'
+  ...
+# Subtest: PFB card limit includes cancellations but not extra detail fetches
+ok 85 - PFB card limit includes cancellations but not extra detail fetches
+  ---
+  duration_ms: 1.262788
+  type: 'test'
+  ...
+# Subtest: PFB date prefilter avoids downloading details and does not add rejections
+ok 86 - PFB date prefilter avoids downloading details and does not add rejections
+  ---
+  duration_ms: 907.206313
+  type: 'test'
+  ...
+# Subtest: PFB live pagination follows the source next link and never external ticket sellers
+ok 87 - PFB live pagination follows the source next link and never external ticket sellers
+  ---
+  duration_ms: 10.448583
+  type: 'test'
+  ...
+# Subtest: PFB details unavailable: preserve card data and report fallback rather than silently dropping
+ok 88 - PFB details unavailable: preserve card data and report fallback rather than silently dropping
+  ---
+  duration_ms: 1.083623
+  type: 'test'
+  ...
+# Subtest: PFB initial layout failure is fatal, not an apparently successful empty dataset
+ok 89 - PFB initial layout failure is fatal, not an apparently successful empty dataset
+  ---
+  duration_ms: 883.890798
+  type: 'test'
+  ...
+# Subtest: PFB invalid limits fail before any network request
+ok 90 - PFB invalid limits fail before any network request
+  ---
+  duration_ms: 0.340263
+  type: 'test'
+  ...
+# Subtest: PFB progress reports listing/details/finalize using the existing progress protocol
+ok 91 - PFB progress reports listing/details/finalize using the existing progress protocol
+  ---
+  duration_ms: 1.863897
+  type: 'test'
+  ...
+# Subtest: PFB is an opt-in source while old source selectors and URLs retain their meaning
+ok 92 - PFB is an opt-in source while old source selectors and URLs retain their meaning
+  ---
+  duration_ms: 0.245343
+  type: 'test'
+  ...
+# Subtest: PFB HTTP uses its own robots, blocks ticket-host redirects and cross-source requests
+ok 93 - PFB HTTP uses its own robots, blocks ticket-host redirects and cross-source requests
+  ---
+  duration_ms: 25.454607
+  type: 'test'
+  ...
+# Subtest: all old source events are byte-equivalent to the prior snapshot; adding PFB changes only PFB records
+ok 94 - all old source events are byte-equivalent to the prior snapshot; adding PFB changes only PFB records
+  ---
+  duration_ms: 17056.741303
+  type: 'test'
+  ...
+# Subtest: progress: plain output has counts and statistics but no ANSI
+ok 95 - progress: plain output has counts and statistics but no ANSI
+  ---
+  duration_ms: 1.279883
+  type: 'test'
+  ...
+# Subtest: progress: auto uses ANSI only on an actual TTY
+ok 96 - progress: auto uses ANSI only on an actual TTY
+  ---
+  duration_ms: 0.231813
+  type: 'test'
+  ...
+# Subtest: progress: off is silent, including close/status
+ok 97 - progress: off is silent, including close/status
+  ---
+  duration_ms: 0.498988
+  type: 'test'
+  ...
+# Subtest: progress: non-TTY auto is line-based and suppresses identical updates
+ok 98 - progress: non-TTY auto is line-based and suppresses identical updates
+  ---
+  duration_ms: 0.143803
+  type: 'test'
+  ...
+# Subtest: progress: unknown/zero totals never produce NaN or Infinity
+ok 99 - progress: unknown/zero totals never produce NaN or Infinity
+  ---
+  duration_ms: 0.21662
+  type: 'test'
+  ...
+# Subtest: progress: hostile text cannot inject ANSI or extra log lines
+ok 100 - progress: hostile text cannot inject ANSI or extra log lines
+  ---
+  duration_ms: 0.98029
+  type: 'test'
+  ...
+# Subtest: HTTP: GAK, UG and subdomains are rejected before any fetch
+ok 101 - HTTP: GAK, UG and subdomains are rejected before any fetch
+  ---
+  duration_ms: 0.861253
+  type: 'test'
+  ...
+# Subtest: HTTP: redirect to GAK is rejected without following it
+ok 102 - HTTP: redirect to GAK is rejected without following it
+  ---
+  duration_ms: 17.912432
+  type: 'test'
+  ...
+# Subtest: HTTP: progress reports throttling retry and cache hits
+ok 103 - HTTP: progress reports throttling retry and cache hits
+  ---
+  duration_ms: 11.7681
+  type: 'test'
+  ...
+# Subtest: real fixture 157994468: 25 valid records
+ok 104 - real fixture 157994468: 25 valid records
+  ---
+  duration_ms: 1023.115967
+  type: 'test'
+  ...
+# Subtest: real fixture 150547727: 3 valid records
+ok 105 - real fixture 150547727: 3 valid records
+  ---
+  duration_ms: 1025.518489
+  type: 'test'
+  ...
+# Subtest: real fixture 168431702: 5 valid records
+ok 106 - real fixture 168431702: 5 valid records
+  ---
+  duration_ms: 995.399343
+  type: 'test'
+  ...
+# Subtest: real fixture 167696105: 5 valid records
+ok 107 - real fixture 167696105: 5 valid records
+  ---
+  duration_ms: 941.310465
+  type: 'test'
+  ...
+# Subtest: real fixture 168619245: 5 valid records
+ok 108 - real fixture 168619245: 5 valid records
+  ---
+  duration_ms: 1020.847303
+  type: 'test'
+  ...
+# Subtest: real fixture 168528770: 1 valid records
+ok 109 - real fixture 168528770: 1 valid records
+  ---
+  duration_ms: 1052.773148
+  type: 'test'
+  ...
+# Subtest: real fixture 168597900: 10 valid records
+ok 110 - real fixture 168597900: 10 valid records
+  ---
+  duration_ms: 961.527448
+  type: 'test'
+  ...
+# Subtest: real fixture 167647169: 5 valid records
+ok 111 - real fixture 167647169: 5 valid records
+  ---
+  duration_ms: 845.22348
+  type: 'test'
+  ...
+# Subtest: real fixture 163842625: 1 valid records
+ok 112 - real fixture 163842625: 1 valid records
+  ---
+  duration_ms: 856.862952
+  type: 'test'
+  ...
+# Subtest: real fixture 168017699: 5 valid records
+ok 113 - real fixture 168017699: 5 valid records
+  ---
+  duration_ms: 950.846033
+  type: 'test'
+  ...
+# Subtest: all ten fixtures produce 65 unique IDs
+ok 114 - all ten fixtures produce 65 unique IDs
+  ---
+  duration_ms: 32.195566
+  type: 'test'
+  ...
+# Subtest: listing: 21 cards, 470 is reported not fabricated as loaded count
+ok 115 - listing: 21 cards, 470 is reported not fabricated as loaded count
+  ---
+  duration_ms: 0.213636
+  type: 'test'
+  ...
+# Subtest: listing: explicit public POST endpoint, serialized date filters
+ok 116 - listing: explicit public POST endpoint, serialized date filters
+  ---
+  duration_ms: 0.564575
+  type: 'test'
+  ...
+# Subtest: all 35 hardcoded districts accept compact/accentless tags
+ok 117 - all 35 hardcoded districts accept compact/accentless tags
+  ---
+  duration_ms: 0.184073
+  type: 'test'
+  ...
+# Subtest: main page restores Aniolki and Srodmiescie without leaking other tags
+ok 118 - main page restores Aniolki and Srodmiescie without leaking other tags
+  ---
+  duration_ms: 0.130783
+  type: 'test'
+  ...
+# Subtest: full title is taken from aria-label, not truncated visible text
+ok 119 - full title is taken from aria-label, not truncated visible text
+  ---
+  duration_ms: 0.270801
+  type: 'test'
+  ...
+# Subtest: 00:00 in a listing does not invent midnight
+ok 120 - 00:00 in a listing does not invent midnight
+  ---
+  duration_ms: 0.075582
+  type: 'test'
+  ...
+# Subtest: URL dataFiltra is NOT a date source
+ok 121 - URL dataFiltra is NOT a date source
+  ---
+  duration_ms: 0.113087
+  type: 'test'
+  ...
+# Subtest: slashes, punctuation and malformed og URL cannot corrupt source URL
+ok 122 - slashes, punctuation and malformed og URL cannot corrupt source URL
+  ---
+  duration_ms: 1.485185
+  type: 'test'
+  ...
+# Subtest: ceramics: daily hours from description only fill missing sidebar times
+ok 123 - ceramics: daily hours from description only fill missing sidebar times
+  ---
+  duration_ms: 12.612833
+  type: 'test'
+  ...
+# Subtest: scientists: three paired sessions, 70 minutes, no Cartesian product
+ok 124 - scientists: three paired sessions, 70 minutes, no Cartesian product
+  ---
+  duration_ms: 3.091479
+  type: 'test'
+  ...
+# Subtest: elves: 120-minute visit is not a nine-hour stay or a made-up 11:00 finish
+ok 125 - elves: 120-minute visit is not a nine-hour stay or a made-up 11:00 finish
+  ---
+  duration_ms: 1.371166
+  type: 'test'
+  ...
+# Subtest: exhibition: Monday is absent and inauguration 18:00 is not opening time
+ok 126 - exhibition: Monday is absent and inauguration 18:00 is not opening time
+  ---
+  duration_ms: 0.720455
+  type: 'test'
+  ...
+# Subtest: jarmark: SIDEBAR beats weekly description, no 07:00-20:00 hybrids
+ok 127 - jarmark: SIDEBAR beats weekly description, no 07:00-20:00 hybrids
+  ---
+  duration_ms: 2.148605
+  type: 'test'
+  ...
+# Subtest: jarmark: closure conflict is reported, not silently replacing sidebar
+ok 128 - jarmark: closure conflict is reported, not silently replacing sidebar
+  ---
+  duration_ms: 1.355714
+  type: 'test'
+  ...
+# Subtest: Trzaska: one overlapping date range, not five invented daily sessions
+ok 129 - Trzaska: one overlapping date range, not five invented daily sessions
+  ---
+  duration_ms: 0.972417
+  type: 'test'
+  ...
+# Subtest: Hala: five parent records + five child records; parent keeps 13:00
+ok 130 - Hala: five parent records + five child records; parent keeps 13:00
+  ---
+  duration_ms: 4.645296
+  type: 'test'
+  ...
+# Subtest: children can be disabled without losing parent data
+ok 131 - children can be disabled without losing parent data
+  ---
+  duration_ms: 1.45472
+  type: 'test'
+  ...
+# Subtest: movie: duplicate DOM dates become exactly five distinct sessions
+ok 132 - movie: duplicate DOM dates become exactly five distinct sessions
+  ---
+  duration_ms: 1.208366
+  type: 'test'
+  ...
+# Subtest: league: 17:00-20:00 and 24 zl, never registration at 10:00 or 30-minute round
+ok 133 - league: 17:00-20:00 and 24 zl, never registration at 10:00 or 30-minute round
+  ---
+  duration_ms: 1.693323
+  type: 'test'
+  ...
+# Subtest: jazz: duplicate slots removed without inventing closing time
+ok 134 - jazz: duplicate slots removed without inventing closing time
+  ---
+  duration_ms: 5.594599
+  type: 'test'
+  ...
+# Subtest: map: only event-bound coordinates, no global map center fallback
+ok 135 - map: only event-bound coordinates, no global map center fallback
+  ---
+  duration_ms: 16.631892
+  type: 'test'
+  ...
+# Subtest: generic wheelchair icon does not imply a lift/toilet/step-free entrance
+ok 136 - generic wheelchair icon does not imply a lift/toilet/step-free entrance
+  ---
+  duration_ms: 2.097089
+  type: 'test'
+  ...
+# Subtest: missing dates rejected even when URL has a dataFiltra parameter
+ok 137 - missing dates rejected even when URL has a dataFiltra parameter
+  ---
+  duration_ms: 1.079105
+  type: 'test'
+  ...
+# Subtest: missing location cannot be replaced with just a district
+ok 138 - missing location cannot be replaced with just a district
+  ---
+  duration_ms: 0.375495
+  type: 'test'
+  ...
+# Subtest: listing-only fallback retains known date and physical place
+ok 139 - listing-only fallback retains known date and physical place
+  ---
+  duration_ms: 0.44633
+  type: 'test'
+  ...
+# Subtest: known venue registry supplies proven city, not a guessed GPS city rectangle
+ok 140 - known venue registry supplies proven city, not a guessed GPS city rectangle
+  ---
+  duration_ms: 2.874699
+  type: 'test'
+  ...
+# Subtest: explicit Sopot overrides a misleading Srodmiescie tag
+ok 141 - explicit Sopot overrides a misleading Srodmiescie tag
+  ---
+  duration_ms: 0.947531
+  type: 'test'
+  ...
+# Subtest: fallback section links do not leak latest unrelated event dates
+ok 142 - fallback section links do not leak latest unrelated event dates
+  ---
+  duration_ms: 5.004237
+  type: 'test'
+  ...
+# Subtest: incorrect listing ID is never merged
+ok 143 - incorrect listing ID is never merged
+  ---
+  duration_ms: 0.282047
+  type: 'test'
+  ...
+# Subtest: live pipeline uses POST filter/show-all then detail, with mock transport
+ok 144 - live pipeline uses POST filter/show-all then detail, with mock transport
+  ---
+  duration_ms: 3825.061926
+  type: 'test'
+  ...
+# Subtest: day hydration only fills from a matching returned sidebar date
+ok 145 - day hydration only fills from a matching returned sidebar date
+  ---
+  duration_ms: 4511.897948
+  type: 'test'
+  ...
+# Subtest: day hydration never copies Dec 1 closing time to Dec 2 if server ignores filter
+ok 146 - day hydration never copies Dec 1 closing time to Dec 2 if server ignores filter
+  ---
+  duration_ms: 4778.375488
+  type: 'test'
+  ...
+# Subtest: failed detail still recovers this card date and address, without fabricating end
+ok 147 - failed detail still recovers this card date and address, without fabricating end
+  ---
+  duration_ms: 2460.116835
+  type: 'test'
+  ...
+# Subtest: real offline pipeline respects new result limit and stops fetching
+ok 148 - real offline pipeline respects new result limit and stops fetching
+  ---
+  duration_ms: 3775.262971
+  type: 'test'
+  ...
+# Subtest: UG listing: six cards from the event view, never menu or footer links
+ok 149 - UG listing: six cards from the event view, never menu or footer links
+  ---
+  duration_ms: 1.051165
+  type: 'test'
+  ...
+# Subtest: PG listing: seven cards, dates and hour fields; categories filter is not an event
+ok 150 - PG listing: seven cards, dates and hour fields; categories filter is not an event
+  ---
+  duration_ms: 0.294816
+  type: 'test'
+  ...
+# Subtest: UG real fixture 10881 is parsed with an actual venue
+ok 151 - UG real fixture 10881 is parsed with an actual venue
+  ---
+  duration_ms: 1025.51337
+  type: 'test'
+  ...
+# Subtest: UG real fixture 10894 is parsed with an actual venue
+ok 152 - UG real fixture 10894 is parsed with an actual venue
+  ---
+  duration_ms: 1031.9896
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11040 is parsed with an actual venue
+ok 153 - UG real fixture 11040 is parsed with an actual venue
+  ---
+  duration_ms: 917.202646
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11054 is parsed with an actual venue
+ok 154 - UG real fixture 11054 is parsed with an actual venue
+  ---
+  duration_ms: 907.949896
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11093 is parsed with an actual venue
+ok 155 - UG real fixture 11093 is parsed with an actual venue
+  ---
+  duration_ms: 860.497367
+  type: 'test'
+  ...
+# Subtest: UG real fixture 11113 is parsed with an actual venue
+ok 156 - UG real fixture 11113 is parsed with an actual venue
+  ---
+  duration_ms: 771.005221
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4674 keeps visible hours and actual location
+ok 157 - PG real fixture 4674 keeps visible hours and actual location
+  ---
+  duration_ms: 1022.131639
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4675 keeps visible hours and actual location
+ok 158 - PG real fixture 4675 keeps visible hours and actual location
+  ---
+  duration_ms: 898.592998
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4713 keeps visible hours and actual location
+ok 159 - PG real fixture 4713 keeps visible hours and actual location
+  ---
+  duration_ms: 1103.476136
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4731 keeps visible hours and actual location
+ok 160 - PG real fixture 4731 keeps visible hours and actual location
+  ---
+  duration_ms: 915.689185
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4735 keeps visible hours and actual location
+ok 161 - PG real fixture 4735 keeps visible hours and actual location
+  ---
+  duration_ms: 1004.108532
+  type: 'test'
+  ...
+# Subtest: PG real fixture 4736 keeps visible hours and actual location
+ok 162 - PG real fixture 4736 keeps visible hours and actual location
+  ---
+  duration_ms: 849.562199
+  type: 'test'
+  ...
+# Subtest: UG duplicate class attributes tolerated; title can be read without a listing fallback
+ok 163 - UG duplicate class attributes tolerated; title can be read without a listing fallback
+  ---
+  duration_ms: 1.162149
+  type: 'test'
+  ...
+# Subtest: UG UTC attributes normalize to Warsaw only when visible time is missing
+ok 164 - UG UTC attributes normalize to Warsaw only when visible time is missing
+  ---
+  duration_ms: 0.93309
+  type: 'test'
+  ...
+# Subtest: UG visible structural time wins over an inconsistent UTC attribute
+ok 165 - UG visible structural time wins over an inconsistent UTC attribute
+  ---
+  duration_ms: 0.975903
+  type: 'test'
+  ...
+# Subtest: UG MUG has two discrete dates, never a November-December continuous event
+ok 166 - UG MUG has two discrete dates, never a November-December continuous event
+  ---
+  duration_ms: 0.971547
+  type: 'test'
+  ...
+# Subtest: UG exhibition overlaps the five-day window but never gets invented daily hours
+ok 167 - UG exhibition overlaps the five-day window but never gets invented daily hours
+  ---
+  duration_ms: 0.659405
+  type: 'test'
+  ...
+# Subtest: UG dates of publication and historic past talks are not dates of the event
+ok 168 - UG dates of publication and historic past talks are not dates of the event
+  ---
+  duration_ms: 1.204922
+  type: 'test'
+  ...
+# Subtest: UG free ticket is free; open lecture does not itself imply free entry
+ok 169 - UG free ticket is free; open lecture does not itself imply free entry
+  ---
+  duration_ms: 2.033177
+  type: 'test'
+  ...
+# Subtest: PG conference venue is Kunszt Wodny, not the generic JSON-LD campus
+ok 170 - PG conference venue is Kunszt Wodny, not the generic JSON-LD campus
+  ---
+  duration_ms: 0.671894
+  type: 'test'
+  ...
+# Subtest: PG congress uses ECS and 09:00-16:35 from dot-formatted header
+ok 171 - PG congress uses ECS and 09:00-16:35 from dot-formatted header
+  ---
+  duration_ms: 0.867202
+  type: 'test'
+  ...
+# Subtest: PG range does not turn welcome reception/deadline/gala hours into main occurrences
+ok 172 - PG range does not turn welcome reception/deadline/gala hours into main occurrences
+  ---
+  duration_ms: 0.428134
+  type: 'test'
+  ...
+# Subtest: PG retains room 205 and does not use university-wide geo coordinates
+ok 173 - PG retains room 205 and does not use university-wide geo coordinates
+  ---
+  duration_ms: 1.83236
+  type: 'test'
+  ...
+# Subtest: missing physical venue is rejected even on a university website
+ok 174 - missing physical venue is rejected even on a university website
+  ---
+  duration_ms: 0.738443
+  type: 'test'
+  ...
+# Subtest: UG listing fallback preserves confirmed date/place without guessing end
+ok 175 - UG listing fallback preserves confirmed date/place without guessing end
+  ---
+  duration_ms: 0.576572
+  type: 'test'
+  ...
+# Subtest: PG listing without detail venue is rejected; footer campus is never borrowed
+ok 176 - PG listing without detail venue is rejected; footer campus is never borrowed
+  ---
+  duration_ms: 0.252103
+  type: 'test'
+  ...
+# Subtest: university HTML with no dates is rejected
+ok 177 - university HTML with no dates is rejected
+  ---
+  duration_ms: 0.10804
+  type: 'test'
+  ...
+# Subtest: explicit Sopot rejected despite UG identity and a known street
+ok 178 - explicit Sopot rejected despite UG identity and a known street
+  ---
+  duration_ms: 0.901373
+  type: 'test'
+  ...
+# Subtest: different canonical event ID is rejected
+ok 179 - different canonical event ID is rejected
+  ---
+  duration_ms: 0.1285
+  type: 'test'
+  ...
+# Subtest: abbreviated UG listing range has two dates and MUG enumeration has two slots
+ok 180 - abbreviated UG listing range has two dates and MUG enumeration has two slots
+  ---
+  duration_ms: 0.387504
+  type: 'test'
+  ...
+# Subtest: offline five days: UG yields three, PG two; later December dates are filtered
+ok 181 - offline five days: UG yields three, PG two; later December dates are filtered
+  ---
+  duration_ms: 5889.25174
+  type: 'test'
+  ...
+# Subtest: source selectors reject GAK and accept legacy alias
+ok 182 - source selectors reject GAK and accept legacy alias
+  ---
+  duration_ms: 0.508882
+  type: 'test'
+  ...
+# Subtest: a failed source does not erase the successful source data
+ok 183 - a failed source does not erase the successful source data
+  ---
+  duration_ms: 2589.626109
+  type: 'test'
+  ...
+# Subtest: all source failures throw instead of publishing an empty replacement
+ok 184 - all source failures throw instead of publishing an empty replacement
+  ---
+  duration_ms: 0.589902
+  type: 'test'
+  ...
+# Subtest: HTTP new origins are opt-in, cookies and robots stay source-scoped
+ok 185 - HTTP new origins are opt-in, cookies and robots stay source-scoped
+  ---
+  duration_ms: 21.526684
+  type: 'test'
+  ...
+# Subtest: PG generic campus JSON-LD is not a fallback for an unspecified event venue
+ok 186 - PG generic campus JSON-LD is not a fallback for an unspecified event venue
+  ---
+  duration_ms: 0.42621
+  type: 'test'
+  ...
+# Subtest: PG non-generic Event location may safely fill an absent description location
+ok 187 - PG non-generic Event location may safely fill an absent description location
+  ---
+  duration_ms: 1.143881
+  type: 'test'
+  ...
+1..187
+# tests 187
+# suites 0
+# pass 187
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52209.600134

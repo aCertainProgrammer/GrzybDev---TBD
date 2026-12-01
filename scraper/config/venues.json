@@ -1,0 +1,41 @@
+[
+  {
+    "aliases": [
+      "Kino Kameralne Cafe"
+    ],
+    "city": "Gdańsk",
+    "address": "ul. Lektykarska 4, Gdańsk",
+    "source": "https://www.kinokameralnecafe.pl/kameralne-kino-w-sercu-gdanska/",
+    "checked_at": "2026-12-01"
+  },
+  {
+    "aliases": [
+      "I Like Chopin",
+      "Sala koncertowa I like Chopin"
+    ],
+    "city": "Gdańsk",
+    "address": "ul. Rajska 4C, Gdańsk",
+    "source": "https://ilikechopingdansk.com/pl/wydarzenia/i-like-chopin",
+    "checked_at": "2026-12-01"
+  },
+  {
+    "aliases": [
+      "Scena Teatralna w Domu Technika NOT",
+      "Scena Teatralna NOT",
+      "Dom Technika NOT"
+    ],
+    "city": "Gdańsk",
+    "address": "ul. Rajska 6, Gdańsk",
+    "source": "https://gdansk.enot.pl/kontakt-2",
+    "checked_at": "2026-12-01"
+  },
+  {
+    "aliases": [
+      "Stary Maneż"
+    ],
+    "city": "Gdańsk",
+    "address": "ul. J. Słowackiego 23, Gdańsk",
+    "source": "https://www.starymanez.pl/kontakt",
+    "checked_at": "2026-12-01"
+  }
+]
