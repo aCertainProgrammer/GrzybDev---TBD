@@ -1,4 +1,11 @@
 node_modules/
 dist/
 .angular/
+
+
+# Env Files #
 .env
+.env.*
+!.env.example
+
+/src/environments/app-name.generated.ts
