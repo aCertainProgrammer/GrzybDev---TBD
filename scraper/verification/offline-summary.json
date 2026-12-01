@@ -1,0 +1,13 @@
+{
+  "source": "https://jestemzgdanska.pl/pl/wydarzenia",
+  "output": "/mnt/data/jzg-update/gdansk-jzg-scraper/data/events.offline.json",
+  "events": 30,
+  "max_events_per_url": 30,
+  "rejected": 0,
+  "details": 3,
+  "detail_requests": 0,
+  "listing_fallbacks": 2,
+  "stop_reason": "event_limit",
+  "complete": false,
+  "report": "/mnt/data/jzg-update/gdansk-jzg-scraper/data/events.offline.report.json"
+}
