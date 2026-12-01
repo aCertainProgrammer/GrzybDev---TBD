@@ -1,0 +1,2977 @@
+[
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 09:45",
+    "title": "Poranny stretching (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Poranny stretching w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-001"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 10:00",
+    "title": "Rytmika i zabawa dźwiękiem (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Rytmika i zabawa dźwiękiem w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-002"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 10:15",
+    "title": "Robienie pocztówek (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Robienie pocztówek w dzielnicy Orunia. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Orunia",
+      "address": "Gdańsk, Orunia (punkt testowy)",
+      "district": "Orunia",
+      "lat": 54.3279,
+      "lng": 18.6342
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-003"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 10:30",
+    "title": "Wystawa ilustracji (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wystawa ilustracji w dzielnicy Stogi. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Stogi",
+      "address": "Gdańsk, Stogi (punkt testowy)",
+      "district": "Stogi",
+      "lat": 54.3614,
+      "lng": 18.703
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-004"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 11:00",
+    "title": "Klocki i konstrukcje (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Klocki i konstrukcje w dzielnicy Nowy Port. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Nowy Port",
+      "address": "Gdańsk, Nowy Port (punkt testowy)",
+      "district": "Nowy Port",
+      "lat": 54.396,
+      "lng": 18.6645
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-005"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 09:45",
+    "title": "Klub eksperymentów (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Klub eksperymentów w dzielnicy Aniołki. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Aniołki",
+      "address": "Gdańsk, Aniołki (punkt testowy)",
+      "district": "Aniołki",
+      "lat": 54.3681,
+      "lng": 18.6329
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-006"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 10:00",
+    "title": "Poranny klub książki (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Poranny klub książki w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-007"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 09:00",
+    "end_date_time": "01.12.2026 10:15",
+    "title": "Zabawa w improwizację (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Zabawa w improwizację w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-008"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 11:45",
+    "title": "Nordic walking dla początkujących (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Nordic walking dla początkujących w dzielnicy Morena. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Morena",
+      "address": "Gdańsk, Morena (punkt testowy)",
+      "district": "Morena",
+      "lat": 54.3664,
+      "lng": 18.5794
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-009"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 12:00",
+    "title": "Spotkanie z instrumentami (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Spotkanie z instrumentami w dzielnicy Letnica. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Letnica",
+      "address": "Gdańsk, Letnica (punkt testowy)",
+      "district": "Letnica",
+      "lat": 54.3923,
+      "lng": 18.6488
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-010"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 12:30",
+    "title": "Ceramika dla początkujących (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Ceramika dla początkujących w dzielnicy Jasień. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Jasień",
+      "address": "Gdańsk, Jasień (punkt testowy)",
+      "district": "Jasień",
+      "lat": 54.3513,
+      "lng": 18.5479
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-011"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 11:15",
+    "title": "Grafika współczesna (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Grafika współczesna w dzielnicy Siedlce. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Siedlce",
+      "address": "Gdańsk, Siedlce (punkt testowy)",
+      "district": "Siedlce",
+      "lat": 54.3552,
+      "lng": 18.6138
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-012"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 11:30",
+    "title": "Sensoryczne odkrywanie (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Sensoryczne odkrywanie w dzielnicy Ujeścisko. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Ujeścisko",
+      "address": "Gdańsk, Ujeścisko (punkt testowy)",
+      "district": "Ujeścisko",
+      "lat": 54.3377,
+      "lng": 18.5885
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-013"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 11:45",
+    "title": "Robotyka od podstaw (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Robotyka od podstaw w dzielnicy Oliwa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Oliwa",
+      "address": "Gdańsk, Oliwa (punkt testowy)",
+      "district": "Oliwa",
+      "lat": 54.4112,
+      "lng": 18.5725
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-014"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 12:00",
+    "title": "Kawa sąsiedzka (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Kawa sąsiedzka w dzielnicy Morena. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Morena",
+      "address": "Gdańsk, Morena (punkt testowy)",
+      "district": "Morena",
+      "lat": 54.3664,
+      "lng": 18.5794
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-015"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 10:30",
+    "end_date_time": "01.12.2026 12:30",
+    "title": "Warsztaty aktorskie (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Warsztaty aktorskie w dzielnicy Letnica. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Letnica",
+      "address": "Gdańsk, Letnica (punkt testowy)",
+      "district": "Letnica",
+      "lat": 54.3923,
+      "lng": 18.6488
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-016"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:30",
+    "end_date_time": "01.12.2026 14:00",
+    "title": "Zajęcia ruchowe dla mieszkańców (DEMO)",
+    "category": "sport",
+    "tags": [
+      "ruch",
+      "fitness",
+      "sport"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Otwarte zajęcia rozciągające w sali gimnastycznej. Informacje niepotwierdzone.",
+    "location": {
+      "name": "Klub Sąsiedzki na Zaspie (przykład)",
+      "address": "ul. Pilotów 15, Gdańsk (dane przykładowe)",
+      "district": "Zaspa",
+      "lat": 54.3935,
+      "lng": 18.601
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-original"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 14:00",
+    "title": "Joga i oddech (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Joga i oddech w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-017"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 12:45",
+    "title": "Wspólne śpiewanie (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wspólne śpiewanie w dzielnicy Śródmieście. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Śródmieście",
+      "address": "Gdańsk, Śródmieście (punkt testowy)",
+      "district": "Śródmieście",
+      "lat": 54.3508,
+      "lng": 18.6505
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-018"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 13:00",
+    "title": "Kreatywne notesy (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Kreatywne notesy w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-019"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 13:15",
+    "title": "Spotkanie z fotografią (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Spotkanie z fotografią w dzielnicy Wrzeszcz. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Wrzeszcz",
+      "address": "Gdańsk, Wrzeszcz (punkt testowy)",
+      "district": "Wrzeszcz",
+      "lat": 54.3793,
+      "lng": 18.6064
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-020"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 13:30",
+    "title": "Rodzinne gry zespołowe (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Rodzinne gry zespołowe w dzielnicy Śródmieście. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Śródmieście",
+      "address": "Gdańsk, Śródmieście (punkt testowy)",
+      "district": "Śródmieście",
+      "lat": 54.3508,
+      "lng": 18.6505
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-021"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 14:00",
+    "title": "Wprowadzenie do AI (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wprowadzenie do AI w dzielnicy Brzeźno. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Brzeźno",
+      "address": "Gdańsk, Brzeźno (punkt testowy)",
+      "district": "Brzeźno",
+      "lat": 54.4056,
+      "lng": 18.6218
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-022"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 12:45",
+    "title": "Konwersacje językowe (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Konwersacje językowe w dzielnicy Chełm. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Chełm",
+      "address": "Gdańsk, Chełm (punkt testowy)",
+      "district": "Chełm",
+      "lat": 54.3398,
+      "lng": 18.6086
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-023"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 12:00",
+    "end_date_time": "01.12.2026 13:00",
+    "title": "Czytanie performatywne (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Czytanie performatywne w dzielnicy Osowa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Osowa",
+      "address": "Gdańsk, Osowa (punkt testowy)",
+      "district": "Osowa",
+      "lat": 54.4247,
+      "lng": 18.487
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-024"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 14:30",
+    "title": "Zajęcia ruchowe w grupie (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Zajęcia ruchowe w grupie w dzielnicy Śródmieście. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Śródmieście",
+      "address": "Gdańsk, Śródmieście (punkt testowy)",
+      "district": "Śródmieście",
+      "lat": 54.3508,
+      "lng": 18.6505
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-025"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 14:45",
+    "title": "Podstawy gry na bębnach (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Podstawy gry na bębnach w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-026"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 15:00",
+    "title": "Warsztat makramy (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Warsztat makramy w dzielnicy Wrzeszcz. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Wrzeszcz",
+      "address": "Gdańsk, Wrzeszcz (punkt testowy)",
+      "district": "Wrzeszcz",
+      "lat": 54.3793,
+      "lng": 18.6064
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-027"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 15:30",
+    "title": "Prezentacja instalacji (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Prezentacja instalacji w dzielnicy Orunia. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Orunia",
+      "address": "Gdańsk, Orunia (punkt testowy)",
+      "district": "Orunia",
+      "lat": 54.3279,
+      "lng": 18.6342
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-028"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 14:15",
+    "title": "Małe eksperymenty (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Małe eksperymenty w dzielnicy Stogi. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Stogi",
+      "address": "Gdańsk, Stogi (punkt testowy)",
+      "district": "Stogi",
+      "lat": 54.3614,
+      "lng": 18.703
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-029"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 14:30",
+    "title": "Tajemnice nocnego nieba (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Tajemnice nocnego nieba w dzielnicy Nowy Port. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Nowy Port",
+      "address": "Gdańsk, Nowy Port (punkt testowy)",
+      "district": "Nowy Port",
+      "lat": 54.396,
+      "lng": 18.6645
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-030"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 14:45",
+    "title": "Wymiana umiejętności (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wymiana umiejętności w dzielnicy Aniołki. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Aniołki",
+      "address": "Gdańsk, Aniołki (punkt testowy)",
+      "district": "Aniołki",
+      "lat": 54.3681,
+      "lng": 18.6329
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-031"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 13:30",
+    "end_date_time": "01.12.2026 15:00",
+    "title": "Scenki i dialogi (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Scenki i dialogi w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-032"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 16:30",
+    "title": "Fitness bez sprzętu (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Fitness bez sprzętu w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-033"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 17:00",
+    "title": "Improwizacje muzyczne (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Improwizacje muzyczne w dzielnicy Wrzeszcz. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Wrzeszcz",
+      "address": "Gdańsk, Wrzeszcz (punkt testowy)",
+      "district": "Wrzeszcz",
+      "lat": 54.3793,
+      "lng": 18.6064
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-034"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 15:45",
+    "title": "Fotografia telefonem (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Fotografia telefonem w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-035"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 16:00",
+    "title": "Wernisaż prac lokalnych (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wernisaż prac lokalnych w dzielnicy Jasień. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Jasień",
+      "address": "Gdańsk, Jasień (punkt testowy)",
+      "district": "Jasień",
+      "lat": 54.3513,
+      "lng": 18.5479
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-036"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 16:15",
+    "title": "Zabawy ruchowe dla rodzin (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Zabawy ruchowe dla rodzin w dzielnicy Siedlce. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Siedlce",
+      "address": "Gdańsk, Siedlce (punkt testowy)",
+      "district": "Siedlce",
+      "lat": 54.3552,
+      "lng": 18.6138
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-037"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 16:30",
+    "title": "Bezpieczny internet (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Bezpieczny internet w dzielnicy Ujeścisko. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Ujeścisko",
+      "address": "Gdańsk, Ujeścisko (punkt testowy)",
+      "district": "Ujeścisko",
+      "lat": 54.3377,
+      "lng": 18.5885
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-038"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 17:00",
+    "title": "Otwarte planszówki (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Otwarte planszówki w dzielnicy Oliwa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Oliwa",
+      "address": "Gdańsk, Oliwa (punkt testowy)",
+      "district": "Oliwa",
+      "lat": 54.4112,
+      "lng": 18.5725
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-039"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 15:00",
+    "end_date_time": "01.12.2026 15:45",
+    "title": "Teatr ruchu (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Teatr ruchu w dzielnicy Morena. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Morena",
+      "address": "Gdańsk, Morena (punkt testowy)",
+      "district": "Morena",
+      "lat": 54.3664,
+      "lng": 18.5794
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-040"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 17:15",
+    "title": "Trening mobilności (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Trening mobilności w dzielnicy Wrzeszcz. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Wrzeszcz",
+      "address": "Gdańsk, Wrzeszcz (punkt testowy)",
+      "district": "Wrzeszcz",
+      "lat": 54.3793,
+      "lng": 18.6064
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-041"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 17:30",
+    "title": "Otwarte próby zespołu (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Otwarte próby zespołu w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-042"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 17:45",
+    "title": "Rysunek obserwacyjny (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Rysunek obserwacyjny w dzielnicy Śródmieście. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Śródmieście",
+      "address": "Gdańsk, Śródmieście (punkt testowy)",
+      "district": "Śródmieście",
+      "lat": 54.3508,
+      "lng": 18.6505
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-043"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 18:00",
+    "title": "Wystawa plakatów (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wystawa plakatów w dzielnicy Suchanino. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Suchanino",
+      "address": "Gdańsk, Suchanino (punkt testowy)",
+      "district": "Suchanino",
+      "lat": 54.3741,
+      "lng": 18.6113
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-044"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 18:30",
+    "title": "Rodzinne opowieści (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Rodzinne opowieści w dzielnicy Wrzeszcz. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Wrzeszcz",
+      "address": "Gdańsk, Wrzeszcz (punkt testowy)",
+      "district": "Wrzeszcz",
+      "lat": 54.3793,
+      "lng": 18.6064
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-045"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 17:15",
+    "title": "Podstawy programowania (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Podstawy programowania w dzielnicy Śródmieście. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Śródmieście",
+      "address": "Gdańsk, Śródmieście (punkt testowy)",
+      "district": "Śródmieście",
+      "lat": 54.3508,
+      "lng": 18.6505
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-046"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 17:30",
+    "title": "Krąg dyskusyjny (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Krąg dyskusyjny w dzielnicy Brzeźno. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Brzeźno",
+      "address": "Gdańsk, Brzeźno (punkt testowy)",
+      "district": "Brzeźno",
+      "lat": 54.4056,
+      "lng": 18.6218
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-047"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 16:30",
+    "end_date_time": "01.12.2026 17:45",
+    "title": "Próba otwarta (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Próba otwarta w dzielnicy Chełm. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Chełm",
+      "address": "Gdańsk, Chełm (punkt testowy)",
+      "district": "Chełm",
+      "lat": 54.3398,
+      "lng": 18.6086
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-048"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 19:15",
+    "title": "Taniec rekreacyjny (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Taniec rekreacyjny w dzielnicy Nowy Port. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Nowy Port",
+      "address": "Gdańsk, Nowy Port (punkt testowy)",
+      "district": "Nowy Port",
+      "lat": 54.396,
+      "lng": 18.6645
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-049"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 19:30",
+    "title": "Kameralny koncert (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Kameralny koncert w dzielnicy Aniołki. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Aniołki",
+      "address": "Gdańsk, Aniołki (punkt testowy)",
+      "district": "Aniołki",
+      "lat": 54.3681,
+      "lng": 18.6329
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-050"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 20:00",
+    "title": "Warsztat linorytu (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Warsztat linorytu w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-051"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 18:45",
+    "title": "Otwarta pracownia artystyczna (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Otwarta pracownia artystyczna w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-052"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 19:00",
+    "title": "Warsztat międzypokoleniowy (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Warsztat międzypokoleniowy w dzielnicy Orunia. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Orunia",
+      "address": "Gdańsk, Orunia (punkt testowy)",
+      "district": "Orunia",
+      "lat": 54.3279,
+      "lng": 18.6342
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": null,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-053"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 19:15",
+    "title": "Nauka przez doświadczenie (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Nauka przez doświadczenie w dzielnicy Stogi. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Stogi",
+      "address": "Gdańsk, Stogi (punkt testowy)",
+      "district": "Stogi",
+      "lat": 54.3614,
+      "lng": 18.703
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-054"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 19:30",
+    "title": "Sąsiedzki wieczór integracyjny (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Sąsiedzki wieczór integracyjny w dzielnicy Nowy Port. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Nowy Port",
+      "address": "Gdańsk, Nowy Port (punkt testowy)",
+      "district": "Nowy Port",
+      "lat": 54.396,
+      "lng": 18.6645
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-055"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 18:00",
+    "end_date_time": "01.12.2026 20:00",
+    "title": "Spektakl kameralny (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Spektakl kameralny w dzielnicy Aniołki. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Aniołki",
+      "address": "Gdańsk, Aniołki (punkt testowy)",
+      "district": "Aniołki",
+      "lat": 54.3681,
+      "lng": 18.6329
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-056"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 21:30",
+    "title": "Wieczorna gimnastyka (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczorna gimnastyka w dzielnicy Ujeścisko. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Ujeścisko",
+      "address": "Gdańsk, Ujeścisko (punkt testowy)",
+      "district": "Ujeścisko",
+      "lat": 54.3377,
+      "lng": 18.5885
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-057"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 20:15",
+    "title": "Wieczór muzyki akustycznej (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczór muzyki akustycznej w dzielnicy Oliwa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Oliwa",
+      "address": "Gdańsk, Oliwa (punkt testowy)",
+      "district": "Oliwa",
+      "lat": 54.4112,
+      "lng": 18.5725
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-058"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 20:30",
+    "title": "Ozdoby zimowe DIY (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Ozdoby zimowe DIY w dzielnicy Morena. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Morena",
+      "address": "Gdańsk, Morena (punkt testowy)",
+      "district": "Morena",
+      "lat": 54.3664,
+      "lng": 18.5794
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-059"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 20:45",
+    "title": "Wieczór sztuki i rozmowy (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczór sztuki i rozmowy w dzielnicy Letnica. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Letnica",
+      "address": "Gdańsk, Letnica (punkt testowy)",
+      "district": "Letnica",
+      "lat": 54.3923,
+      "lng": 18.6488
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-060"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 21:00",
+    "title": "Rodzinny klub zabaw (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Rodzinny klub zabaw w dzielnicy Jasień. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Jasień",
+      "address": "Gdańsk, Jasień (punkt testowy)",
+      "district": "Jasień",
+      "lat": 54.3513,
+      "lng": 18.5479
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-061"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 21:30",
+    "title": "Wieczorny pokaz eksperymentów (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczorny pokaz eksperymentów w dzielnicy Siedlce. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Siedlce",
+      "address": "Gdańsk, Siedlce (punkt testowy)",
+      "district": "Siedlce",
+      "lat": 54.3552,
+      "lng": 18.6138
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-062"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 20:15",
+    "title": "Wieczorne rozmowy przy grach (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczorne rozmowy przy grach w dzielnicy Ujeścisko. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Ujeścisko",
+      "address": "Gdańsk, Ujeścisko (punkt testowy)",
+      "district": "Ujeścisko",
+      "lat": 54.3377,
+      "lng": 18.5885
+    },
+    "cost": {
+      "amount_pln": 20,
+      "display": "20 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-063"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "01.12.2026 19:30",
+    "end_date_time": "01.12.2026 20:30",
+    "title": "Wieczór monodramu (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczór monodramu w dzielnicy Oliwa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Oliwa",
+      "address": "Gdańsk, Oliwa (punkt testowy)",
+      "district": "Oliwa",
+      "lat": 54.4112,
+      "lng": 18.5725
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-01/event-064"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 09:00",
+    "end_date_time": "02.12.2026 10:00",
+    "title": "Poranny stretching (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Poranny stretching w dzielnicy Brzeźno. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Brzeźno",
+      "address": "Gdańsk, Brzeźno (punkt testowy)",
+      "district": "Brzeźno",
+      "lat": 54.4056,
+      "lng": 18.6218
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-065"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 09:00",
+    "end_date_time": "02.12.2026 11:00",
+    "title": "Wystawa ilustracji (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wystawa ilustracji w dzielnicy Suchanino. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Suchanino",
+      "address": "Gdańsk, Suchanino (punkt testowy)",
+      "district": "Suchanino",
+      "lat": 54.3741,
+      "lng": 18.6113
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-066"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 10:30",
+    "end_date_time": "02.12.2026 12:30",
+    "title": "Spotkanie z instrumentami (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Spotkanie z instrumentami w dzielnicy Aniołki. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Aniołki",
+      "address": "Gdańsk, Aniołki (punkt testowy)",
+      "district": "Aniołki",
+      "lat": 54.3681,
+      "lng": 18.6329
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-067"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 10:30",
+    "end_date_time": "02.12.2026 11:15",
+    "title": "Ceramika dla początkujących (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Ceramika dla początkujących w dzielnicy Zaspa. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Zaspa",
+      "address": "Gdańsk, Zaspa (punkt testowy)",
+      "district": "Zaspa",
+      "lat": 54.392,
+      "lng": 18.602
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-068"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 12:00",
+    "end_date_time": "02.12.2026 12:45",
+    "title": "Joga i oddech (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Joga i oddech w dzielnicy Śródmieście. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Śródmieście",
+      "address": "Gdańsk, Śródmieście (punkt testowy)",
+      "district": "Śródmieście",
+      "lat": 54.3508,
+      "lng": 18.6505
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": false,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-069"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 12:00",
+    "end_date_time": "02.12.2026 12:45",
+    "title": "Wprowadzenie do AI (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wprowadzenie do AI w dzielnicy Siedlce. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Siedlce",
+      "address": "Gdańsk, Siedlce (punkt testowy)",
+      "district": "Siedlce",
+      "lat": 54.3552,
+      "lng": 18.6138
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-070"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 13:30",
+    "end_date_time": "02.12.2026 15:30",
+    "title": "Warsztat makramy (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Warsztat makramy w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-071"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 13:30",
+    "end_date_time": "02.12.2026 14:30",
+    "title": "Małe eksperymenty (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Małe eksperymenty w dzielnicy Suchanino. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Suchanino",
+      "address": "Gdańsk, Suchanino (punkt testowy)",
+      "district": "Suchanino",
+      "lat": 54.3741,
+      "lng": 18.6113
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-072"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 15:00",
+    "end_date_time": "02.12.2026 15:45",
+    "title": "Improwizacje muzyczne (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Improwizacje muzyczne w dzielnicy Przymorze. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Przymorze",
+      "address": "Gdańsk, Przymorze (punkt testowy)",
+      "district": "Przymorze",
+      "lat": 54.4022,
+      "lng": 18.5974
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-073"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 16:30",
+    "end_date_time": "02.12.2026 17:45",
+    "title": "Krąg dyskusyjny (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Krąg dyskusyjny w dzielnicy Siedlce. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Siedlce",
+      "address": "Gdańsk, Siedlce (punkt testowy)",
+      "district": "Siedlce",
+      "lat": 54.3552,
+      "lng": 18.6138
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-074"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 18:00",
+    "end_date_time": "02.12.2026 19:00",
+    "title": "Otwarta pracownia artystyczna (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Otwarta pracownia artystyczna w dzielnicy Chełm. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Chełm",
+      "address": "Gdańsk, Chełm (punkt testowy)",
+      "district": "Chełm",
+      "lat": 54.3398,
+      "lng": 18.6086
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-075"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "02.12.2026 19:30",
+    "end_date_time": "02.12.2026 20:45",
+    "title": "Wieczór monodramu (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczór monodramu w dzielnicy Stogi. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Stogi",
+      "address": "Gdańsk, Stogi (punkt testowy)",
+      "district": "Stogi",
+      "lat": 54.3614,
+      "lng": 18.703
+    },
+    "cost": {
+      "amount_pln": 45,
+      "display": "45 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": false,
+      "elevator": false,
+      "accessible_toilet": false,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-02/event-076"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 09:00",
+    "end_date_time": "03.12.2026 10:15",
+    "title": "Poranny stretching (DEMO)",
+    "category": "sport",
+    "tags": [
+      "sport",
+      "ruch",
+      "fitness"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Poranny stretching w dzielnicy Siedlce. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Siedlce",
+      "address": "Gdańsk, Siedlce (punkt testowy)",
+      "district": "Siedlce",
+      "lat": 54.3552,
+      "lng": 18.6138
+    },
+    "cost": {
+      "amount_pln": 10,
+      "display": "10 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-077"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 10:30",
+    "end_date_time": "03.12.2026 11:30",
+    "title": "Ceramika dla początkujących (DEMO)",
+    "category": "warsztaty",
+    "tags": [
+      "warsztaty",
+      "rękodzieło",
+      "twórczość"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Ceramika dla początkujących w dzielnicy Brzeźno. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Brzeźno",
+      "address": "Gdańsk, Brzeźno (punkt testowy)",
+      "district": "Brzeźno",
+      "lat": 54.4056,
+      "lng": 18.6218
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-078"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 12:00",
+    "end_date_time": "03.12.2026 13:15",
+    "title": "Wspólne śpiewanie (DEMO)",
+    "category": "muzyka",
+    "tags": [
+      "muzyka",
+      "koncert",
+      "spotkanie"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wspólne śpiewanie w dzielnicy Wrzeszcz. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Wrzeszcz",
+      "address": "Gdańsk, Wrzeszcz (punkt testowy)",
+      "district": "Wrzeszcz",
+      "lat": 54.3793,
+      "lng": 18.6064
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": false,
+      "accessible_toilet": true,
+      "induction_loop": false
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-079"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 13:30",
+    "end_date_time": "03.12.2026 14:45",
+    "title": "Małe eksperymenty (DEMO)",
+    "category": "rodzina",
+    "tags": [
+      "rodzina",
+      "dzieci",
+      "zabawa"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Małe eksperymenty w dzielnicy Morena. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Morena",
+      "address": "Gdańsk, Morena (punkt testowy)",
+      "district": "Morena",
+      "lat": 54.3664,
+      "lng": 18.5794
+    },
+    "cost": {
+      "amount_pln": null,
+      "display": "brak danych"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-080"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 15:00",
+    "end_date_time": "03.12.2026 16:00",
+    "title": "Otwarte planszówki (DEMO)",
+    "category": "spotkanie",
+    "tags": [
+      "spotkanie",
+      "integracja",
+      "rozmowy"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Otwarte planszówki w dzielnicy Suchanino. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Suchanino",
+      "address": "Gdańsk, Suchanino (punkt testowy)",
+      "district": "Suchanino",
+      "lat": 54.3741,
+      "lng": 18.6113
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-081"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 16:30",
+    "end_date_time": "03.12.2026 17:15",
+    "title": "Wystawa plakatów (DEMO)",
+    "category": "wystawa",
+    "tags": [
+      "sztuka",
+      "wystawa",
+      "kultura"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wystawa plakatów w dzielnicy Nowy Port. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Nowy Port",
+      "address": "Gdańsk, Nowy Port (punkt testowy)",
+      "district": "Nowy Port",
+      "lat": 54.396,
+      "lng": 18.6645
+    },
+    "cost": {
+      "amount_pln": 30,
+      "display": "30 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": true
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-082"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 18:00",
+    "end_date_time": "03.12.2026 20:00",
+    "title": "Nauka przez doświadczenie (DEMO)",
+    "category": "nauka",
+    "tags": [
+      "nauka",
+      "technologia",
+      "edukacja"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Nauka przez doświadczenie w dzielnicy Morena. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Morena",
+      "address": "Gdańsk, Morena (punkt testowy)",
+      "district": "Morena",
+      "lat": 54.3664,
+      "lng": 18.5794
+    },
+    "cost": {
+      "amount_pln": 0,
+      "display": "Bezpłatne"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": true,
+      "elevator": true,
+      "accessible_toilet": true,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-083"
+    }
+  },
+  {
+    "type": "activity",
+    "start_date_time": "03.12.2026 19:30",
+    "end_date_time": "03.12.2026 21:00",
+    "title": "Wieczór monodramu (DEMO)",
+    "category": "teatr",
+    "tags": [
+      "teatr",
+      "kultura",
+      "warsztaty"
+    ],
+    "description": "FIKCYJNE WYDARZENIE TESTOWE. Wieczór monodramu w dzielnicy Suchanino. Wpis służy wyłącznie do testów planera; nie jest ofertą rzeczywistego organizatora.",
+    "location": {
+      "name": "Punkt DEMO – Suchanino",
+      "address": "Gdańsk, Suchanino (punkt testowy)",
+      "district": "Suchanino",
+      "lat": 54.3741,
+      "lng": 18.6113
+    },
+    "cost": {
+      "amount_pln": 65,
+      "display": "65 zł"
+    },
+    "is_indoor": true,
+    "accessibility": {
+      "step_free_access": null,
+      "elevator": null,
+      "accessible_toilet": null,
+      "induction_loop": null
+    },
+    "source": {
+      "name": "DANE TESTOWE — WYDARZENIE FIKCYJNE",
+      "url": "https://example.org/demo/gdansk/2026-12-03/event-084"
+    }
+  }
+]
