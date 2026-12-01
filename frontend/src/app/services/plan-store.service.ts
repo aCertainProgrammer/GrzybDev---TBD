@@ -1,32 +1,25 @@
-import { Injectable, computed, inject, signal } from "@angular/core";
-import {
-  ActivityStep,
-  Modification,
-  PlanRequest,
-  PlanResponse,
-} from "../models/plan.model";
-import { AccessibilityService } from "./accessibility.service";
-import { ApiService } from "./api.service";
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { ActivityStep, Modification, PlanRequest, PlanResponse } from '../models/plan.model';
+import { AccessibilityService } from './accessibility.service';
+import { ApiService } from './api.service';
 
-@Injectable({ providedIn: "root" })
+@Injectable({ providedIn: 'root' })
 export class PlanStoreService {
   private readonly api = inject(ApiService);
   private readonly a = inject(AccessibilityService);
-  private last: PlanRequest | null = null;
+  private readonly last = signal<PlanRequest | null>(null);
   private nearby = false;
   private generation = 0;
 
   readonly isMock = this.api.useMockData;
+  readonly lastRequest = this.last.asReadonly();
   readonly planSignal = signal<PlanResponse | null>(null);
   readonly loading = signal(false);
   readonly error = signal(false);
   readonly selectedStepId = signal<string | null>(null);
-  readonly activities = computed(
-    () =>
-      this.planSignal()?.timeline.filter(
-        (step): step is ActivityStep => step.type === "activity",
-      ) ?? [],
-  );
+  readonly activities = computed(() => this.planSignal()?.timeline.filter(
+    (step): step is ActivityStep => step.type === 'activity',
+  ) ?? []);
 
   setPlan(plan: PlanResponse): void {
     this.planSignal.set(plan);
@@ -34,9 +27,9 @@ export class PlanStoreService {
   }
 
   reset(): void {
-    // Ignore any old response that arrives after preferences have changed.
+    // Invalidate pending responses after interests change.
     this.generation += 1;
-    this.last = null;
+    this.last.set(null);
     this.nearby = false;
     this.planSignal.set(null);
     this.selectedStepId.set(null);
@@ -44,49 +37,48 @@ export class PlanStoreService {
     this.error.set(false);
   }
 
-  async generate(request: PlanRequest, nearby = false): Promise<void> {
-    if (this.loading()) return;
+  async generate(request: PlanRequest, nearby = false): Promise<PlanResponse | null> {
+    if (this.loading()) return null;
+
     const generation = ++this.generation;
     const snapshot = structuredClone(request);
-    this.last = snapshot;
-    this.nearby = nearby;
     this.loading.set(true);
     this.error.set(false);
+
     try {
       const plan = await this.api.generate(snapshot, nearby);
-      if (generation === this.generation) this.setPlan(plan);
-    } catch {
-      if (generation === this.generation) this.error.set(true);
+      if (generation !== this.generation) return null;
+
+      this.last.set(snapshot);
+      this.nearby = nearby;
+      this.setPlan(plan);
+      return plan;
+    } catch (error: unknown) {
+      if (generation === this.generation) {
+        console.error('[PlanStore] Generation failed:', error);
+        this.error.set(true);
+      }
+      return null;
     } finally {
       if (generation === this.generation) this.loading.set(false);
     }
   }
 
-  async modify(kind: Modification): Promise<void> {
-    if (this.last === null || this.loading()) return;
-    const request = structuredClone(this.last);
+  async modify(kind: Modification): Promise<PlanResponse | null> {
+    const previousRequest = this.last();
+    if (previousRequest === null || this.loading()) return null;
+    if (kind === 'nearby' && !this.isMock) return null;
+
+    const request = structuredClone(previousRequest);
     const context = request.user_context;
     context.language = this.a.language();
-    if (kind === "early" && context.time_window.end > "18:00") {
-      if (context.time_window.start >= "18:00") {
-        const plan = this.planSignal();
-        if (plan !== null) {
-          this.setPlan({
-            ...plan,
-            timeline: [],
-            summary: {
-              estimated_cost_pln: 0,
-              has_unknown_prices: false,
-              activities_count: 0,
-              total_duration_minutes: 0,
-            },
-          });
-        }
-        return;
-      }
-      context.time_window.end = "18:00";
+
+    if (kind === 'early') {
+      if (context.time_window.start >= '18:00') return null;
+      if (context.time_window.end > '18:00') context.time_window.end = '18:00';
     }
-    if (kind === "indoor") context.indoor_only = true;
-    await this.generate(request, this.nearby || kind === "nearby");
+    if (kind === 'indoor') context.indoor_only = true;
+
+    return this.generate(request, this.nearby || kind === 'nearby');
   }
 }
