@@ -1,3 +1,4 @@
+
 import {
   Component,
   ChangeDetectionStrategy,
@@ -7,6 +8,54 @@ import {
 } from '@angular/core';
 
 import { ElevenLabsService } from '../../services/elevenlabs.service';
+import { AccessibilityService } from '../../services/accessibility.service';
+
+const translations = {
+  pl: {
+    title: 'Asystent głosowy',
+    description: 'Zaplanuj dzień, rozmawiając z przewodnikiem.',
+    ready: 'Gotowy do rozmowy',
+    connecting: 'Łączenie z asystentem…',
+    disconnecting: 'Zamykanie rozmowy…',
+    speaking: 'Asystent mówi',
+    listening: 'Asystent słucha',
+    start: 'Porozmawiaj z asystentem',
+    stop: 'Zakończ rozmowę',
+    privacy: 'Rozmowa wymaga dostępu do mikrofonu. Głos jest przetwarzany przez ElevenLabs.',
+    transcript: 'Ostatnia wypowiedź:',
+    error: 'Wystąpił błąd asystenta głosowego.',
+  },
+
+  en: {
+    title: 'Voice assistant',
+    description: 'Plan your day by talking to your guide.',
+    ready: 'Ready to talk',
+    connecting: 'Connecting to the assistant…',
+    disconnecting: 'Ending the conversation…',
+    speaking: 'Assistant is speaking',
+    listening: 'Assistant is listening',
+    start: 'Talk to the assistant',
+    stop: 'End conversation',
+    privacy: 'The conversation requires microphone access. Voice is processed by ElevenLabs.',
+    transcript: 'Last message:',
+    error: 'A voice assistant error occurred.',
+  },
+
+  ua: {
+    title: 'Голосовий помічник',
+    description: 'Сплануйте свій день, спілкуючись із гідом.',
+    ready: 'Готовий до розмови',
+    connecting: 'Підключення до помічника…',
+    disconnecting: 'Завершення розмови…',
+    speaking: 'Помічник говорить',
+    listening: 'Помічник слухає',
+    start: 'Поговорити з помічником',
+    stop: 'Завершити розмову',
+    privacy: 'Для розмови потрібен доступ до мікрофона. Голос обробляється ElevenLabs.',
+    transcript: 'Останнє повідомлення:',
+    error: 'Сталася помилка голосового помічника.',
+  },
+} as const;
 
 @Component({
   selector: 'app-voice-assistant',
@@ -16,9 +65,9 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
   template: `
     <section class="panel voice-panel">
 
-      <h2>Asystent głosowy</h2>
+      <h2>{{ labels().title }}</h2>
 
-      <p>Zaplanuj dzień, rozmawiając z przewodnikiem.</p>
+      <p>{{ labels().description }}</p>
 
       <div
         class="voice-orb"
@@ -54,8 +103,7 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
         @case ('disconnected') {
 
           <p class="hint">
-            Rozmowa wymaga dostępu do mikrofonu.
-            Głos jest przetwarzany przez ElevenLabs.
+            {{ labels().privacy }}
           </p>
 
           <button
@@ -63,7 +111,7 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
             class="primary"
             (click)="voice.start()">
 
-            Porozmawiaj z asystentem
+            {{ labels().start }}
 
           </button>
 
@@ -72,7 +120,7 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
         @case ('connecting') {
 
           <button type="button" disabled>
-            Łączenie…
+            {{ labels().connecting }}
           </button>
 
         }
@@ -84,21 +132,16 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
             class="stop-button"
             (click)="voice.stop()">
 
-            Zakończ rozmowę
+            {{ labels().stop }}
 
           </button>
-
-          <p class="hint">
-            Możesz mówić również podczas
-            wypowiedzi asystenta.
-          </p>
 
         }
 
         @case ('disconnecting') {
 
           <button type="button" disabled>
-            Zamykanie rozmowy…
+            {{ labels().disconnecting }}
           </button>
 
         }
@@ -108,7 +151,7 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
 
         <div class="transcript">
 
-          <strong>Ostatnia wypowiedź:</strong>
+          <strong>{{ labels().transcript }}</strong>
 
           <p>{{ voice.transcript() }}</p>
 
@@ -119,7 +162,7 @@ import { ElevenLabsService } from '../../services/elevenlabs.service';
       @if (voice.error()) {
 
         <p class="error" role="alert">
-          {{ voice.error() }}
+          {{ labels().error }}
         </p>
 
       }
@@ -208,23 +251,30 @@ export class VoiceAssistantComponent implements OnDestroy {
 
   readonly voice = inject(ElevenLabsService);
 
+  private readonly accessibility = inject(AccessibilityService);
+
+  readonly labels = computed(() =>
+    translations[this.accessibility.language()]
+  );
+
   readonly statusLabel = computed(() => {
+    const labels = this.labels();
 
     switch (this.voice.status()) {
 
       case 'connecting':
-        return 'Łączenie z asystentem…';
+        return labels.connecting;
 
       case 'disconnecting':
-        return 'Zamykanie rozmowy…';
+        return labels.disconnecting;
 
       case 'connected':
         return this.voice.mode() === 'speaking'
-          ? 'Asystent mówi'
-          : 'Asystent słucha';
+          ? labels.speaking
+          : labels.listening;
 
       default:
-        return 'Gotowy do rozmowy';
+        return labels.ready;
     }
   });
 
