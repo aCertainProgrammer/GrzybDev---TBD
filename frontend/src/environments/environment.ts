@@ -1,5 +1,8 @@
+import { appName } from './app-name.generated';
+
 export const environment = {
-  apiUrl: "http://localhost:8000",
+  appName,
+  apiUrl: 'http://localhost:8000',
   useMockData: true,
-  elevenLabsAgentId: "",
+  elevenLabsAgentId: ''
 };

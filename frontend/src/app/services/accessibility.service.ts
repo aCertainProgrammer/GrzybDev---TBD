@@ -1,7 +1,6 @@
 import { Injectable, signal, effect } from "@angular/core";
 import { Language } from "../models/plan.model";
 const words = {
-  title: ["Gdańsk na dziś", "Gdańsk today", "Гданськ сьогодні"],
   senior: [
     "Tryb uproszczony / Duży tekst",
     "Simple mode / Large text",
