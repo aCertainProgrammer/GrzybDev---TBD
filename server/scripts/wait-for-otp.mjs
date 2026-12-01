@@ -65,12 +65,14 @@ export async function waitForOtp({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     await loadEnv();
+    if (process.env.OTP_ENABLED !== 'true') throw new Error('Routing OTP jest wyłączony (OTP_ENABLED).');
+    if (process.argv.includes('--check-enabled')) process.exit(0);
     const endpoint = process.env.OTP_URL ?? 'http://localhost:8080/otp/gtfs/v1';
     const seconds = Number(process.env.OTP_WAIT_TIMEOUT_SECONDS ?? '900');
     if (!Number.isSafeInteger(seconds) || seconds <= 0) {
       throw new TypeError('OTP_WAIT_TIMEOUT_SECONDS must be a positive integer.');
     }
-    console.log(`Checking OTP readiness at ${endpoint}`);
+    console.log('Sprawdzanie gotowości OTP.');
     let routes = [];
     const agencies = await waitForOtp({
       endpoint,
@@ -81,7 +83,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       },
     });
     console.log(`OTP GraphQL ready. Imported agencies: ${agencies.length}; routes: ${routes.length}; tram lines: ${routes.filter(x => x.mode === 'TRAM').length}.`);
-    console.log('Readiness is not a guarantee of routes or schedule validity. Use start.cmd check.');
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

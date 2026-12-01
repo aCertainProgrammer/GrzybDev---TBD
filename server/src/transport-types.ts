@@ -1,12 +1,14 @@
 import type { AccessibilityNeeds, Coordinates, PlannerOptions, TransitItem, TravelPoint, TravelQuery } from './types.js';
 
-export type TransportMode = 'walk' | 'transit' | 'car';
+export type TransportMode = 'walk' | 'transit' | 'car' | 'bicycle';
 export type PublicTransportMode = 'TRAM' | 'BUS' | 'RAIL' | 'SUBWAY' | 'FERRY' | 'TROLLEYBUS';
 
 export interface TransportPreferences {
   /** Default: walk and transit. A car must additionally be declared available. */
   modes?: TransportMode[];
   car_available?: boolean;
+  has_transit_pass?: boolean;
+  has_bike_or_scooter?: boolean;
   max_walk_minutes?: number;
   max_transfers?: number;
   transit_modes?: PublicTransportMode[];
@@ -52,7 +54,7 @@ export interface TransportOption extends TransitItem {
   walking_minutes: number;
   steps: RouteStep[];
   provider: 'opentripplanner';
-  cost_basis: 'walking' | 'existing_pass' | 'resolver' | 'unknown';
+  cost_basis: 'walking' | 'personal_bicycle' | 'single_ticket' | 'existing_pass' | 'resolver' | 'unknown';
   cost_is_estimate: boolean;
   realtime: boolean;
   accessibility_requested: boolean;

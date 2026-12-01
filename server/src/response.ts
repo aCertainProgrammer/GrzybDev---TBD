@@ -108,7 +108,7 @@ function journey(item: TransitItem): PublicTimeline {
   return output;
 }
 
-/** Public contract adapter used by HTTP and both CLI entrypoints.
+/** Public HTTP response contract.
  * It does not invent weather, prices, accessibility, routes or events.
  * The result is a detached, field-by-field projection, not the internal object. */
 export function toPlanResponse(result: PlannerResult): PlanResponse {

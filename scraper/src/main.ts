@@ -65,11 +65,11 @@ async function main(): Promise<void> {
     strict: true,
   });
   if (values.help) {
-    console.log(`Gdansk scraper: Jestem z Gdanska + UG + PG, optional PFB (NO GAK)
+    console.log(`Gdansk scraper: Jestem z Gdanska + UG + PG, optional PFB
 
 node dist/src/main.js [--from YYYY-MM-DD] [--days 5] [--output data/events.json]
-  --sources jzg,ug,pg     Enabled sources (default all three); jzg retains legacy behavior
-  --sources jzg,ug,pg,pfb Add the Baltic Philharmonic (pfb); defaults above unchanged
+  --sources jzg,ug,pg     Enabled sources (default all three)
+  --sources jzg,ug,pg,pfb Add the Baltic Philharmonic (pfb)
   --max-events N          Result records per source/listing URL: 1..200 (default 200)
   --max-events-per-url N  Alias for --max-events
   --max-details N         Process at most N source event cards: 1..200 (default 200)

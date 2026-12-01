@@ -8,12 +8,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prestart": "npm run build --silent",
     "start": "node dist/src/main.js",
-    "scrape": "node dist/src/main.js",
-    "offline": "node dist/src/main.js --offline fixtures --from 2026-12-01 --days 5 --output data/events.offline.json",
-    "test": "npm run build && node --test dist/tests/*.test.js",
-    "test:compiled": "node --test dist/tests/*.test.js",
-    "check": "npm test"
+    "scrape": "npm start --"
   },
   "dependencies": {
     "cheerio": "1.0.0"

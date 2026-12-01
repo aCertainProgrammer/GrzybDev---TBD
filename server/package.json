@@ -8,15 +8,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "npm run serve",
-    "demo": "npm run build --silent && node scripts/plan.mjs",
-    "test": "npm run build --silent && node --test tests/*.test.mjs",
-    "serve": "npm run build --silent && node scripts/server.mjs",
-    "plan:api": "npm run build --silent && node scripts/plan-async.mjs",
-    "data:download": "node scripts/download-data.mjs",
-    "data:refresh": "node scripts/download-data.mjs --gtfs-only",
-    "routing:check": "npm run build --silent && node scripts/check-routing.mjs",
-    "test:live": "npm run routing:check"
+    "prestart": "npm run build --silent",
+    "start": "node scripts/server.mjs",
+    "data:download": "node scripts/download-data.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

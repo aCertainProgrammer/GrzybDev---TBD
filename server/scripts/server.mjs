@@ -1,8 +1,8 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { buildPlanAsync, createOtpTravelProvider, normalizeEvent, readEvents, RoutingUnavailableError, toPlanResponse } from '../dist/index.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildPlanAsync, createOtpTravelProvider, hasCoordinates, normalizeEvent, readEvents, RoutingUnavailableError, toPlanResponse } from '../dist/index.js';
 import { loadEnv } from './env.mjs';
 
 // A GTFS calendar range can disprove coverage, not prove that a trip runs on a day.
@@ -38,16 +38,36 @@ async function readJsonBody(req) {
   return value;
 }
 
-/** One public HTTP endpoint: POST /api/plan. No HTML, demo UI, or separate transport API.
- * Passing an empty feed is an operational error, not a successful empty itinerary.
- * A nonempty feed with no matching events can still legitimately return an empty plan. */
-export function createApiServer({ provider, events, allowedOrigin = 'http://localhost:4200', gtfsCoverage = null }) {
-  if (typeof provider !== 'function') throw new TypeError('A routing provider is required.');
-  if (!Array.isArray(events)) throw new TypeError('Events must be an array.');
-  const validatedEvents = events.map(normalizeEvent).filter(Boolean);
-  if (validatedEvents.length !== events.length) {
-    console.warn(`[planer/api] Skipped ${events.length - validatedEvents.length} invalid event records.`);
+// Accept exact, unambiguous venue names or addresses from the current export.
+function resolveStart(location, records) {
+  if (!location || typeof location.query !== 'string' || !location.query.trim()) {
+    throw new TypeError('Podaj punkt startowy.');
   }
+  if (location.lat != null || location.lng != null) {
+    if (!hasCoordinates(location)) throw new TypeError('Nieprawidłowe współrzędne punktu startowego.');
+    return location;
+  }
+  const key = value => typeof value === 'string' ? value.trim().toLocaleLowerCase('pl-PL').replace(/\s+/g, ' ') : '';
+  const query = key(location.query);
+  if (query === 'zaspa') return { ...location, lat: 54.3912, lng: 18.6041 };
+  const pair = /^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/.exec(query);
+  if (pair) {
+    const point = { ...location, lat: Number(pair[1]), lng: Number(pair[2]) };
+    return hasCoordinates(point) ? point : null;
+  }
+  const points = new Map();
+  for (const record of records) {
+    const point = record?.location;
+    if (point && hasCoordinates(point) && (key(point.name) === query || key(point.address) === query)) {
+      points.set(`${point.lat},${point.lng}`, { ...location, lat: point.lat, lng: point.lng });
+    }
+  }
+  return points.size === 1 ? points.values().next().value : null;
+}
+
+export function createApiServer({ provider, events, loadEvents, allowedOrigin = 'http://localhost:4200', gtfsCoverage = null }) {
+  if (typeof provider !== 'function') throw new TypeError('A routing provider is required.');
+  if (typeof loadEvents !== 'function' && !Array.isArray(events)) throw new TypeError('An event feed is required.');
   return createServer(async (req, res) => {
     let path;
     try {
@@ -81,34 +101,46 @@ export function createApiServer({ provider, events, allowedOrigin = 'http://loca
       if (!input.user_context || typeof input.user_context !== 'object' || Array.isArray(input.user_context)) {
         throw new TypeError('Missing or invalid user_context.');
       }
-      // Both request and response retain the user's existing JSON contract.
-      // Retain the former optional flags for backwards compatibility, but never
-      // expose transport internals or demo controls to the browser.
       const settings = input.planner_options ?? {};
       if (typeof settings !== 'object' || settings === null || Array.isArray(settings)) {
         throw new TypeError('Invalid planner_options.');
       }
-      for (const flag of ['allow_unknown_transport_prices', 'require_verified_accessible_routes']) {
+      for (const flag of ['allow_unknown_event_prices', 'allow_unknown_transport_prices', 'require_verified_accessible_routes']) {
         if (settings[flag] !== undefined && typeof settings[flag] !== 'boolean') {
           throw new TypeError(`Invalid ${flag}.`);
         }
       }
-      if (validatedEvents.length === 0) {
-        console.error('[planer/api] No valid events configured. Check EVENTS_FILE in .env.');
-        return responseJson(res, 503, {
-          error: 'NO_EVENTS_LOADED',
-          message: 'Brak wydarzeń w EVENTS_FILE. Wskaż plik JSON ze scrapera albo uruchom .\\start.cmd demo do testów.',
-        });
+      let records;
+      try {
+        records = loadEvents ? await loadEvents() : events;
+      } catch (error) {
+        console.error('[planer/api] EVENTS_FILE:', error.message);
+        return responseJson(res, 503, { error: 'NO_EVENTS_LOADED', message: 'Nie udało się odczytać eksportu scrapera.' });
       }
-      if (needsTransit(input.user_context.transport_preferences) &&
-          dateOutsideGtfs(input.user_context.date, gtfsCoverage)) {
-        return responseJson(res, 503, {
-          error: 'GTFS_DATE_UNAVAILABLE',
-          message: `No GTFS service data for ${input.user_context.date}. Refresh GTFS and rebuild OTP.`,
-        });
+      const validatedEvents = records.map(normalizeEvent).filter(Boolean);
+      if (!validatedEvents.length) {
+        return responseJson(res, 503, { error: 'NO_EVENTS_LOADED', message: 'Eksport nie zawiera wydarzeń z kompletnym terminem.' });
+      }
+      const origin = resolveStart(input.user_context.start_location, records);
+      if (!origin) {
+        return responseJson(res, 400, { error: 'UNKNOWN_START_LOCATION', message: 'Nie można jednoznacznie ustalić punktu startowego. Podaj współrzędne.' });
+      }
+      input.user_context.start_location = origin;
+      const context = input.user_context;
+      if (needsTransit(context.transport_preferences) && dateOutsideGtfs(context.date, gtfsCoverage)) {
+        const prefs = context.transport_preferences ?? {};
+        const car = context.car_available ?? prefs.car_available;
+        const bicycle = context.has_bike_or_scooter ?? prefs.has_bike_or_scooter;
+        const modes = prefs.modes ?? ['walk', 'transit', ...(car ? ['car'] : []), ...(bicycle ? ['bicycle'] : [])];
+        const alternatives = Array.isArray(modes) ? modes.filter(mode => mode !== 'transit') : [];
+        if (!alternatives.length || !(car && alternatives.includes('car') || bicycle && alternatives.includes('bicycle'))) {
+          return responseJson(res, 503, { error: 'GTFS_DATE_UNAVAILABLE', message: 'Brak rozkładu komunikacji dla wybranej daty.' });
+        }
+        context.transport_preferences = { ...prefs, modes: alternatives };
       }
       const result = await buildPlanAsync({ user_context: input.user_context }, validatedEvents, {
         travelProvider: provider,
+        allowUnknownPrices: settings.allow_unknown_event_prices === true,
         allowUnknownTransportPrices: settings.allow_unknown_transport_prices === true,
         requireVerifiedAccessibleRoutes: settings.require_verified_accessible_routes !== false,
       });
@@ -134,18 +166,10 @@ export function createApiServer({ provider, events, allowedOrigin = 'http://loca
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   await loadEnv();
-  const eventsPath = process.env.EVENTS_FILE ? resolve(process.env.EVENTS_FILE) : new URL('../data/events.json', import.meta.url);
-  const events = readEvents(JSON.parse(await readFile(eventsPath, 'utf8')));
-  console.log(`[planer] Loaded ${events.length} event records from ${String(eventsPath)}.`);
-  if (!events.length) console.warn('[planer] EMPTY EVENT FEED: POST /api/plan will return 503 NO_EVENTS_LOADED.');
-  const usingDemo = events.some(e => String(e?.source?.name ?? '').includes('FIKCYJNE')) ||
-    String(eventsPath).replaceAll('\\', '/').endsWith('examples/events.json');
-  if (usingDemo) {
-    console.warn('[planer] TEST DATA ONLY: EVENTS_FILE contains DEMO events, NOT real activities. Never use for public recommendations.');
-  }
-  if (events.some(e => e?.source?.url === 'https://gak.gda.pl/wydarzenia/przyklad-1')) {
-    console.warn('[planer] Unverified example source URL /przyklad-1 detected.');
-  }
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const eventsPath = resolve(root, process.env.EVENTS_FILE || '../scraper/data/events.json');
+  const loadEvents = async () => readEvents(JSON.parse(await readFile(eventsPath, 'utf8')));
+  console.log(`[planer] EVENTS_FILE: ${eventsPath}`);
   let gtfsCoverage = null;
   try {
     const sourceInfo = JSON.parse(await readFile(new URL('../otp/data/sources.json', import.meta.url), 'utf8'));
@@ -153,10 +177,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   } catch (error) {
     if (error.code !== 'ENOENT') console.warn('[planer] Could not inspect GTFS metadata:', error.message);
   }
-  const provider = createOtpTravelProvider({ endpoint: process.env.OTP_URL });
-  const server = createApiServer({ provider, events, gtfsCoverage, allowedOrigin: process.env.ALLOWED_ORIGIN });
+  const rate = process.env.CAR_COST_PLN_PER_KM?.trim();
+  const carRate = rate ? Number(rate) : null;
+  if (carRate !== null && (!Number.isFinite(carRate) || carRate <= 0)) throw new RangeError('Invalid CAR_COST_PLN_PER_KM');
+  const provider = process.env.OTP_ENABLED === 'true' ? createOtpTravelProvider({
+    endpoint: process.env.OTP_URL,
+    fareResolver: async route => {
+      if (route.mode_group !== 'car' || carRate === null || route.distance_meters === null) return null;
+      return { amount_pln: Math.ceil(route.distance_meters * carRate / 10) / 100, is_estimate: true };
+    },
+  }) : async () => {
+    throw new RoutingUnavailableError('Routing OTP jest wyłączony.');
+  };
+  const server = createApiServer({ provider, loadEvents, gtfsCoverage, allowedOrigin: process.env.ALLOWED_ORIGIN });
   const port = Number(process.env.API_PORT ?? 3000), host = process.env.API_HOST ?? '127.0.0.1';
   if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new RangeError('Invalid API_PORT');
   server.requestTimeout = 30_000;
-  server.listen(port, host, () => console.log(`REST JSON: POST http://${host}:${port}/api/plan | OTP: ${process.env.OTP_URL ?? 'http://localhost:8080/otp/gtfs/v1'}`));
+  server.listen(port, host, () => console.log(`REST JSON: POST http://${host}:${port}/api/plan`));
 }

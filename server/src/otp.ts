@@ -112,8 +112,9 @@ function normalizeItinerary(value: unknown, mode: TransportMode, q: TravelQuery)
   const departure = parseInstant(first.start_time)!, arrival = parseInstant(last.end_time)!;
   const earliest = warsawInstant(q.earliest_departure), latest = warsawInstant(q.arrive_by);
   if (departure < earliest || arrival > latest) return null;
-  const rides = steps.filter(s => s.mode !== 'walk' && s.mode !== 'wait' && s.mode !== 'car');
+  const rides = steps.filter(s => s.mode !== 'walk' && s.mode !== 'wait' && s.mode !== 'car' && s.mode !== 'bicycle');
   if (mode === 'transit' && rides.length === 0 || mode === 'walk' && steps.some(s => s.mode !== 'walk' && s.mode !== 'wait') || mode === 'car' && !steps.some(s => s.mode === 'car')) return null;
+  if (mode === 'bicycle' && !steps.some(s => s.mode === 'bicycle')) return null;
   const transfers = number(itinerary.numberOfTransfers);
   if (transfers === null || !Number.isSafeInteger(transfers) || transfers < 0) throw new TypeError('Missing OTP transfer count');
   const accessRequested = q.accessibility_needs.avoid_stairs || q.accessibility_needs.stroller_friendly;
@@ -136,8 +137,8 @@ function normalizeItinerary(value: unknown, mode: TransportMode, q: TravelQuery)
     departure_time: first.start_time, arrival_time: last.end_time, duration_seconds: (arrival - departure) / 1000,
     distance_meters: allDistancesKnown ? Math.round(steps.reduce((n, s) => n + s.distance_meters!, 0)) : null,
     walking_minutes: steps.filter(s => s.mode === 'walk').reduce((n, s) => n + s.duration_seconds / 60, 0),
-    is_estimate: mode !== 'transit', cost_pln: mode === 'walk' ? 0 : null,
-    cost_basis: mode === 'walk' ? 'walking' : 'unknown', cost_is_estimate: false,
+    is_estimate: mode !== 'transit', cost_pln: mode === 'walk' || mode === 'bicycle' ? 0 : null,
+    cost_basis: mode === 'walk' ? 'walking' : mode === 'bicycle' ? 'personal_bicycle' : 'unknown', cost_is_estimate: false,
     step_free_access: stepFree, stroller_friendly: hasBarrier ? false : null,
     steps, provider: 'opentripplanner', realtime: rides.some(s => s.realtime), accessibility_requested: accessRequested,
     warnings, attribution: ['OpenStreetMap contributors (ODbL 1.0)', ...(rides.length ? ['ZTM Gdansk / Otwarty Gdansk (CC BY)'] : [])],
@@ -192,7 +193,7 @@ export function createOtpTravelProvider(config: OtpProviderOptions = {}): AsyncT
     const modes = mode === 'transit'
       ? { transitOnly: true, transit: { access: ['WALK'], egress: ['WALK'], transfer: ['WALK'],
         ...(q.transport_preferences?.transit_modes ? { transit: q.transport_preferences.transit_modes.map(m => ({ mode: m })) } : {}) } }
-      : { directOnly: true, direct: [mode === 'car' ? 'CAR' : 'WALK'] };
+      : { directOnly: true, direct: [mode.toUpperCase()] };
     const accessible = q.accessibility_needs.avoid_stairs || q.accessibility_needs.stroller_friendly;
     const variables = { origin: location(q.from), destination: location(q.to),
       dateTime: { latestArrival: instantIso(warsawInstant(q.arrive_by)) }, modes,
@@ -212,18 +213,29 @@ export function createOtpTravelProvider(config: OtpProviderOptions = {}): AsyncT
       for (const edge of connection.edges) {
         const route = normalizeItinerary(obj(edge).node, mode, q);
         if (!route) continue;
-        const rides = route.steps.filter(s => s.mode !== 'walk' && s.mode !== 'wait' && s.mode !== 'car');
+        const rides = route.steps.filter(s => s.mode !== 'walk' && s.mode !== 'wait' && s.mode !== 'car' && s.mode !== 'bicycle');
         const passes = q.transport_preferences?.transit_pass_agency_ids ?? [];
-        if (mode === 'transit' && rides.length && rides.every(s => s.agency_id !== null && passes.includes(s.agency_id))) {
+        const isLocalRide = (s: RouteStep) => s.agency_id === 'ZTM:0' && (s.mode === 'tram' || s.mode === 'bus');
+        const covered = (s: RouteStep) => (s.agency_id !== null && passes.includes(s.agency_id)) ||
+          (q.transport_preferences?.has_transit_pass === true && isLocalRide(s));
+        if (mode === 'transit' && rides.length && rides.every(covered)) {
           route.cost_pln = 0; route.cost_basis = 'existing_pass';
           route.warnings.push('Koszt przyrostowy 0 zl na podstawie zadeklarowanego waznego biletu dla wskazanych operatorow.');
-        } else if (mode !== 'walk' && config.fareResolver) {
+        } else if (route.cost_pln === null && config.fareResolver) {
           const fare = await config.fareResolver(structuredClone(route), structuredClone(q));
           if (fare !== null) {
             if (moneyCents(fare.amount_pln) === null || typeof fare.is_estimate !== 'boolean') throw new TypeError('Invalid fareResolver result');
             route.cost_pln = fare.amount_pln; route.cost_basis = 'resolver'; route.cost_is_estimate = fare.is_estimate;
             if (fare.is_estimate) route.warnings.push('Cena transportu jest szacunkiem, nie gwarantowana oplata.');
           }
+        }
+        if (mode === 'transit' && route.cost_pln === null && rides.length && rides.every(s => covered(s) || isLocalRide(s))) {
+          // Budget each connection separately using full-price Gdańsk tickets.
+          const unpaid = rides.filter(s => !covered(s));
+          const span = Date.parse(unpaid.at(-1)!.end_time) - Date.parse(unpaid[0]!.start_time);
+          const singles = unpaid.filter((s, i) => i === 0 || !s.stay_on_vehicle).length * 480;
+          route.cost_pln = Math.min(singles, span <= 75 * 60_000 ? 600 : Infinity, 2200) / 100;
+          route.cost_basis = 'single_ticket';
         }
         if (route.cost_pln === null) route.warnings.push('Cena transportu: brak danych. Nie jest to darmowy przejazd.');
         options.push(route);

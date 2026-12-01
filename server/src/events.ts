@@ -34,7 +34,7 @@ export function normalizeEvent(raw: unknown): ActivityEvent | null {
     location: { name: text(location.name), address: text(location.address), district: text(location.district),
       lat: coordinate(location.lat, 90), lng: coordinate(location.lng, 180) },
     cost: { amount_pln: cents === null ? null : cents / 100,
-      display: cents === null ? 'brak danych' : text(cost.display) ?? (cents === 0 ? 'Bezpłatne' : `${cents / 100} zł`) },
+      display: text(cost.display) ?? (cents === null ? 'brak danych' : cents === 0 ? 'Bezpłatne' : `${cents / 100} zł`) },
     is_indoor: flag(e.is_indoor),
     accessibility: { step_free_access: flag(a.step_free_access), elevator: flag(a.elevator),
       accessible_toilet: flag(a.accessible_toilet), induction_loop: flag(a.induction_loop) },

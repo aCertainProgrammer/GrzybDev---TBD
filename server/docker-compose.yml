@@ -13,6 +13,7 @@ services:
     profiles: [build]
     command: ["--build", "--save", "/var/opentripplanner"]
   otp:
+    profiles: [routing]
     <<: *otp
     ports:
       - "127.0.0.1:${OTP_PORT:-8080}:8080"

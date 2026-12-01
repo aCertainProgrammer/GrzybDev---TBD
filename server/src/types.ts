@@ -22,6 +22,9 @@ export interface PlanRequest {
     tags: string[];
     accessibility_needs: AccessibilityNeeds;
     indoor_only: boolean;
+    car_available?: boolean;
+    has_transit_pass?: boolean;
+    has_bike_or_scooter?: boolean;
     transport_preferences?: TransportPreferences;
   };
 }

@@ -7,8 +7,8 @@ import type { AsyncPlannerOptions, TransportConnection, TransportOption } from '
 import { modeGroup, pointKey, rejectionReasons, validatePreferences } from './transport-policy.js';
 import { assertNoClockChange } from './zone.js';
 
-type Candidate = { event: ActivityEvent; start: number; end: number; cents: number | null; distance: number | null; mask: bigint; baseScore: number };
-type State = { last: Candidate; previous: State | null; leg: TransitItem; cost: number; unknown: boolean; score: number; covered: bigint; count: number; travelMinutes: number; carAt: string | null; query: TravelQuery; alternatives: TransitItem[] };
+type Candidate = { visit: bigint; event: ActivityEvent; start: number; end: number; cents: number | null; distance: number | null; mask: bigint; baseScore: number };
+type State = { matchingActivities: number; visits: bigint; last: Candidate; previous: State | null; leg: TransitItem; cost: number; unknown: boolean; score: number; covered: bigint; count: number; travelMinutes: number; carAt: string | null; bikeAt: string | null; query: TravelQuery; alternatives: TransitItem[] };
 const NO_WEATHER: Weather = { condition: null, temperature_c: null, description: 'brak danych', indoor_recommended: null };
 const bits = (n: bigint): number => { let count = 0; while (n) { n &= n - 1n; count++; } return count; };
 const normalizeStrings = (tags: string[]): string[] => [...new Set(tags.filter(t => typeof t === 'string').map(normalizeTag).filter(Boolean))];
@@ -28,7 +28,7 @@ function planHash(value: unknown): string {
   return `pln_${(h >>> 0).toString(16).padStart(8, '0')}`;
 }
 function compare(a: State, b: State): number {
-  return b.score - a.score || Number(a.unknown) - Number(b.unknown) || b.count - a.count || a.cost - b.cost || a.travelMinutes - b.travelMinutes;
+  return b.matchingActivities - a.matchingActivities || b.score - a.score || Number(a.unknown) - Number(b.unknown) || b.count - a.count || a.cost - b.cost || a.travelMinutes - b.travelMinutes;
 }
 
 // Keep diverse budget alternatives. With the same last event + covered interests,
@@ -38,7 +38,7 @@ function prune(states: State[], width: number): State[] {
   const frontier = new Map<string, number>();
   const survivors: State[] = [];
   for (const s of states) {
-    const key = `${s.covered}:${s.unknown}:${s.carAt}`;
+    const key = `${s.visits}:${s.covered}:${s.unknown}:${s.carAt}:${s.bikeAt}`;
     const minCost = frontier.get(key);
     if (minCost !== undefined && minCost <= s.cost) continue;
     frontier.set(key, s.cost);
@@ -78,6 +78,12 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
   }
   const allowUnknown = options.allowUnknownPrices === true && budget > 0;
   validatePreferences(ctx.transport_preferences);
+  const preferences = { ...ctx.transport_preferences };
+  for (const field of ['car_available', 'has_transit_pass', 'has_bike_or_scooter'] as const) {
+    if (ctx[field] === undefined) continue;
+    if (typeof ctx[field] !== 'boolean') throw new TypeError('Invalid ' + field);
+    preferences[field] = ctx[field];
+  }
   const allowUnknownTransport = (options.allowUnknownTransportPrices ?? options.allowUnknownPrices) === true && budget > 0;
   const buffer = options.arrivalBufferMinutes ?? 0;
   if (!Number.isSafeInteger(buffer) || buffer < 0) throw new RangeError('Invalid arrivalBufferMinutes');
@@ -90,7 +96,10 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     const event = normalizeEvent(raw);
     if (!event) continue;
     const s = parseEventTime(event.start_date_time)!, e = parseEventTime(event.end_date_time)!;
-    if (s < start || e > end) continue;
+    // Exhibition opening hours support a planned visit. Keep timed openings and guided events fixed.
+    const exhibition = normalizeTag(event.category ?? '') === 'wystawa' &&
+      !/wernisaz|finisaz|oprowadz|warsztat|spotkanie/.test(normalizeTag(event.title)) && e - s >= 120;
+    if (exhibition ? Math.min(e, end) - Math.max(s, start) < 60 : s < start || e > end) continue;
     const price = moneyCents(event.cost.amount_pln);
     if (price === null ? !allowUnknown : price > budget) continue;
     if (ctx.indoor_only && event.is_indoor !== true) continue;
@@ -101,13 +110,19 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     const availableTags = new Set(normalizeStrings([...event.tags, ...(event.category ? [event.category] : [])]));
     let mask = 0n;
     interests.forEach((tag, i) => { if (availableTags.has(tag)) mask |= 1n << BigInt(i); });
-    if (interests.length && mask === 0n) continue;
     const distance = distanceKm(origin, event.location);
     const key = stableStringify([event.title, event.start_date_time, event.end_date_time, event.location.address, event.location.name, event.source.url]);
     if (seen.has(key)) continue;
     seen.add(key);
-    candidates.push({ event, start: s, end: e, cents: price, distance, mask,
-      baseScore: 10 + bits(mask) * 3 + Math.min(e - s, 180) * 0.02 - (distance === null ? 1 : Math.min(distance, 30) * 0.12) });
+    const visit = exhibition ? 1n << BigInt(seen.size) : 0n;
+    const first = exhibition ? Math.max(start, s) : s;
+    const duration = exhibition ? 60 : e - s;
+    const latest = exhibition ? Math.min(e, end) - duration : first;
+    for (let slot = first; slot <= latest; slot += 60) {
+      const activity = exhibition ? { ...event, start_date_time: formatTime(slot), end_date_time: formatTime(slot + duration) } : event;
+      candidates.push({ event: activity, visit, start: slot, end: slot + duration, cents: price, distance, mask,
+        baseScore: 10 + bits(mask) * 3 + Math.min(duration, 180) * 0.02 - (distance === null ? 1 : Math.min(distance, 30) * 0.12) });
+    }
   }
   // The number of all possible chronological connections is quadratic. OTP would
   // otherwise be asked thousands of times for ordinary event feeds (and /api/plan
@@ -115,23 +130,27 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
   // shortlist: ranking within each hour, round-robin across available hours.
   const originalCount = candidates.length;
   if (candidates.length > maxCandidates) {
-    const buckets = new Map<number, Candidate[]>();
-    for (const candidate of candidates) {
-      const hour = Math.floor((candidate.start - start) / 60);
-      if (!buckets.has(hour)) buckets.set(hour, []);
-      buckets.get(hour)!.push(candidate);
-    }
-    const hours = [...buckets.keys()].sort((a, b) => a - b);
-    for (const bucket of buckets.values()) bucket.sort((a, b) => b.baseScore - a.baseScore || a.start - b.start || a.event.source.url.localeCompare(b.event.source.url));
     const selected: Candidate[] = [];
-    for (let cursor = 0; selected.length < maxCandidates; cursor++) {
-      let added = 0;
-      for (const hour of hours) {
-        const candidate = buckets.get(hour)![cursor];
-        if (candidate) { selected.push(candidate); added++; }
-        if (selected.length >= maxCandidates) break;
+    // Give each group its own search budget so infeasible matches cannot exclude alternatives.
+    for (const pool of [candidates.filter(c => c.mask !== 0n), candidates.filter(c => c.mask === 0n)]) {
+      const limit = selected.length + maxCandidates;
+      const buckets = new Map<number, Candidate[]>();
+      for (const candidate of pool) {
+        const hour = Math.floor((candidate.start - start) / 60);
+        if (!buckets.has(hour)) buckets.set(hour, []);
+        buckets.get(hour)!.push(candidate);
       }
-      if (!added) break;
+      const hours = [...buckets.keys()].sort((a, b) => a - b);
+      for (const bucket of buckets.values()) bucket.sort((a, b) => b.baseScore - a.baseScore || a.start - b.start || a.event.source.url.localeCompare(b.event.source.url));
+      for (let cursor = 0; selected.length < limit; cursor++) {
+        let added = 0;
+        for (const hour of hours) {
+          const candidate = buckets.get(hour)![cursor];
+          if (candidate) { selected.push(candidate); added++; }
+          if (selected.length >= limit) break;
+        }
+        if (!added) break;
+      }
     }
     candidates.splice(0, candidates.length, ...selected);
   }
@@ -142,7 +161,7 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     const samePoint = pointKey(from) !== null && pointKey(from) === pointKey(to);
     const deadline = latest - (samePoint ? 0 : buffer);
     const query: TravelQuery = { from, to, earliest_departure: formatTime(earliest), arrive_by: formatTime(deadline), accessibility_needs: needs,
-      ...(ctx.transport_preferences ? { transport_preferences: ctx.transport_preferences } : {}) };
+      transport_preferences: preferences };
     if (earliest > deadline) return { query, all: [], eligible: [] };
     const supplied = yield query;
     if (!Array.isArray(supplied)) throw new TypeError('Travel provider must return an array');
@@ -153,13 +172,17 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     const eligible = all.filter(leg => {
       if (leg.duration_minutes === 0 && (leg.cost_pln !== 0 || leg.transfers !== 0)) return false;
       return rejectionReasons(leg, query, { budgetCents: budget, allowUnknown: allowUnknownTransport,
-        verifyAccessibility: options.requireVerifiedAccessibleRoutes === true, carAt: pointKey(from) }).length === 0;
+        verifyAccessibility: options.requireVerifiedAccessibleRoutes === true, carAt: pointKey(from), bikeAt: pointKey(from) }).length === 0;
     });
     return { query, all, eligible };
   }
 
   function extend(prev: State | null, candidate: Candidate, leg: TransitItem, query: TravelQuery, alternatives: TransitItem[]): State | null {
-    const carAt = prev ? prev.carAt : ctx.transport_preferences?.car_available === true ? pointKey(origin) : null;
+    const visits = prev?.visits ?? 0n;
+    if (visits & candidate.visit) return null;
+    const carAt = prev ? prev.carAt : preferences.car_available === true ? pointKey(origin) : null;
+    const bikeAt = prev ? prev.bikeAt : preferences.has_bike_or_scooter ? pointKey(origin) : null;
+    if (modeGroup(leg) === 'bicycle' && (bikeAt === null || bikeAt !== pointKey(query.from))) return null;
     if (modeGroup(leg) === 'car' && (carAt === null || carAt !== pointKey(query.from))) return null;
     const routeCost = moneyCents(leg.cost_pln);
     const cost = (prev?.cost ?? 0) + (candidate.cents ?? 0) + (routeCost ?? 0);
@@ -169,9 +192,10 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     const addedCost = (candidate.cents ?? 0) + (routeCost ?? 0);
     const score = (prev?.score ?? 0) + candidate.baseScore + bits(candidate.mask & ~alreadyCovered) * 5 -
       leg.duration_minutes * 0.09 - (budget ? 2 * addedCost / budget : 0) - (unknown ? 6 : 0);
-    return { last: candidate, previous: prev, leg, cost, unknown: (prev?.unknown ?? false) || unknown,
+    return { matchingActivities: (prev?.matchingActivities ?? 0) + Number(candidate.mask !== 0n), visits: visits | candidate.visit, last: candidate, previous: prev, leg, cost, unknown: (prev?.unknown ?? false) || unknown,
       score, covered: alreadyCovered | candidate.mask, count: (prev?.count ?? 0) + 1,
       travelMinutes: (prev?.travelMinutes ?? 0) + leg.duration_minutes,
+      bikeAt: modeGroup(leg) === 'bicycle' ? pointKey(query.to) : bikeAt,
       carAt: modeGroup(leg) === 'car' ? pointKey(query.to) : carAt, query, alternatives };
   }
 
@@ -189,8 +213,8 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     // Nearby-in-time predecessors are examined first. The cap bounds network
     // calls without changing event times, prices, or accessibility information.
     const predecessors = Array.from({ length: i }, (_, j) => j)
-      .filter(j => endingAt[j]!.length > 0 && candidates[j]!.end <= next.start)
-      .sort((a, b) => candidates[b]!.end - candidates[a]!.end ||
+      .filter(j => endingAt[j]!.some(state => !(state.visits & next.visit)) && candidates[j]!.end <= next.start)
+      .sort((a, b) => endingAt[b]![0]!.matchingActivities - endingAt[a]![0]!.matchingActivities || candidates[b]!.end - candidates[a]!.end ||
         (distanceKm(candidates[a]!.event.location, next.event.location) ?? Infinity) -
         (distanceKm(candidates[b]!.event.location, next.event.location) ?? Infinity) || a - b)
       .slice(0, maxPrevious).sort((a, b) => a - b);
@@ -212,7 +236,9 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
   const path: State[] = [];
   for (let state = best; state; state = state.previous) path.push(state);
   path.reverse();
-  let cursor = start;
+  const first = path[0];
+  const planStart = first ? (first.leg.duration_minutes ? parseEventTime(first.leg.start_date_time)! : first.last.start) : start;
+  let cursor = planStart;
   const addBreak = (until: number) => {
     if (until > cursor) timeline.push({ type: 'break', start_date_time: formatTime(cursor), end_date_time: formatTime(until), note: 'Czas wolny / przerwa na odpoczynek.' });
     cursor = until;
@@ -230,13 +256,14 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
     timeline.push(activity);
     cursor = last.end;
   }
-  if (path.length) addBreak(end);
+
   const transportConnections: TransportConnection[] = [];
   if (options.includeTransportOptions) for (let i = 0; i < path.length; i++) {
     const state = path[i]!;
     const selected = state.leg as TransportOption;
     if (!selected.id) continue; // Legacy synchronous providers have no route details.
-    const carAt = state.previous ? state.previous.carAt : ctx.transport_preferences?.car_available === true ? pointKey(origin) : null;
+    const carAt = state.previous ? state.previous.carAt : preferences.car_available === true ? pointKey(origin) : null;
+    const bikeAt = state.previous ? state.previous.bikeAt : preferences.has_bike_or_scooter ? pointKey(origin) : null;
     const replacementBudget = budget - ((best?.cost ?? 0) - (moneyCents(selected.cost_pln) ?? 0));
     transportConnections.push({
       id: `connection_${i}`, from_activity_index: i === 0 ? null : i - 1, to_activity_index: i,
@@ -244,7 +271,7 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
       arrive_by: state.query.arrive_by, selected_option_id: selected.id,
       options: state.alternatives.filter((leg): leg is TransportOption => 'id' in leg).map(leg => {
         const reasons = rejectionReasons(leg, state.query, { budgetCents: Math.max(0, replacementBudget),
-          allowUnknown: allowUnknownTransport, verifyAccessibility: options.requireVerifiedAccessibleRoutes === true, carAt });
+          allowUnknown: allowUnknownTransport, verifyAccessibility: options.requireVerifiedAccessibleRoutes === true, carAt, bikeAt });
         return { ...leg, selectable: reasons.length === 0, rejection_reasons: reasons,
           requires_replan: leg.id !== selected.id };
       }),
@@ -253,13 +280,13 @@ function* planSearch(request: PlanRequest, events: readonly unknown[], options: 
   const response = {
     ...(options.includeTransportOptions ? { transport_connections: transportConnections } : {}),
     ...(originalCount > maxCandidates ? { routing: { provider: 'candidate-shortlist', queries: 0,
-      warnings: [`Candidate shortlist: ${maxCandidates}/${originalCount} matching events considered. Adjust maxCandidateEvents if needed.`] } } : {}),
+      warnings: [`Candidate shortlist: ${candidates.length}/${originalCount} matching events considered. Adjust maxCandidateEvents if needed.`] } } : {}),
     weather: options.weather ?? { ...NO_WEATHER },
     summary: {
       estimated_cost_pln: (best?.cost ?? 0) / 100,
       has_unknown_prices: best?.unknown ?? false,
       activities_count: path.length,
-      total_duration_minutes: path.length ? end - start : 0,
+      total_duration_minutes: cursor - planStart,
     },
     timeline,
   };

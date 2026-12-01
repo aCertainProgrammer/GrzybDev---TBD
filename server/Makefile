@@ -10,6 +10,7 @@ node_modules/.make-installed: package.json package-lock.json
 
 .PHONY: setup routing
 routing:
+	node scripts/wait-for-otp.mjs --check-enabled
 	docker compose up --build -d otp
 	node scripts/wait-for-otp.mjs
 
@@ -18,4 +19,3 @@ setup: node_modules/.make-installed
 	docker compose build otp
 	docker compose stop otp
 	docker compose run --rm otp-build
-	$(MAKE) routing

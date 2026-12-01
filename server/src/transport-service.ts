@@ -15,6 +15,7 @@ export async function getTransportOptions(request: TransportOptionsRequest, prov
     const reasons = rejectionReasons(route, request, { budgetCents: budget,
       allowUnknown: request.allow_unknown_prices === true && budget > 0,
       verifyAccessibility: request.require_verified_accessible_routes !== false,
+      bikeAt: request.transport_preferences?.has_bike_or_scooter ? pointKey(request.from) : null,
       carAt: request.transport_preferences?.car_available === true ? pointKey(request.from) : null });
     return { ...route, selectable: reasons.length === 0, rejection_reasons: reasons, requires_replan: true };
   });
