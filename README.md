@@ -102,7 +102,6 @@ cp .env.example .env
   },
   "timeline": [
     {
-      "id": "step_1",
       "type": "activity",
       "start_date_time": "01.12.2026 12:30",
       "end_date_time": "01.12.2026 14:00",
@@ -132,16 +131,8 @@ cp .env.example .env
         "name": "Gdański Archipelag Kultury",
         "url": "https://gak.gda.pl/wydarzenia/przyklad-1"
       },
-      "plan_b": {
-        "title": "Wystawa stała w bibliotece",
-        "reason": "Zajęcia pod dachem w pobliżu w razie odwołania",
-        "location_name": "Filia Biblioteczna Zaspa",
-        "cost_display": "Bezpłatne",
-        "source_url": "https://wbpg.org.pl/wydarzenia/przyklad-b"
-      }
     },
     {
-      "id": "step_2",
       "type": "transit",
       "start_date_time": "01.12.2026 14:00",
       "end_date_time": "01.12.2026 14:25",
@@ -153,14 +144,12 @@ cp .env.example .env
       "duration_minutes": 25
     },
     {
-      "id": "step_3",
       "type": "break",
       "start_date_time": "01.12.2026 14:25",
       "end_date_time": "01.12.2026 15:30",
       "note": "Przerwa na obiad i odpoczynek w okolicy Śródmieścia"
     },
     {
-      "id": "step_4",
       "type": "activity",
       "start_date_time": "01.12.2026 15:30",
       "end_date_time": "01.12.2026 17:30",
@@ -189,8 +178,7 @@ cp .env.example .env
       "source": {
         "name": "Nadbałtyckie Centrum Kultury",
         "url": "https://nck.org.pl/wydarzenia/przyklad-2"
-      },
-      "plan_b": null
+      }
     }
   ]
 }
