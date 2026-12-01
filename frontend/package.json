@@ -7,7 +7,11 @@
     "prestart": "npm run generate:env",
     "start": "ng serve",
     "prebuild": "npm run generate:env",
-    "build": "ng build"
+    "build": "ng build",
+    "check:proxy": "node scripts/check-proxy.mjs",
+    "test:onboarding": "node scripts/test-onboarding.mjs",
+    "test:api": "node scripts/test-plan-api.mjs",
+    "test:session": "node scripts/test-plan-session.mjs"
   },
   "dependencies": {
     "@angular/common": "~19.2.0",

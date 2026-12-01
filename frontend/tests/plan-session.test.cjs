@@ -11,6 +11,7 @@ const now = 1760000000000;
 const request = { user_context: {
   language: 'pl', start_location: { query: 'Zaspa', lat: 54.3912, lng: 18.6041 },
   date: '2026-12-01', time_window: { start: '12:00', end: '20:00' },
+  car_available: false, has_transit_pass: false, has_bike_or_scooter: false,
   budget_pln: 50, tags: ['sport', 'muzyka'], indoor_only: false,
   accessibility_needs: { avoid_stairs: false, avoid_transfers: false, stroller_friendly: false, induction_loop: false },
 } };
@@ -41,3 +42,12 @@ test('clear removes previous plan', () => { const s = saved(); clearPlanSession(
 test('storage access denied never throws', () => { const fail = () => { throw Error('denied'); }; const s = { getItem: fail, setItem: fail, removeItem: fail }; assert.equal(restore(s), null); assert.equal(writePlanSession(s, snapshot, now), false); assert.doesNotThrow(() => clearPlanSession(s)); });
 test('zero budget, null coordinates and accessibility choices are preserved', () => { const r = structuredClone(request); r.user_context.budget_pln = 0; r.user_context.start_location.lat = null; r.user_context.start_location.lng = null; r.user_context.accessibility_needs.avoid_stairs = true; assert.deepEqual(restore(saved({request:r, plan})), {request:r, plan}); });
 test('latest successful plan replaces previous snapshot', () => { const s = saved(); const r = structuredClone(request); r.user_context.budget_pln = 100; assert.equal(writePlanSession(s, {request:r, plan}, now + 1), true); assert.deepEqual(restore(s, undefined, now + 2), {request:r, plan}); });
+
+test('walking preferences and README bike flag survive reload', () => {
+  const r = structuredClone(request); r.user_context.transport_preferences = {modes:['walk'], car_available:false}; r.user_context['scooter/bike available'] = false;
+  assert.deepEqual(restore(saved({request:r,plan})),{request:r,plan});
+});
+test('explicit all-categories plan can be restored with saved interests', () => {
+  const r = structuredClone(request); r.user_context.tags=[];
+  assert.deepEqual(restore(saved({request:r,plan})),{request:r,plan});
+});

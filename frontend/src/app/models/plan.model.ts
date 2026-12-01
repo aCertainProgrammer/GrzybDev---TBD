@@ -7,6 +7,13 @@ export interface AccessibilityNeeds {
   induction_loop: boolean;
 }
 
+export type TransportMode = 'walk' | 'transit' | 'car';
+export interface TransportPreferences {
+  modes: TransportMode[];
+  car_available: boolean;
+  max_transfers?: number;
+}
+
 export interface PlanRequest {
   planner_options?: { allow_unknown_event_prices: boolean; allow_unknown_transport_prices: boolean };
   user_context: {
@@ -20,7 +27,19 @@ export interface PlanRequest {
     car_available: boolean;
     has_transit_pass: boolean;
     has_bike_or_scooter: boolean;
+    "scooter/bike available"?: boolean;
+    transport_preferences?: TransportPreferences;
     indoor_only: boolean;
+  };
+}
+
+// HTTP request uses the README's exact field names. The optional extensions
+// are consumed by the server in this repository; UI-only aliases stay local.
+export interface BackendPlanRequest {
+  planner_options?: { allow_unknown_transport_prices: boolean };
+  user_context: Omit<PlanRequest['user_context'], 'has_transit_pass' | 'has_bike_or_scooter' | 'scooter/bike available' | 'transport_preferences'> & {
+    'scooter/bike available': boolean;
+    transport_preferences: TransportPreferences;
   };
 }
 

@@ -14,12 +14,14 @@ const { readPreferences, writePreferences } = require(
   join(build, "utils/preferences-storage.js"),
 );
 const { buildPlanRequest } = require(join(build, "utils/planner-request.js"));
+const { toBackendRequest, mapStartLocation } = require(join(build, "utils/plan-request.adapter.js"));
 const { mockPlan } = require(join(build, "services/mock-plan.js"));
 const { words } = require(join(build, "i18n/translations.js"));
 
 function input(overrides = {}) {
   return {
     query: "Zaspa",
+    coordinates: "54.39, 18.60",
     date: "2026-12-01",
     start: "12:00",
     end: "20:00",
@@ -31,6 +33,7 @@ function input(overrides = {}) {
       induction_loop: false,
     },
     indoorOnly: false,
+    carAvailable: false, hasTransitPass: false, hasBikeOrScooter: false, allowUnknownPrices: false,
     ...overrides,
   };
 }
@@ -246,12 +249,17 @@ test("visual preferences are never added to the API contract", () => {
   assert.deepEqual(Object.keys(request.user_context).sort(), [
     "accessibility_needs",
     "budget_pln",
+    "car_available",
     "date",
+    "has_bike_or_scooter",
+    "has_transit_pass",
     "indoor_only",
     "language",
+    "scooter/bike available",
     "start_location",
     "tags",
     "time_window",
+    "transport_preferences",
   ]);
 });
 test("simple appearance does not infer a mobility need", () => {
@@ -264,16 +272,35 @@ test("simple appearance does not infer a mobility need", () => {
     input().accessibilityNeeds,
   );
 });
-test("unknown start coordinates remain null", () => {
-  assert.deepEqual(
-    buildPlanRequest(input({ query: "Oliwa" }), defaultPreferences())
-      .user_context.start_location,
-    {
-      query: "Oliwa",
-      lat: null,
-      lng: null,
-    },
-  );
+test("unknown start location is rejected instead of requesting an impossible route", () => {
+  assert.equal(buildPlanRequest(input({ query: "Oliwa", coordinates: "" }), defaultPreferences()), null);
+});
+test("named places never inherit example coordinates", () => {
+  assert.equal(buildPlanRequest(input({coordinates:""}), defaultPreferences()), null);
+  assert.deepEqual(buildPlanRequest(input({query:"Oliwa",coordinates:"54.41, 18.56"}), defaultPreferences()).user_context.start_location, { query: "Oliwa", lat: 54.41, lng: 18.56 });
+});
+test("explicit coordinates are parsed", () => {
+  assert.deepEqual(buildPlanRequest(input({query: "54.35, 18.65",coordinates:""}), defaultPreferences()).user_context.start_location, {query: "54.35, 18.65", lat: 54.35, lng: 18.65});
+  assert.equal(buildPlanRequest(input({query: "99, 18.65",coordinates:""}), defaultPreferences()), null);
+});
+test("transport contract uses actual server modes and README bike flag", () => {
+  const c = buildPlanRequest(input({carAvailable:true, hasBikeOrScooter:true}), defaultPreferences()).user_context;
+  assert.deepEqual(c.transport_preferences, { modes: ["walk", "transit", "car"], car_available:true });
+  assert.equal(c["scooter/bike available"], true);
+});
+test("walking only does not request transit or car", () => {
+  const c = buildPlanRequest(input({walkOnly:true, carAvailable:true}), defaultPreferences()).user_context;
+  assert.deepEqual(c.transport_preferences, { modes:["walk"], car_available:false });
+  assert.equal(c.car_available,false);
+});
+test("all categories is an explicit per-plan choice", () => {
+  const p = {...defaultPreferences(), interests:["film","sport"]};
+  assert.deepEqual(buildPlanRequest(input({allInterests:true}), p).user_context.tags, []);
+  assert.deepEqual(p.interests,["film","sport"]);
+});
+test("unknown transport costs require opt-in and positive budget", () => {
+  assert.deepEqual(buildPlanRequest(input({allowUnknownPrices:true}), defaultPreferences()).planner_options, {allow_unknown_event_prices:false,allow_unknown_transport_prices:true});
+  assert.equal(buildPlanRequest(input({allowUnknownPrices:true,budget:"0"}), defaultPreferences()).planner_options, undefined);
 });
 for (const overrides of [
   { query: " " },
@@ -340,4 +367,78 @@ test("all translation keys contain PL, EN and UA text", () => {
     );
   }
   assert.equal("title" in words, false);
+});
+
+test("wire contract preserves dynamic input and exact README flag", () => {
+  const p = {...defaultPreferences(), language:"ua", interests:["film","konferencja"]};
+  const request = buildPlanRequest(input({query:"Oliwa",coordinates:"54.41, 18.56",date:"2026-12-05",start:"09:00",end:"17:45",budget:"123.45",carAvailable:true,hasBikeOrScooter:true,hasTransitPass:true,indoorOnly:true}),p);
+  const wire = toBackendRequest(request);
+  assert.deepEqual(wire, {user_context:{language:"ua",start_location:{query:"Oliwa",lat:54.41,lng:18.56},date:"2026-12-05",time_window:{start:"09:00",end:"17:45"},budget_pln:123.45,tags:["film","konferencja"],accessibility_needs:input().accessibilityNeeds,indoor_only:true,car_available:true,"scooter/bike available":true,transport_preferences:{modes:["walk","transit","car"],car_available:true}}});
+  assert.equal(request.user_context.has_transit_pass,true);
+});
+test("wire preserves zero budget and false flags without injecting example values", () => {
+  const wire = toBackendRequest(buildPlanRequest(input({budget:"0",walkOnly:true,allowUnknownPrices:true}),defaultPreferences()));
+  assert.equal(wire.user_context.budget_pln,0);
+  assert.equal(wire.user_context.car_available,false);
+  assert.equal(wire.user_context['scooter/bike available'],false);
+  assert.deepEqual(wire.user_context.tags,[]);
+  assert.deepEqual(wire.user_context.transport_preferences.modes,["walk"]);
+  assert.equal(wire.planner_options,undefined);
+});
+test("unknown transport prices are opt-in only, not unknown event costs", () => {
+  const wire = toBackendRequest(buildPlanRequest(input({allowUnknownPrices:true}),defaultPreferences()));
+  assert.deepEqual(wire.planner_options,{allow_unknown_transport_prices:true});
+});
+test("invalid explicit coordinates do not fall back to guessed values", () => {
+  assert.equal(buildPlanRequest(input({coordinates:"91, 18"}),defaultPreferences()),null);
+  assert.equal(buildPlanRequest(input({coordinates:"54.4"}),defaultPreferences()),null);
+});
+
+
+test("map selection creates a coordinate label and numeric API coordinates", () => {
+  const origin = mapStartLocation(54.37123456, 18.62543219);
+  assert.deepEqual(origin, {query: "54.371235, 18.625432", lat: 54.371235, lng: 18.625432});
+  const request = buildPlanRequest(input({origin, query: undefined, coordinates: undefined}), defaultPreferences());
+  assert.deepEqual(toBackendRequest(request).user_context.start_location, origin);
+});
+test("the selected point wins over any stale text or example name", () => {
+  const origin = mapStartLocation(54.415, 18.57);
+  const request = buildPlanRequest(input({origin, query: "Zaspa", coordinates: "54.39, 18.60"}), defaultPreferences());
+  assert.deepEqual(toBackendRequest(request).user_context.start_location, origin);
+});
+test("map coordinates reject nulls, strings, non-finite and out-of-range values", () => {
+  for (const [lat, lng] of [[null, 18], [54, null], ["54", 18], [NaN, 18], [54, Infinity], [91, 18], [54, 181]]) {
+    assert.equal(mapStartLocation(lat, lng), null);
+  }
+  assert.deepEqual(mapStartLocation(0, 0), {query: "0, 0", lat: 0, lng: 0});
+});
+test("map input with invalid coordinates never falls back to typed coordinates", () => {
+  assert.equal(buildPlanRequest(input({origin: {query: "Zaspa",lat: null,lng: null}}), defaultPreferences()), null);
+});
+test("request without any origin cannot generate a plan", () => {
+  assert.equal(buildPlanRequest(input({query: undefined,coordinates: undefined}), defaultPreferences()), null);
+});
+
+const { parseDistricts, findDistrict } = require(join(build, 'utils/district-lookup.js'));
+const square = (x,y,w) => [[x,y],[x+w,y],[x+w,y+w],[x,y+w],[x,y]];
+const districtFixture = {type:'FeatureCollection',features:[
+  {properties:{DZIELNICY:'Test A'}, geometry:{type:'Polygon',coordinates:[square(18,54,1),square(18.2,54.2,0.2)]}},
+  {properties:{DZIELNICY:'Test B'}, geometry:{type:'MultiPolygon',coordinates:[[square(19,54,1)],[square(20,54,0.5)]]}}
+]};
+test('district lookup uses longitude/latitude and preserves polygon holes', () => {
+  const districts = parseDistricts(districtFixture);
+  assert.equal(findDistrict(districts,54.1,18.1),'Test A');
+  assert.equal(findDistrict(districts,54.3,18.3),null);
+  assert.equal(findDistrict(districts,54.1,20.1),'Test B');
+  assert.equal(findDistrict(districts,54.5,19),null);
+  assert.equal(findDistrict(districts,50,18),null);
+});
+test('district service errors are not interpreted as valid data', () => {
+  assert.throws(() => parseDistricts({error:{code:500}}));
+  assert.throws(() => parseDistricts({type:'FeatureCollection',features:[],exceededTransferLimit:true}));
+});
+test('verified district survives map request and backend serialization', () => {
+  const origin = mapStartLocation(54.37123456,18.62543219,'Wrzeszcz Dolny');
+  const request = buildPlanRequest(input({origin,query:undefined,coordinates:undefined}), defaultPreferences());
+  assert.deepEqual(toBackendRequest(request).user_context.start_location,{query:'Wrzeszcz Dolny',lat:54.371235,lng:18.625432});
 });

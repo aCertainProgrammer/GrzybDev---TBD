@@ -1,7 +1,7 @@
 import { Language } from "./plan.model";
 
 export const PREFERENCES_STORAGE_KEY = "grzybdev.user-preferences.v1";
-export const INTERESTS = ["muzyka", "sport", "warsztaty"] as const;
+export const INTERESTS = ["muzyka", "sport", "warsztaty", "teatr", "film", "wystawa", "rozrywka", "spotkanie", "konferencja", "inne"] as const;
 export type Interest = (typeof INTERESTS)[number];
 export type TextSize = "standard" | "large" | "extra-large";
 export type AppearancePreset = "standard" | "comfortable" | "simple";

@@ -15,20 +15,45 @@ import { AccessibilityService } from "../../services/accessibility.service";
   selector: "app-map",
   standalone: true,
   template: `<section class="panel map-panel">
-    <h2>{{ a.t("map") }}</h2>
-    <div #mapHost class="map" [attr.aria-label]="a.t('map')"></div>
+    <h2 id="origin-map">{{ a.t((store.canPickOrigin() || store.resolvingOrigin()) ? "start" : "map") }}</h2>
+    @if (store.resolvingOrigin()) { <p role="status">{{ a.t("originResolving") }}</p> }
+    @else if (store.canPickOrigin()) { <p id="map-pick-hint" role="status">{{ a.t("clickOrigin") }}</p> }
+    <div class="map-frame" [class.selecting-origin]="store.canPickOrigin()">
+      <div #mapHost id="origin-map-host" class="map" tabindex="0" [attr.aria-label]="a.t('map')"
+        [attr.aria-describedby]="store.canPickOrigin() ? 'map-pick-hint' : null"></div>
+      @if (store.canPickOrigin()) { <span class="origin-crosshair" aria-hidden="true"></span> }
+    </div>
+    @if (store.canPickOrigin()) {
+      <button type="button" class="origin-center" (click)="pickCenter()">{{ a.t('pickMapCenter') }}</button>
+    } @else if (!store.resolvingOrigin() && store.draftOrigin()) { <p role="status">{{ a.t('originSelected') }}: {{ store.draftOrigin()?.query }}</p> }
+    @if (store.originError(); as error) { <p>{{ a.t(error) }}</p> }
+    <p><a href="https://services3.arcgis.com/rZ8P4EROuRgBtX11/ArcGIS/rest/services/ZREALIZOWANE_PROJEKTY_LINKI/FeatureServer/3" target="_blank" rel="noopener noreferrer">{{ a.t('districtSource') }}</a></p>
   </section>`,
 })
 export class MapComponent implements AfterViewInit, OnDestroy {
   readonly a = inject(AccessibilityService);
-  private store = inject(PlanStoreService);
+  readonly store = inject(PlanStoreService);
   private host = viewChild.required<ElementRef<HTMLDivElement>>("mapHost");
   private ready = signal(false);
   private map?: L.Map;
   private layer?: L.LayerGroup;
+  private originMarker?: L.CircleMarker;
   private observer?: ResizeObserver;
   private markers = new Map<string, L.Marker>();
   constructor() {
+    effect(() => {
+      const origin = this.store.draftOrigin();
+      if (!this.ready() || !this.map) return;
+      this.originMarker?.remove();
+      this.originMarker = undefined;
+      if (origin && origin.lat !== null && origin.lng !== null) {
+        this.originMarker = L.circleMarker([origin.lat, origin.lng], { radius: 8, color: '#334155', fillColor: '#ffffff', fillOpacity: 1, weight: 3, interactive: false }).addTo(this.map);
+        const label = document.createElement('span');
+        label.textContent = origin.query;
+        this.originMarker.bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -8] });
+        if (!this.store.activities().length && !this.map.getBounds().contains([origin.lat, origin.lng])) this.map.panTo([origin.lat, origin.lng]);
+      }
+    });
     effect(() => {
       const activities = this.store.activities();
       if (!this.ready() || !this.map || !this.layer) return;
@@ -57,8 +82,11 @@ export class MapComponent implements AfterViewInit, OnDestroy {
         marker.addTo(this.layer!);
         this.markers.set(s.id, marker);
       });
-      if (bounds.length)
+      if (bounds.length) {
+        const origin = this.store.lastRequest()?.user_context.start_location;
+        if (origin && origin.lat !== null && origin.lng !== null) bounds.push([origin.lat, origin.lng]);
         this.map.fitBounds(bounds, { padding: [35, 35], maxZoom: 15 });
+      }
     });
     effect(() => {
       const id = this.store.selectedStepId();
@@ -83,9 +111,16 @@ export class MapComponent implements AfterViewInit, OnDestroy {
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(this.map);
     this.layer = L.layerGroup().addTo(this.map);
+    this.map.on('click', event => {
+      void this.store.selectOrigin(event.latlng.lat, event.latlng.lng);
+    });
     this.observer = new ResizeObserver(() => this.map?.invalidateSize());
     this.observer.observe(this.host().nativeElement);
     this.ready.set(true);
+  }
+  pickCenter(): void {
+    const center = this.map?.getCenter();
+    if (center) void this.store.selectOrigin(center.lat, center.lng);
   }
   ngOnDestroy() {
     this.observer?.disconnect();

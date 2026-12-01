@@ -181,17 +181,14 @@ export class ElevenLabsService {
       return this.failure('Nieprawidłowe parametry.');
     }
 
-    const location = raw['start_location'];
+    const selected = this.store.draftOrigin();
     const date = raw['date'];
     const start = raw['start_time'];
     const end = raw['end_time'];
     const budget = raw['budget_pln'];
 
-    if (
-      typeof location !== 'string' ||
-      !location.trim()
-    ) {
-      return this.failure('Podaj punkt startowy.');
+    if (!selected || this.store.pickingOrigin() || this.store.resolvingOrigin()) {
+      return this.failure('Najpierw wybierz i zatwierdź punkt startowy na mapie.');
     }
 
     if (
@@ -233,6 +230,7 @@ export class ElevenLabsService {
       'car_available',
       'has_transit_pass',
       'has_bike_or_scooter',
+      'scooter/bike available',
       'indoor_only',
     ] as const;
 
@@ -250,27 +248,14 @@ export class ElevenLabsService {
     const previous =
       this.store.lastRequest()?.user_context;
 
-    const sameLocation =
-      previous?.start_location.query
-        .trim()
-        .toLowerCase() ===
-      location.trim().toLowerCase();
-
     const request: PlanRequest = {
       ...(this.store.lastRequest()?.planner_options && budget > 0
         ? { planner_options: this.store.lastRequest()?.planner_options } : {}),
       user_context: {
         language: this.accessibility.language(),
 
-        start_location: {
-          query: location.trim(),
-          lat: sameLocation
-            ? previous?.start_location.lat ?? null
-            : null,
-          lng: sameLocation
-            ? previous?.start_location.lng ?? null
-            : null,
-        },
+        // The user-selected map point is authoritative, not a guessed voice location.
+        start_location: { ...selected },
 
         date,
 
@@ -281,7 +266,7 @@ export class ElevenLabsService {
 
         budget_pln: budget,
 
-        tags: [...this.preferences.active().interests],
+        tags: previous?.tags.length === 0 ? [] : [...this.preferences.active().interests],
 
         accessibility_needs: {
           avoid_stairs: this.readBoolean(
@@ -309,9 +294,10 @@ export class ElevenLabsService {
           ),
         },
 
+        transport_preferences: raw['car_available'] === true ? { modes: ['walk', 'transit', 'car'], car_available: true } : previous?.transport_preferences,
         car_available: this.readBoolean(raw, 'car_available', previous?.car_available),
         has_transit_pass: this.readBoolean(raw, 'has_transit_pass', previous?.has_transit_pass),
-        has_bike_or_scooter: this.readBoolean(raw, 'has_bike_or_scooter', previous?.has_bike_or_scooter),
+        has_bike_or_scooter: this.readBoolean(raw, 'scooter/bike available', this.readBoolean(raw, 'has_bike_or_scooter', previous?.has_bike_or_scooter)),
         indoor_only: this.readBoolean(
           raw,
           'indoor_only',
@@ -330,6 +316,7 @@ export class ElevenLabsService {
 
     return JSON.stringify({
       success: true,
+      start_location: selected,
       plan,
     });
   }

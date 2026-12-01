@@ -69,6 +69,13 @@ export class OnboardingComponent {
     { id: "muzyka", label: "music" },
     { id: "sport", label: "sport" },
     { id: "warsztaty", label: "workshops" },
+    { id: "teatr", label: "theatre" },
+    { id: "film", label: "film" },
+    { id: "wystawa", label: "exhibition" },
+    { id: "rozrywka", label: "entertainment" },
+    { id: "spotkanie", label: "meeting" },
+    { id: "konferencja", label: "conference" },
+    { id: "inne", label: "otherInterest" },
   ];
 
   constructor() {
