@@ -51,6 +51,13 @@ cp .env.example .env
 [komenda uruchomienia frontendu]
 ```
 
+# Scraper
+```
+npm i
+npm run build
+npm start -- --sources jzg,ug,pg,pfb --days 5
+```
+
 ---
 
 ## 5. Kontrakt API (JSON)
