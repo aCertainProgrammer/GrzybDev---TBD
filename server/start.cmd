@@ -8,6 +8,7 @@ set "ACTION=%~1"
 if "%ACTION%"=="" set "ACTION=start"
 if /I "%ACTION%"=="start" goto start
 if /I "%ACTION%"=="setup" goto setup
+if /I "%ACTION%"=="demo" goto demo
 if /I "%ACTION%"=="server" goto server
 if /I "%ACTION%"=="stop" goto stop
 if /I "%ACTION%"=="logs" goto logs
@@ -16,6 +17,12 @@ if /I "%ACTION%"=="help" goto help
 if /I "%ACTION%"=="doctor" goto doctor
 set "EXIT_CODE=2"
 goto help
+
+:demo
+rem DEMO uses explicit synthetic fixtures; it does not edit .env or production data.
+set "EVENTS_FILE=examples/events.json"
+echo WARNING: DEMO MODE - ALL 85 EVENTS ARE FICTIONAL TEST RECORDS.
+goto start
 
 :setup
 call :require_node
@@ -217,9 +224,10 @@ if errorlevel 1 exit /b 1
 exit /b 0
 
 :help
-echo Usage: .\start.cmd [setup^|start^|server^|stop^|logs^|check^|doctor^|help]
+echo Usage: .\start.cmd [setup^|start^|demo^|server^|stop^|logs^|check^|doctor^|help]
 echo   setup  Install, download missing data, rebuild graph, then start.
 echo   start  Start existing OTP graph, wait for GraphQL, then serve HTTP.
+echo   demo   Same as start, but with 85 FICTIONAL test events. Never for production.
 echo   server Start only Node HTTP server; dependencies must be installed.
 echo   stop   Stop only OTP. Ctrl+C stops Node in its own terminal.
 echo   logs   Follow OTP logs.

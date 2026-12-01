@@ -5,7 +5,7 @@ import { parseEventTime, formatTime } from '../dist/time.js';
 import { warsawInstant } from '../dist/zone.js';
 
 export const sourceRequest = JSON.parse(readFileSync(new URL('../examples/request.json', import.meta.url), 'utf8'));
-export const sourceEvent = JSON.parse(readFileSync(new URL('../examples/events.json', import.meta.url), 'utf8'))[0];
+export const sourceEvent = JSON.parse(readFileSync(new URL('./fixtures/source-event.json', import.meta.url), 'utf8'));
 export const needs = { avoid_stairs: false, avoid_transfers: false, stroller_friendly: false, induction_loop: false };
 export const origin = { name: 'TEST origin', address: null, lat: 54.3912, lng: 18.6041 };
 export const destination = { name: 'TEST destination', address: null, lat: 54.3541, lng: 18.6512 };
