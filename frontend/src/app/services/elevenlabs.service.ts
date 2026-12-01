@@ -11,6 +11,7 @@ import { environment } from '../../environments/environment';
 
 import { AccessibilityService } from './accessibility.service';
 import { PlanStoreService } from './plan-store.service';
+import { UserPreferencesService } from './user-preferences.service';
 
 import {
   PlanRequest,
@@ -30,6 +31,9 @@ export class ElevenLabsService {
   private readonly accessibility = inject(AccessibilityService);
   private readonly store = inject(PlanStoreService);
   private readonly zone = inject(NgZone);
+  private readonly preferences = inject(UserPreferencesService);
+  private starting = false;
+  private cancelStart = false;
 
   private conversation:
     | Awaited<ReturnType<typeof Conversation.startSession>>
@@ -41,10 +45,12 @@ export class ElevenLabsService {
   readonly transcript = signal('');
 
   async start(): Promise<void> {
-    if (this.status() !== 'disconnected') {
+    if (this.starting || this.preferences.onboardingOpen() || this.status() !== 'disconnected') {
       return;
     }
 
+    this.starting = true;
+    this.cancelStart = false;
     this.status.set('connecting');
     this.error.set(null);
     this.transcript.set('');
@@ -56,6 +62,10 @@ export class ElevenLabsService {
         });
 
       stream.getTracks().forEach(track => track.stop());
+      if (this.cancelStart || this.preferences.onboardingOpen()) {
+        this.status.set('disconnected');
+        return;
+      }
 
       this.conversation = await Conversation.startSession({
         agentId: environment.elevenLabsAgentId,
@@ -113,6 +123,9 @@ export class ElevenLabsService {
       });
 
       this.status.set('connected');
+      if (this.cancelStart || this.preferences.onboardingOpen()) {
+        await this.stop();
+      }
     } catch (error: unknown) {
       this.conversation = null;
       this.status.set('disconnected');
@@ -124,11 +137,14 @@ export class ElevenLabsService {
       );
 
       console.error('[ElevenLabs]', error);
+    } finally {
+      this.starting = false;
     }
   }
 
   async stop(): Promise<void> {
-    if (!this.conversation) {
+    if (this.starting) this.cancelStart = true;
+    if (!this.conversation || this.status() === 'disconnecting') {
       return;
     }
 
@@ -156,6 +172,10 @@ export class ElevenLabsService {
   private async generatePlan(
     raw: unknown
   ): Promise<string> {
+    if (this.preferences.onboardingOpen() || this.cancelStart) {
+      return this.failure('Zakończ edycję preferencji i rozpocznij rozmowę ponownie.');
+    }
+
     console.log('[ElevenLabs] generate_plan', raw);
 
     if (!this.isRecord(raw)) {
@@ -167,7 +187,6 @@ export class ElevenLabsService {
     const start = raw['start_time'];
     const end = raw['end_time'];
     const budget = raw['budget_pln'];
-    const tags = raw['tags'];
 
     if (
       typeof location !== 'string' ||
@@ -205,23 +224,6 @@ export class ElevenLabsService {
       return this.failure(
         'Budżet musi być liczbą nieujemną.'
       );
-    }
-
-    if (typeof tags !== 'string' || !tags.trim()) {
-      return this.failure('Podaj zainteresowania.');
-    }
-
-    const parsedTags = [
-      ...new Set(
-        tags
-          .split(',')
-          .map(tag => tag.trim().toLowerCase())
-          .filter(Boolean)
-      ),
-    ];
-
-    if (!parsedTags.length) {
-      return this.failure('Podaj zainteresowania.');
     }
 
     const booleanFields = [
@@ -275,7 +277,7 @@ export class ElevenLabsService {
 
         budget_pln: budget,
 
-        tags: parsedTags,
+        tags: [...this.preferences.active().interests],
 
         accessibility_needs: {
           avoid_stairs: this.readBoolean(
@@ -333,6 +335,10 @@ export class ElevenLabsService {
   private async modifyPlan(
     raw: unknown
   ): Promise<string> {
+    if (this.preferences.onboardingOpen() || this.cancelStart) {
+      return this.failure('Zakończ edycję preferencji i rozpocznij rozmowę ponownie.');
+    }
+
     console.log('[ElevenLabs] modify_plan', raw);
 
     if (!this.isRecord(raw)) {
@@ -386,6 +392,10 @@ export class ElevenLabsService {
   // TOOL 3: Odczytywanie aktualnego planu
 
   private getCurrentPlan(): string {
+    if (this.preferences.onboardingOpen() || this.cancelStart) {
+      return this.failure('Zakończ edycję preferencji i rozpocznij rozmowę ponownie.');
+    }
+
     console.log('[ElevenLabs] get_current_plan');
 
     const plan = this.store.planSignal();
@@ -418,17 +428,11 @@ export class ElevenLabsService {
       );
     }
 
-    this.accessibility.senior.set(raw['enabled']);
-
-    console.log(
-      '[ElevenLabs] Senior mode:',
-      this.accessibility.senior()
+    // Appearance is controlled by the saved onboarding profile.
+    // Keep the tool name for compatibility with the current agent.
+    return this.failure(
+      'Wygląd aplikacji zmienisz w sekcji Moje preferencje.'
     );
-
-    return JSON.stringify({
-      success: true,
-      seniorMode: this.accessibility.senior(),
-    });
   }
 
   // Metody pomocnicze

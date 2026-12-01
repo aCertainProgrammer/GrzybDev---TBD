@@ -1,0 +1,172 @@
+<section class="onboarding" aria-labelledby="onboarding-brand">
+  <div class="onboarding-shell">
+    <div class="welcome-bar">
+      <h1 id="onboarding-brand">{{ appName }}</h1>
+      <nav class="language-picker" [attr.aria-label]="a.t('languageLabel')">
+        @for (language of languages; track language.id) {
+          <button
+            type="button"
+            [attr.lang]="language.id === 'ua' ? 'uk' : language.id"
+            [attr.aria-pressed]="a.language() === language.id"
+            (click)="preferences.setLanguage(language.id)"
+          >
+            {{ language.label }}
+          </button>
+        }
+      </nav>
+    </div>
+
+    <p class="welcome-text">{{ a.t("onboardingIntro") }}</p>
+    <ol class="stepper" [attr.aria-label]="a.t('onboardingSteps')">
+      <li [attr.aria-current]="step() === 1 ? 'step' : null">
+        <span aria-hidden="true">1</span> {{ a.t("appearanceTitle") }}
+      </li>
+      <li [attr.aria-current]="step() === 2 ? 'step' : null">
+        <span aria-hidden="true">2</span> {{ a.t("tags") }}
+      </li>
+    </ol>
+
+    <div class="panel onboarding-card">
+      <h2 #stepHeading tabindex="-1">
+        {{
+          step() === 1 ? a.t("appearanceQuestion") : a.t("interestsQuestion")
+        }}
+      </h2>
+
+      @if (step() === 1) {
+        <p>{{ a.t("appearanceIntro") }}</p>
+        <div
+          class="preset-grid"
+          role="group"
+          [attr.aria-label]="a.t('appearanceTitle')"
+        >
+          @for (preset of presets; track preset.id) {
+            <button
+              type="button"
+              class="preset-card"
+              [attr.aria-pressed]="isPreset(preset.id)"
+              (click)="preferences.setPreset(preset.id)"
+            >
+              <strong>{{ a.t(preset.title) }}</strong>
+              <span>{{ a.t(preset.body) }}</span>
+            </button>
+          }
+        </div>
+
+        <fieldset>
+          <legend>{{ a.t("textSize") }}</legend>
+          <div class="choice-row">
+            @for (size of sizes; track size.id) {
+              <label class="choice-option">
+                <input
+                  type="radio"
+                  name="textSize"
+                  [value]="size.id"
+                  [checked]="
+                    preferences.active().appearance.textSize === size.id
+                  "
+                  (change)="preferences.setAppearance({ textSize: size.id })"
+                />
+                {{ a.t(size.label) }}
+              </label>
+            }
+          </div>
+        </fieldset>
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="preferences.active().appearance.highContrast"
+            (change)="
+              preferences.setAppearance({ highContrast: checked($event) })
+            "
+          />
+          {{ a.t("highContrast") }}
+        </label>
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="preferences.active().appearance.simpleLayout"
+            (change)="
+              preferences.setAppearance({ simpleLayout: checked($event) })
+            "
+          />
+          {{ a.t("simpleLayout") }}
+        </label>
+        <aside class="reading-preview" [attr.aria-label]="a.t('previewTitle')">
+          <strong>{{ a.t("previewTitle") }}</strong>
+          <p>{{ a.t("previewBody") }}</p>
+        </aside>
+      } @else {
+        <p>{{ a.t("interestsIntro") }}</p>
+        <fieldset>
+          <legend>{{ a.t("tags") }}</legend>
+          <div class="interest-grid">
+            @for (interest of interests; track interest.id) {
+              <label class="interest-card">
+                <input
+                  type="checkbox"
+                  [checked]="
+                    preferences.active().interests.includes(interest.id)
+                  "
+                  (change)="preferences.toggleInterest(interest.id)"
+                />
+                {{ a.t(interest.label) }}
+              </label>
+            }
+          </div>
+        </fieldset>
+        <button
+          type="button"
+          [attr.aria-pressed]="preferences.active().interests.length === 0"
+          (click)="preferences.clearInterests()"
+        >
+          {{ a.t("allInterests") }}
+        </button>
+        <p class="selection-summary" role="status">
+          @if (preferences.active().interests.length === 0) {
+            {{ a.t("allInterestsHint") }}
+          } @else {
+            {{ a.t("selectionCount") }}:
+            {{ preferences.active().interests.length }}
+          }
+        </p>
+      }
+
+      <div class="onboarding-actions">
+        @if (step() === 2) {
+          <button type="button" (click)="step.set(1)">{{ a.t("back") }}</button>
+        }
+        @if (preferences.completed()) {
+          <button type="button" (click)="cancelled.emit()">
+            {{ a.t("cancel") }}
+          </button>
+        }
+        @if (step() === 1) {
+          <button type="button" class="primary" (click)="step.set(2)">
+            {{ a.t("next") }}
+          </button>
+        } @else {
+          <button type="button" class="primary" (click)="finished.emit()">
+            {{
+              preferences.completed()
+                ? a.t("savePreferences")
+                : a.t("finishOnboarding")
+            }}
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="reset-preferences"
+        (click)="preferences.resetDraft()"
+      >
+        {{ a.t("resetDraft") }}
+      </button>
+    </div>
+
+    <p class="privacy-note">{{ a.t("localOnly") }}</p>
+    @if (preferences.sessionOnly()) {
+      <p class="notice" role="status">{{ a.t("sessionOnly") }}</p>
+    }
+  </div>
+</section>
