@@ -21,3 +21,6 @@ export { deduplicateDetailed } from './dedupe.js';
 export { collectPfb } from './pfb/runner.js';
 export { parsePfbEvent, validatePfbEvent } from './pfb/parser.js';
 export { PFB, pfbListing, pfbDetail } from './pfb/dom.js';
+
+export { collectCinema } from './cinema/runner.js';
+export { CINEMA, cinemaHome, cinemaPage, moviePage } from './cinema/dom.js';

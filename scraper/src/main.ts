@@ -65,12 +65,14 @@ async function main(): Promise<void> {
     strict: true,
   });
   if (values.help) {
-    console.log(`Gdansk scraper: Jestem z Gdanska + UG + PG, optional PFB (NO GAK)
+    console.log(`Gdansk scraper: Jestem z Gdanska + UG + PG, optional PFB + Kino (NO GAK)
 
 node dist/src/main.js [--from YYYY-MM-DD] [--days 5] [--output data/events.json]
   --sources jzg,ug,pg     Enabled sources (default all three); jzg retains legacy behavior
   --sources jzg,ug,pg,pfb Add the Baltic Philharmonic (pfb); defaults above unchanged
-  --max-events N          Result records per source/listing URL: 1..200 (default 200)
+  --sources kino         Cinema schedules (Gdansk); first cinema pages + movie metadata
+  --sources jzg,ug,pg,pfb,kino  All supported sources; old defaults unchanged
+  --max-events N          Optional output-record ceiling (default: unlimited)
   --max-events-per-url N  Alias for --max-events
   --max-details N         Process at most N source event cards: 1..200 (default 200)
   --max-hydration N       Date-specific re-fetches: 0..200 (default 200)
@@ -89,8 +91,8 @@ node dist/src/main.js [--from YYYY-MM-DD] [--days 5] [--output data/events.json]
 
 5 days = today + next 4 calendar days, Europe/Warsaw.
 Sidebar > matching listing card > description, field by field.
-Each session and subevent counts as a record. Stop after collecting 200 valid per source,
-deduplicated records. The result is a limited sample, not the full calendar.
+Each session and subevent counts as a separate record. No default output-record cap.
+At most 200 event pages/details per source; listings may produce more records.
 Progress goes to stderr, final JSON summary to stdout.`);
     return;
   }
@@ -162,7 +164,7 @@ Progress goes to stderr, final JSON summary to stdout.`);
       stage: "listing",
       completed: 0,
       total: null,
-      message: `Gdansk ${window.from}..${window.to} | ${sources.join(", ")} | limit ${maxEvents} / zrodlo`,
+      message: `Gdansk ${window.from}..${window.to} | ${sources.join(", ")} | max ${maxDetails} details / zrodlo; wyniki ${maxEvents===MAX_EVENTS_PER_URL?"bez limitu":maxEvents}`,
     });
     const venuesPath = values.venues
       ? resolve(values.venues)
