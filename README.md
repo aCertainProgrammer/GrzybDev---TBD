@@ -1,0 +1,197 @@
+# [NAZWA PROJEKTU] – Gdańsk na dziś
+
+> Projekt realizowany w ramach **V Edycji Best Coding Marathon – SmartApp: Gdańsk na dziś**.
+
+## 1. Opis rozwiązania i dla kogo jest
+**[NAZWA PROJEKTU]** to codzienny cyfrowy pomocnik mieszkańca Gdańska, który odpowiada na pytanie: *„Mam trochę wolnego czasu. Co ciekawego mogę dziś zrobić w Gdańsku?”*. 
+
+Aplikacja zamiast zwykłej listy wydarzeń układa spersonalizowany plan dnia dopasowany do lokalizacji startowej, dostępnego czasu, budżetu, zainteresowań oraz potrzeb dostępnościowych.
+
+**Dla kogo:**
+* **Mieszkańcy Gdańska** szukający szybkiego pomysłu na wolny dzień lub popołudnie.
+* **Seniorzy (60+) i osoby ze szczególnymi potrzebami** – dzięki uwzględnieniu barier architektonicznych, unikaniu przesiadek i czytelnemu interfejsowi.
+* **Rodziny z dziećmi oraz studenci** – filtrowanie po budżecie (w tym 0 zł), udogodnieniach dla wózków i planie B na deszcz.
+* **Osoby anglo- i ukraińskojęzyczne** – wsparcie wielojęzyczne.
+
+---
+
+## 2. Nasze funkcjonalności
+*(Uzupełnić w trakcie prac: jaki problem rozwiązują i dla kogo)*
+
+* **[Nazwa funkcji 1]** – [opis problemu i grupy docelowej]
+* **[Nazwa funkcji 2]** – [opis problemu i grupy docelowej]
+
+---
+
+## 3. Źródła danych
+Wszystkie propozycje pochodzą z prawdziwych, aktualnych źródeł (każde wydarzenie zawiera bezpośredni link; brakujące pola oznaczane są jako „brak danych”):
+* [Źródło 1 – np. Gdański Archipelag Kultury]
+* [Źródło 2 – np. Trójmiasto.pl – Kultura]
+* [Źródło 3 – np. Wojewódzka Biblioteka Publiczna w Gdańsku]
+
+---
+
+## 4. Jak uruchomić projekt
+
+### Wymagania wstępne
+* [np. Node.js 20+, Python 3.11+ / Docker]
+
+### Konfiguracja zmiennych środowiskowych
+Skopiuj plik `.env.example` do `.env` i uzupełnij wymagane klucze (m.in. ElevenLabs):
+```bash
+cp .env.example .env
+```
+
+### Uruchomienie lokalne
+```bash
+# Backend
+[komenda uruchomienia backendu]
+
+# Frontend
+[komenda uruchomienia frontendu]
+```
+
+---
+
+## 5. Kontrakt API (JSON)
+
+### Request (`Frontend -> Backend`)
+```json
+{
+  "user_context": {
+    "language": "pl",
+    "start_location": {
+      "query": "Zaspa",
+      "lat": 54.3912,
+      "lng": 18.6041
+    },
+    "date": "2026-12-01",
+    "time_window": {
+      "start": "12:00",
+      "end": "20:00"
+    },
+    "budget_pln": 50,
+    "tags": ["muzyka", "sport", "warsztaty"],
+    "accessibility_needs": {
+      "avoid_stairs": false,
+      "avoid_transfers": false,
+      "stroller_friendly": false,
+      "induction_loop": false
+    },
+    "indoor_only": false
+  }
+}
+```
+
+### Response (`Backend -> Frontend`)
+
+```json
+{
+  "hash": "pln_9f8a2b1c",
+  "weather": {
+    "condition": "rain",
+    "temperature_c": 4,
+    "description": "Przelotne opady deszczu",
+    "indoor_recommended": true
+  },
+  "summary": {
+    "estimated_cost_pln": 25,
+    "has_unknown_prices": true,
+    "activities_count": 2,
+    "total_duration_minutes": 480
+  },
+  "timeline": [
+    {
+      "id": "step_1",
+      "type": "activity",
+      "start_date_time": "01.12.2026 12:30",
+      "end_date_time": "01.12.2026 14:00",
+      "title": "Zajęcia ruchowe dla mieszkańców",
+      "category": "sport",
+      "description": "Otwarte zajęcia rozciągające w sali gimnastycznej.",
+      "location": {
+        "name": "Klub Sąsiedzki na Zaspie",
+        "address": "ul. Pilotów 15, Gdańsk",
+        "district": "Zaspa",
+        "lat": 54.3935,
+        "lng": 18.6010,
+        "distance_from_start_km": 0.4
+      },
+      "cost": {
+        "amount_pln": 0,
+        "display": "Bezpłatne"
+      },
+      "is_indoor": true,
+      "accessibility": {
+        "step_free_access": true,
+        "elevator": null,
+        "accessible_toilet": true,
+        "induction_loop": null
+      },
+      "source": {
+        "name": "Gdański Archipelag Kultury",
+        "url": "https://gak.gda.pl/wydarzenia/przyklad-1"
+      },
+      "plan_b": {
+        "title": "Wystawa stała w bibliotece",
+        "reason": "Zajęcia pod dachem w pobliżu w razie odwołania",
+        "location_name": "Filia Biblioteczna Zaspa",
+        "cost_display": "Bezpłatne",
+        "source_url": "https://wbpg.org.pl/wydarzenia/przyklad-b"
+      }
+    },
+    {
+      "id": "step_2",
+      "type": "transit",
+      "start_date_time": "01.12.2026 14:00",
+      "end_date_time": "01.12.2026 14:25",
+      "mode": "tram",
+      "line": "8",
+      "from_stop": "Zaspa",
+      "to_stop": "Brama Wyżynna",
+      "transfers": 0,
+      "duration_minutes": 25
+    },
+    {
+      "id": "step_3",
+      "type": "break",
+      "start_date_time": "01.12.2026 14:25",
+      "end_date_time": "01.12.2026 15:30",
+      "note": "Przerwa na obiad i odpoczynek w okolicy Śródmieścia"
+    },
+    {
+      "id": "step_4",
+      "type": "activity",
+      "start_date_time": "01.12.2026 15:30",
+      "end_date_time": "01.12.2026 17:30",
+      "title": "Kameralny koncert akustyczny",
+      "category": "muzyka",
+      "description": "Występ lokalnych zespołów w sali koncertowej.",
+      "location": {
+        "name": "Nadbałtyckie Centrum Kultury",
+        "address": "ul. Korzenna 33/35, Gdańsk",
+        "district": "Śródmieście",
+        "lat": 54.3541,
+        "lng": 18.6512,
+        "distance_from_start_km": 6.2
+      },
+      "cost": {
+        "amount_pln": null,
+        "display": "brak danych"
+      },
+      "is_indoor": true,
+      "accessibility": {
+        "step_free_access": true,
+        "elevator": true,
+        "accessible_toilet": true,
+        "induction_loop": false
+      },
+      "source": {
+        "name": "Nadbałtyckie Centrum Kultury",
+        "url": "https://nck.org.pl/wydarzenia/przyklad-2"
+      },
+      "plan_b": null
+    }
+  ]
+}
+```
