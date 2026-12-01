@@ -183,3 +183,38 @@ cp .env.example .env
   ]
 }
 ```
+
+Event:
+```
+{
+  "type": "activity",
+  "start_date_time": "01.12.2026 12:30",
+  "end_date_time": "01.12.2026 14:00",
+  "title": "Zajęcia ruchowe dla mieszkańców",
+  "category": "sport",
+  "tags": ["ruch", "fitness"],
+  "description": "Otwarte zajęcia rozciągające w sali gimnastycznej.",
+  "location": {
+    "name": "Klub Sąsiedzki na Zaspie",
+    "address": "ul. Pilotów 15, Gdańsk",
+    "district": "Zaspa",
+    "lat": 54.3935,
+    "lng": 18.6010,
+  },
+  "cost": {
+    "amount_pln": 0,
+    "display": "Bezpłatne"
+  },
+  "is_indoor": true,
+  "accessibility": {
+    "step_free_access": true,
+    "elevator": null,
+    "accessible_toilet": true,
+    "induction_loop": null
+  },
+  "source": {
+    "name": "Gdański Archipelag Kultury",
+    "url": "https://gak.gda.pl/wydarzenia/przyklad-1"
+  }
+}
+```
