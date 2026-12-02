@@ -44,30 +44,24 @@ import { UserPreferencesService } from './services/user-preferences.service';
           @if (preferencesChanged() && !store.planSignal() && !store.loading()) {
             <p class="notice" role="status">{{ a.t('changePlanNotice') }}</p>
           }
-          <div class="layout">
-            <div class="planner-column">
+          <div class="planning-layout" [class.has-plan]="store.planSignal() !== null">
+            <aside class="side-column voice-column">
               @if (!preferences.onboardingOpen()) {
                 <app-voice-assistant />
               }
-              <app-planner-form />
-            </div>
-            <div class="results">
-              <app-timeline />
+            </aside>
+            <aside class="side-column map-column">
               <app-map />
+            </aside>
+            <div class="roadmap-column">
+              <app-timeline />
+              <app-planner-form />
             </div>
           </div>
         </main>
       </div>
     }
   `,
-  styles: [`
-    .planner-column {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-  `],
 })
 export class AppComponent {
   readonly a = inject(AccessibilityService);

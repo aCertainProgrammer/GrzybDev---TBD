@@ -22,12 +22,22 @@ export interface PlannerInput {
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-function isDate(value: string): boolean {
+export function validPlanDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return (
     Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
   );
+}
+
+export function validPlanTimeWindow(start: string, end: string): boolean {
+  return TIME_PATTERN.test(start) && TIME_PATTERN.test(end) && start < end;
+}
+
+export function validPlanBudget(value: string): boolean {
+  const budget = Number(value);
+  return !!value.trim() && Number.isFinite(budget) && budget >= 0 &&
+    Math.abs(budget * 100 - Math.round(budget * 100)) <= 1e-6;
 }
 
 export function buildPlanRequest(
@@ -38,13 +48,9 @@ export function buildPlanRequest(
   const budget = Number(input.budget);
   if (
     (!input.origin && !query) ||
-    !isDate(input.date) ||
-    !TIME_PATTERN.test(input.start) ||
-    !TIME_PATTERN.test(input.end) ||
-    input.start >= input.end ||
-    !input.budget.trim() ||
-    !Number.isFinite(budget) ||
-    budget < 0 || Math.abs(budget * 100 - Math.round(budget * 100)) > 1e-6
+    !validPlanDate(input.date) ||
+    !validPlanTimeWindow(input.start, input.end) ||
+    !validPlanBudget(input.budget)
   ) {
     return null;
   }

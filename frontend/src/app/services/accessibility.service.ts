@@ -33,7 +33,7 @@ export class AccessibilityService {
     root.lang = preferences.language === "ua" ? "uk" : preferences.language;
     root.dataset["textSize"] = preferences.appearance.textSize;
     root.classList.toggle("high-contrast", preferences.appearance.highContrast);
-    root.classList.toggle("simple-layout", preferences.appearance.simpleLayout);
+    root.classList.remove("simple-layout");
     root.classList.remove("senior");
   }
 }

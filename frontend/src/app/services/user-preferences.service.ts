@@ -3,10 +3,8 @@ import { Injectable, computed, inject, signal } from "@angular/core";
 import { Language } from "../models/plan.model";
 import {
   AppearancePreferences,
-  AppearancePreset,
   Interest,
   UserPreferences,
-  appearancePreset,
   defaultPreferences,
   interestsChanged,
 } from "../models/user-preferences.model";
@@ -67,10 +65,6 @@ export class UserPreferencesService {
       ...draft,
       appearance: { ...draft.appearance, ...change },
     });
-  }
-
-  setPreset(preset: AppearancePreset): void {
-    this.setAppearance(appearancePreset(preset));
   }
 
   toggleInterest(interest: Interest): void {
