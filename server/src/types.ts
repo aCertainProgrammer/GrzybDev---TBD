@@ -15,18 +15,27 @@ export interface AccessibilityNeeds {
 export interface PlanRequest {
   user_context: {
     language: string;
-    start_location: Coordinates & { query: string };
+    start_location: Coordinates & { query: string; city?: string };
     date: string; // YYYY-MM-DD, Europe/Warsaw (civil time)
     time_window: { start: string; end: string }; // HH:mm
     budget_pln: number;
+    group_size?: number;
+    booking_date?: string; // YYYY-MM-DD. Default quote assumes purchase on the day.
+    booking_online?: boolean;
+    salon_kultury_card?: boolean;
+    own_3d_glasses?: boolean;
     tags: string[];
     accessibility_needs: AccessibilityNeeds;
     indoor_only: boolean;
+    car_available?: boolean;
+    has_bike_or_scooter?: boolean;
+    has_transit_pass?: boolean;
     transport_preferences?: TransportPreferences;
   };
 }
 
 export interface EventLocation extends Coordinates {
+  city?: string;
   name: string | null;
   address: string | null;
   district: string | null;
@@ -40,6 +49,8 @@ export interface ActivityAccessibility {
 }
 
 export interface ActivityEvent {
+  activity_id?: string;
+  id?: string;
   type: 'activity';
   start_date_time: string; // DD.MM.YYYY HH:mm
   end_date_time: string;
@@ -54,8 +65,8 @@ export interface ActivityEvent {
   source: { name: string | null; url: string };
 }
 
-export interface ActivityItem extends Omit<ActivityEvent, 'tags' | 'location'> {
-  location: EventLocation & { distance_from_start_km: number | null };
+export interface ActivityItem extends Omit<ActivityEvent, 'tags' | 'location' | 'id' | 'activity_id'> {
+  location: Omit<EventLocation, 'city'> & { distance_from_start_km: number | null };
 }
 
 /** Public transit row: exactly the fields in the source README. */
@@ -140,7 +151,7 @@ export interface TravelQuery {
 export type TravelProvider = (query: TravelQuery) => TransitItem | null;
 
 export interface PlannerOptions {
-  /** Strict by default. Even if enabled, unknown prices never pass a zero budget. */
+  /** Include activities with unlisted prices by default, including at a zero budget. */
   allowUnknownPrices?: boolean;
   /** Optional weather metadata only; it never changes the selected plan. */
   weather?: Weather;
@@ -149,7 +160,7 @@ export interface PlannerOptions {
   /** Multiple alternatives for an edge, used by the shared search engine. */
   travelOptionsProvider?: (query: TravelQuery) => TransitItem[];
   includeTransportOptions?: boolean;
-  /** Independent of missing activity prices; default false. */
+  /** Allow unpriced fares at a positive budget by default. False also requires a resolved journey. */
   allowUnknownTransportPrices?: boolean;
   /** Buffer before an activity; async API defaults to 3 minutes. */
   arrivalBufferMinutes?: number;
@@ -157,7 +168,7 @@ export interface PlannerOptions {
   requireVerifiedAccessibleRoutes?: boolean;
   /** Beam width per ending activity; controls quality versus runtime. Default: 32. */
   beamWidth?: number;
-  /** Limit costly network planning on dense event feeds. Default: 24 candidate events. */
+  /** Limit costly network planning on dense event feeds. Default: 24 distinct offers, with all schedules of each selected offer. */
   maxCandidateEvents?: number;
   /** At most this many possible predecessor activities per event. Default: 2. */
   maxPreviousConnections?: number;

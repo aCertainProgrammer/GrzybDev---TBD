@@ -58,8 +58,10 @@ test('OTP: injectable fare resolver and estimated costs are explicit', async () 
   const p=createOtpTravelProvider({...mockFetch(), fareResolver:async()=>({amount_pln:3.25,is_estimate:true})});
   const r=(await p(q())).options;
   assert.equal(r.find(x=>x.mode_group==='walk').cost_pln,0);
-  assert.equal(r.find(x=>x.mode_group==='car').cost_pln,3.25);
-  assert.equal(r.find(x=>x.mode_group==='car').cost_is_estimate,true);
+  assert.equal(r.find(x=>x.mode_group==='car').cost_pln,0);
+  assert.equal(r.find(x=>x.mode_group==='transit').cost_pln,3.25);
+  assert.equal(r.find(x=>x.mode_group==='car').cost_is_estimate,false);
+  assert.equal(r.find(x=>x.mode_group==='transit').cost_is_estimate,true);
 });
 test('OTP: no API call for exactly colocated coordinates; missing coordinates are not invented', async () => {
   const m=mockFetch(),p=createOtpTravelProvider(m),input=q(); input.to={...input.from};
@@ -105,10 +107,10 @@ test('OTP: known barriers remain rejected even in permissive accessibility mode'
   const r=await getTransportOptions(q({transport_preferences:{modes:['transit']},accessibility_needs:{...needs,avoid_stairs:true},budget_pln:50,allow_unknown_prices:true,require_verified_accessible_routes:false}),p);
   assert.equal(r.options[0].step_free_access,false); assert.ok(r.options[0].rejection_reasons.includes('route_has_barriers'));
 });
-test('OTP: standalone comparison keeps disabled unknown-price and unavailable-car alternatives', async () => {
+test('OTP: standalone comparison flags unknown fares and omits unavailable cars', async () => {
   const r=await getTransportOptions(q({transport_preferences:{modes:['walk','transit','car'],car_available:false},budget_pln:50}),createOtpTravelProvider(mockFetch()));
-  assert.equal(r.options.length,3); assert.equal(r.options.find(x=>x.mode_group==='walk').selectable,true);
-  assert.ok(r.options.find(x=>x.mode_group==='car').rejection_reasons.includes('car_not_at_origin'));
+  assert.equal(r.options.length,2); assert.equal(r.options.find(x=>x.mode_group==='walk').selectable,true);
+  assert.equal(r.options.some(x=>x.mode_group==='car'),false);
   assert.ok(r.options.find(x=>x.mode_group==='transit').rejection_reasons.includes('unknown_price'));
 });
 test('OTP: tram-only, walking and transfer restrictions are explicit', async () => {

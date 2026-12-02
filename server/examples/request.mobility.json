@@ -1,0 +1,31 @@
+{
+  "user_context": {
+    "language": "pl",
+    "start_location": {
+      "query": "Zaspa",
+      "lat": 54.3912,
+      "lng": 18.6041
+    },
+    "date": "2026-12-01",
+    "time_window": {
+      "start": "12:00",
+      "end": "20:00"
+    },
+    "budget_pln": 0,
+    "tags": [
+      "muzyka",
+      "sport",
+      "warsztaty"
+    ],
+    "accessibility_needs": {
+      "avoid_stairs": false,
+      "avoid_transfers": false,
+      "stroller_friendly": false,
+      "induction_loop": false
+    },
+    "indoor_only": false,
+    "car_available": false,
+    "has_transit_pass": true,
+    "has_bike_or_scooter": true
+  }
+}

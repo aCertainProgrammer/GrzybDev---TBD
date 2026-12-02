@@ -1,5 +1,5 @@
 {
-  "hash": "pln_43f00256",
+  "hash": "pln_0f132844",
   "weather": {
     "condition": null,
     "temperature_c": null,
@@ -10,15 +10,9 @@
     "estimated_cost_pln": 30,
     "has_unknown_prices": false,
     "activities_count": 3,
-    "total_duration_minutes": 480
+    "total_duration_minutes": 399
   },
   "timeline": [
-    {
-      "type": "break",
-      "start_date_time": "01.12.2026 12:00",
-      "end_date_time": "01.12.2026 13:21",
-      "note": "Czas wolny / przerwa na odpoczynek."
-    },
     {
       "type": "transit",
       "start_date_time": "01.12.2026 13:21",

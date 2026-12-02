@@ -14,14 +14,14 @@ test('Async planner: maintains contract and exposes alternatives for start and e
   assert.equal(p.transport_connections[1].to_activity_index,1); assert.equal(p.transport_connections[1].options.length,3);
   assert.equal(p.routing.queries,calls.length); assert.equal(p.summary.budget_confirmed,true);
   assert.ok(p.transport_connections[0].options.find(o=>o.mode_group==='walk').selectable);
-  assert.ok(p.transport_connections[0].options.find(o=>o.mode_group==='transit').rejection_reasons.includes('unknown_price'));
+  assert.equal(p.transport_connections[0].options.find(o=>o.mode_group==='transit').selectable,true);
   assert.equal(calls.find(x=>x.to.name===basic.location.name).arrive_by,'01.12.2026 12:27');
   for(let i=1;i<p.timeline.length;i++) assert.equal(p.timeline[i-1].end_date_time,p.timeline[i].start_date_time);
 });
-test('Async planner: unknown transport costs rejected by default, explicit opt-in marks budget unconfirmed', async () => {
+test('Async planner: unknown transport costs are flagged by default and can be excluded', async () => {
   const provider=async q=>routes([option(q,'transit',null)]);
-  assert.equal((await buildPlanAsync(request(),[basic],{travelProvider:provider})).summary.activities_count,0);
-  const plan=await buildPlanAsync(request(),[basic],{travelProvider:provider,allowUnknownTransportPrices:true});
+  assert.equal((await buildPlanAsync(request(),[basic],{travelProvider:provider,allowUnknownTransportPrices:false})).summary.activities_count,0);
+  const plan=await buildPlanAsync(request(),[basic],{travelProvider:provider});
   assert.equal(plan.summary.activities_count,1); assert.equal(plan.summary.has_unknown_prices,true); assert.equal(plan.summary.budget_confirmed,false);
   assert.equal(plan.timeline.find(x=>x.type==='transit').cost_pln,null);
   assert.equal((await buildPlanAsync(request({budget_pln:0}),[basic],{travelProvider:provider,allowUnknownTransportPrices:true})).summary.activities_count,0);
@@ -68,8 +68,8 @@ test('Async planner: route accessibility is strict by default without changing o
 });
 test('Async planner: service failure is not presented as an empty event list', async () => {
   const provider=async q=>({...routes([option(q,'walk')]),modes:[{mode:'walk',status:'ok',codes:[]},{mode:'transit',status:'error',codes:['PROVIDER_ERROR']}],warnings:['TEST network failure']});
-  await assert.rejects(buildPlanAsync(request(),[basic],{travelProvider:provider}),RoutingUnavailableError);
-  const plan=await buildPlanAsync(request(),[basic],{travelProvider:provider,failOnRoutingError:false});
+  await assert.rejects(buildPlanAsync(request(),[basic],{travelProvider:provider,failOnRoutingError:true}),RoutingUnavailableError);
+  const plan=await buildPlanAsync(request(),[basic],{travelProvider:provider});
   assert.equal(plan.summary.activities_count,1); assert.ok(plan.routing.warnings.includes('TEST network failure'));
 });
 test('Async planner: bounded routing workload raises an error rather than silently discarding events', async () => {

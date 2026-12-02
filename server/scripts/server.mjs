@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { buildPlanAsync, createOtpTravelProvider, normalizeEvent, readEvents, RoutingUnavailableError, toPlanResponse } from '../dist/index.js';
+import { createAddressResolver, configuredGeocoder, contextPreferences, requestedModes, buildPlanAsync, createOtpTravelProvider, normalizeEvent, readEvents, RoutingUnavailableError, toPlanResponse } from '../dist/index.js';
 import { loadEnv } from './env.mjs';
 
 // A GTFS calendar range can disprove coverage, not prove that a trip runs on a day.
@@ -11,9 +11,6 @@ export function dateOutsideGtfs(isoDate, metadata) {
   const date = isoDate.replaceAll('-', '');
   return Boolean((metadata.service_start && date < metadata.service_start) ||
     (metadata.service_end && date > metadata.service_end));
-}
-function needsTransit(preferences) {
-  return !Array.isArray(preferences?.modes) || preferences.modes.includes('transit');
 }
 function responseJson(res, status, payload) {
   res.writeHead(status, {
@@ -41,10 +38,11 @@ async function readJsonBody(req) {
 /** One public HTTP endpoint: POST /api/plan. No HTML, demo UI, or separate transport API.
  * Passing an empty feed is an operational error, not a successful empty itinerary.
  * A nonempty feed with no matching events can still legitimately return an empty plan. */
-export function createApiServer({ provider, events, allowedOrigin = 'http://localhost:4200', gtfsCoverage = null }) {
+export function createApiServer({ provider, events, allowedOrigin = 'http://localhost:4200', gtfsCoverage = null, geocoder }) {
   if (typeof provider !== 'function') throw new TypeError('A routing provider is required.');
   if (!Array.isArray(events)) throw new TypeError('Events must be an array.');
   const validatedEvents = events.map(normalizeEvent).filter(Boolean);
+  const addressResolver = createAddressResolver(validatedEvents, geocoder);
   if (validatedEvents.length !== events.length) {
     console.warn(`[planer/api] Skipped ${events.length - validatedEvents.length} invalid event records.`);
   }
@@ -100,18 +98,27 @@ export function createApiServer({ provider, events, allowedOrigin = 'http://loca
           message: 'Brak wydarzeń w EVENTS_FILE. Wskaż plik JSON ze scrapera albo uruchom .\\start.cmd demo do testów.',
         });
       }
-      if (needsTransit(input.user_context.transport_preferences) &&
-          dateOutsideGtfs(input.user_context.date, gtfsCoverage)) {
-        return responseJson(res, 503, {
-          error: 'GTFS_DATE_UNAVAILABLE',
-          message: `No GTFS service data for ${input.user_context.date}. Refresh GTFS and rebuild OTP.`,
+      let ctx = input.user_context;
+      const prefs = contextPreferences(ctx);
+      const modes = requestedModes(prefs);
+      const unavailableTransit = modes.includes('transit') && dateOutsideGtfs(ctx.date, gtfsCoverage);
+      if (unavailableTransit) {
+        const available = modes.filter(mode => mode !== 'transit');
+        if (!available.length) return responseJson(res, 503, {
+          error:'GTFS_DATE_UNAVAILABLE', message:`No GTFS service data for ${ctx.date}.`,
         });
+        ctx = {...ctx, transport_preferences:{...prefs, modes:available}};
       }
-      const result = await buildPlanAsync({ user_context: input.user_context }, validatedEvents, {
+      const result = await buildPlanAsync({ user_context:ctx }, validatedEvents, {
+        addressResolver,
         travelProvider: provider,
-        allowUnknownTransportPrices: settings.allow_unknown_transport_prices === true,
+        allowUnknownTransportPrices: settings.allow_unknown_transport_prices,
         requireVerifiedAccessibleRoutes: settings.require_verified_accessible_routes !== false,
       });
+      if (unavailableTransit && result.routing?.queries && !result.summary.activities_count) {
+        return responseJson(res, 503, {error:'GTFS_DATE_UNAVAILABLE',
+          message:`No feasible alternative to unavailable transit service on ${ctx.date}.`});
+      }
       for (const warning of result.routing?.warnings ?? []) {
         if (warning.startsWith('Candidate shortlist:')) console.warn('[planer/api]', warning);
       }
@@ -125,7 +132,7 @@ export function createApiServer({ provider, events, allowedOrigin = 'http://loca
         error instanceof SyntaxError || error instanceof TypeError || error instanceof RangeError ? 400 : 500;
       if (code === 500 || code === 503) console.error('[planer/api]', error);
       return responseJson(res, code, {
-        error: code === 503 ? 'ROUTING_UNAVAILABLE' : code === 400 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR',
+        error: error instanceof RoutingUnavailableError ? error.code : code === 400 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR',
         message: code === 500 ? 'Unexpected server error' : error.message,
       });
     }
@@ -153,8 +160,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   } catch (error) {
     if (error.code !== 'ENOENT') console.warn('[planer] Could not inspect GTFS metadata:', error.message);
   }
-  const provider = createOtpTravelProvider({ endpoint: process.env.OTP_URL });
-  const server = createApiServer({ provider, events, gtfsCoverage, allowedOrigin: process.env.ALLOWED_ORIGIN });
+  const provider = createOtpTravelProvider({ endpoint: process.env.OTP_URL,
+    localTransitAgencyIds:process.env.LOCAL_TRANSIT_AGENCY_IDS?.split(',').map(s=>s.trim()).filter(Boolean) });
+  const geocoder = configuredGeocoder(process.env.GEOCODER_URL);
+  const server = createApiServer({ provider, events, gtfsCoverage, geocoder, allowedOrigin: process.env.ALLOWED_ORIGIN });
   const port = Number(process.env.API_PORT ?? 3000), host = process.env.API_HOST ?? '127.0.0.1';
   if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new RangeError('Invalid API_PORT');
   server.requestTimeout = 30_000;

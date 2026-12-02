@@ -27,14 +27,19 @@ export function normalizeEvent(raw: unknown): ActivityEvent | null {
   if (startMinute === null || endMinute === null || endMinute <= startMinute) return null;
   try { if (!['http:', 'https:'].includes(new URL(url).protocol)) return null; } catch { return null; }
   const cents = moneyCents(cost.amount_pln);
+  const id = (v: unknown) => typeof v === 'number' && Number.isSafeInteger(v) ? String(v) : text(v);
+  const activityId = id(e.activity_id);
+  const publisherId = id(e.id) ?? id(e.event_id) ?? id(source.event_id);
   return {
+    ...(activityId ? {activity_id:activityId} : {}),
+    ...(publisherId ? {id:publisherId} : {}),
     type: 'activity', start_date_time: start, end_date_time: end, title,
     category: text(e.category), tags: Array.isArray(e.tags) ? e.tags.filter((t): t is string => typeof t === 'string' && !!t.trim()) : [],
     description: text(e.description),
-    location: { name: text(location.name), address: text(location.address), district: text(location.district),
+    location: { ...(text(location.city) ? {city:text(location.city)!} : {}), name: text(location.name), address: text(location.address), district: text(location.district),
       lat: coordinate(location.lat, 90), lng: coordinate(location.lng, 180) },
     cost: { amount_pln: cents === null ? null : cents / 100,
-      display: cents === null ? 'brak danych' : text(cost.display) ?? (cents === 0 ? 'Bezpłatne' : `${cents / 100} zł`) },
+      display: cents === null ? 'Cena nieznana' : text(cost.display) ?? (cents === 0 ? 'Bezpłatne' : `${cents / 100} zł`) },
     is_indoor: flag(e.is_indoor),
     accessibility: { step_free_access: flag(a.step_free_access), elevator: flag(a.elevator),
       accessible_toilet: flag(a.accessible_toilet), induction_loop: flag(a.induction_loop) },
