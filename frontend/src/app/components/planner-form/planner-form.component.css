@@ -1,0 +1,23 @@
+:host { display: block; min-width: 0; }
+.plan-action { margin: 1.25rem 0 1rem; }
+.plan-trigger { min-height: 3.25rem; font-weight: 700; }
+.plan-trigger:disabled { cursor: not-allowed; }
+.plan-wizard {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  box-shadow: 0 16px 48px #102e3a35;
+}
+.plan-wizard::backdrop { background: rgb(13 33 42 / 65%); }
+.wizard-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.wizard-progress { font-weight: 600; }
+.wizard-close { font-size: 1.5rem; min-width: 2.75rem; padding: 0 .55rem; }
+progress { width: 100%; height: .6rem; accent-color: var(--accent); margin: .5rem 0 1rem; }
+.wizard-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-top: 1.5rem; }
+.wizard-actions > button { flex: 1 1 7rem; width: auto; }
+.wizard-error { border-left: 3px solid var(--focus); padding-left: .75rem; }

@@ -38,14 +38,17 @@ h1 {
   padding: 0;
   margin: 0 0 1.25rem;
 }
-.stepper li {
+.stepper button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
+  border: 0;
   border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
 }
-.stepper li[aria-current="step"] {
+.stepper button[aria-current="step"] {
   border-bottom-color: var(--accent);
   font-weight: 700;
 }
@@ -60,23 +63,11 @@ h1 {
 .onboarding-card {
   padding: clamp(1rem, 3vw, 2rem);
 }
-.preset-grid,
 .interest-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-block: 1rem;
-}
-.preset-card {
-  text-align: start;
-  padding: 1rem;
-}
-.preset-card strong,
-.preset-card span {
-  display: block;
-}
-.preset-card span {
-  margin-top: 0.5rem;
 }
 .choice-option,
 .interest-card {
@@ -114,18 +105,10 @@ h1 {
   margin-inline-start: auto;
   min-width: 10rem;
 }
-.reset-preferences {
-  margin-top: 1rem;
-}
 .privacy-note {
   max-width: 75ch;
 }
-:host-context(.simple-layout) .preset-grid,
-:host-context(.simple-layout) .interest-grid {
-  grid-template-columns: 1fr;
-}
 @media (max-width: 700px) {
-  .preset-grid,
   .interest-grid {
     grid-template-columns: 1fr;
   }

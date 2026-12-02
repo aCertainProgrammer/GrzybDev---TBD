@@ -3,13 +3,13 @@ import { Language } from "./plan.model";
 export const PREFERENCES_STORAGE_KEY = "grzybdev.user-preferences.v1";
 export const INTERESTS = ["muzyka", "sport", "warsztaty", "teatr", "film", "wystawa", "rozrywka", "spotkanie", "konferencja", "inne"] as const;
 export type Interest = (typeof INTERESTS)[number];
-export type TextSize = "standard" | "large" | "extra-large";
-export type AppearancePreset = "standard" | "comfortable" | "simple";
+export type TextSize = "standard" | "large";
 
 export interface AppearancePreferences {
   textSize: TextSize;
   highContrast: boolean;
-  simpleLayout: boolean;
+  // Retained for compatibility with version 1 preferences; no longer enabled.
+  simpleLayout: false;
 }
 
 export interface UserPreferences {
@@ -30,19 +30,6 @@ export function defaultPreferences(): UserPreferences {
       simpleLayout: false,
     },
   };
-}
-
-export function appearancePreset(
-  preset: AppearancePreset,
-): AppearancePreferences {
-  switch (preset) {
-    case "standard":
-      return { textSize: "standard", highContrast: false, simpleLayout: false };
-    case "comfortable":
-      return { textSize: "large", highContrast: false, simpleLayout: false };
-    case "simple":
-      return { textSize: "large", highContrast: true, simpleLayout: true };
-  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -70,14 +57,15 @@ export function parsePreferences(raw: string | null): UserPreferences | null {
     if (!Array.isArray(interests) || !interests.every(isInterest)) return null;
     if (!isRecord(appearance)) return null;
 
-    const textSize = appearance["textSize"];
+    // Migrate the removed 150% option to the largest supported size.
+    const storedTextSize = appearance["textSize"];
+    const textSize = storedTextSize === "extra-large" ? "large" : storedTextSize;
     const highContrast = appearance["highContrast"];
     const simpleLayout = appearance["simpleLayout"];
 
     if (
       textSize !== "standard" &&
-      textSize !== "large" &&
-      textSize !== "extra-large"
+      textSize !== "large"
     ) {
       return null;
     }
@@ -92,7 +80,7 @@ export function parsePreferences(raw: string | null): UserPreferences | null {
       version: 1,
       language,
       interests: [...new Set(interests)],
-      appearance: { textSize, highContrast, simpleLayout },
+      appearance: { textSize, highContrast, simpleLayout: false },
     };
   } catch {
     return null;

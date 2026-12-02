@@ -16,9 +16,6 @@
 :root[data-text-size="large"] {
   font-size: 125%;
 }
-:root[data-text-size="extra-large"] {
-  font-size: 150%;
-}
 :root.high-contrast {
   --bg: #fff;
   --surface: #fff;
@@ -276,3 +273,43 @@ a {
 .origin-crosshair::before, .origin-crosshair::after { content: ''; position: absolute; background: #18343e; box-shadow: 0 0 0 1px white; }
 .origin-crosshair::before { width: 22px; height: 2px; left: 0; top: 10px; }
 .origin-crosshair::after { width: 2px; height: 22px; left: 10px; top: 0; }
+
+/* Equal side panels flank the roadmap; only the centre grows with the plan. */
+.planning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: 'voice roadmap map';
+  align-items: start;
+  gap: 1rem;
+  --side-panel-height: min(38rem, calc(100dvh - 2rem));
+}
+.voice-column { grid-area: voice; }
+.map-column { grid-area: map; }
+.roadmap-column { grid-area: roadmap; }
+.side-column, .roadmap-column { min-width: 0; }
+.side-column app-voice-assistant, .side-column app-map { display: block; min-width: 0; }
+.side-column .voice-panel, .side-column .map-panel {
+  height: var(--side-panel-height);
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+}
+.side-column .map-panel { display: flex; flex-direction: column; }
+.side-column .map-panel > :not(.map-frame) { flex-shrink: 0; }
+.side-column .map-frame { flex: 1 0 12rem; min-height: 12rem; }
+.side-column .map { height: 100%; min-height: 12rem; }
+.planning-layout.has-plan .side-column { position: sticky; top: 1rem; }
+@media (max-width: 1050px), (max-height: 500px) {
+  .planning-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'voice' 'map' 'roadmap'; }
+  .planning-layout.has-plan .side-column { position: static; }
+  .side-column .voice-panel, .side-column .map-panel { height: auto; overflow: visible; }
+  .side-column .map-frame { flex: none; }
+  .side-column .map { height: 420px; }
+}
+@media (max-width: 1300px) {
+  :root[data-text-size="large"] .planning-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'voice' 'map' 'roadmap'; }
+  :root[data-text-size="large"] .planning-layout.has-plan .side-column { position: static; }
+  :root[data-text-size="large"] .side-column .voice-panel, :root[data-text-size="large"] .side-column .map-panel { height: auto; overflow: visible; }
+  :root[data-text-size="large"] .side-column .map-frame { flex: none; }
+  :root[data-text-size="large"] .side-column .map { height: 420px; }
+}

@@ -65,91 +65,46 @@ const translations = {
   template: `
     <section class="panel voice-panel">
 
-      <h2>{{ labels().title }}</h2>
+      <div class="voice-heading">
+        <h2>{{ labels().title }}</h2>
 
-      <p>{{ labels().description }}</p>
-
-      <div
-        class="voice-orb"
-        [class.connected]="voice.status() === 'connected'"
-        [class.speaking]="
-          voice.status() === 'connected' &&
-          voice.mode() === 'speaking'
-        "
-        aria-hidden="true">
-
-        <svg
-          width="36"
-          height="36"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8">
-
-          <rect x="9" y="2" width="6" height="12" rx="3"/>
-          <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
-          <path d="M12 19v3M8 22h8"/>
-
-        </svg>
-
+        <p>{{ labels().description }}</p>
       </div>
 
-      <p class="status" role="status" aria-live="polite">
-        {{ statusLabel() }}
-      </p>
+      <div class="voice-main">
+        <div
+          class="voice-orb"
+          [class.connected]="voice.status() === 'connected'"
+          [class.speaking]="
+            voice.status() === 'connected' &&
+            voice.mode() === 'speaking'
+          "
+          aria-hidden="true">
 
-      @switch (voice.status()) {
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
 
-        @case ('disconnected') {
+            <rect x="9" y="2" width="6" height="12" rx="3"/>
+            <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+            <path d="M12 19v3M8 22h8"/>
 
-          <p class="hint">
-            {{ labels().privacy }}
-          </p>
+          </svg>
 
-          <button
-            type="button"
-            class="primary"
-            (click)="voice.start()">
+        </div>
 
-            {{ labels().start }}
-
-          </button>
-
-        }
-
-        @case ('connecting') {
-
-          <button type="button" disabled>
-            {{ labels().connecting }}
-          </button>
-
-        }
-
-        @case ('connected') {
-
-          <button
-            type="button"
-            class="stop-button"
-            (click)="voice.stop()">
-
-            {{ labels().stop }}
-
-          </button>
-
-        }
-
-        @case ('disconnecting') {
-
-          <button type="button" disabled>
-            {{ labels().disconnecting }}
-          </button>
-
-        }
-      }
+        <p class="status" role="status" aria-live="polite">
+          {{ statusLabel() }}
+        </p>
+      </div>
 
       @if (voice.transcript()) {
 
-        <div class="transcript">
+        <div class="transcript" tabindex="0" role="region" [attr.aria-label]="labels().transcript">
 
           <strong>{{ labels().transcript }}</strong>
 
@@ -167,26 +122,106 @@ const translations = {
 
       }
 
+      <div class="voice-actions">
+        @switch (voice.status()) {
+
+          @case ('disconnected') {
+
+            <p class="hint">
+              {{ labels().privacy }}
+            </p>
+
+            <button
+              type="button"
+              class="primary"
+              (click)="voice.start()">
+
+              {{ labels().start }}
+
+            </button>
+
+          }
+
+          @case ('connecting') {
+
+            <button type="button" disabled>
+              {{ labels().connecting }}
+            </button>
+
+          }
+
+          @case ('connected') {
+
+            <button
+              type="button"
+              class="stop-button"
+              (click)="voice.stop()">
+
+              {{ labels().stop }}
+
+            </button>
+
+          }
+
+          @case ('disconnecting') {
+
+            <button type="button" disabled>
+              {{ labels().disconnecting }}
+            </button>
+
+          }
+        }
+      </div>
+
     </section>
   `,
 
   styles: [`
+    :host {
+      display: block;
+      min-width: 0;
+    }
+
     .voice-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       text-align: center;
+      min-width: 0;
+    }
+
+    .voice-heading, .voice-main, .voice-actions, .error {
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+
+    .voice-heading h2 { margin: 0 0 0.5rem; }
+    .voice-heading p { margin: 0; }
+
+    .voice-main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding-block: 0.75rem;
     }
 
     .voice-orb {
-      width: 90px;
-      height: 90px;
+      width: clamp(4rem, 12vh, 6rem);
+      max-width: 100%;
+      aspect-ratio: 1;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      margin: 20px auto;
       background: var(--bg);
       color: var(--accent);
       border: 2px solid var(--border);
       transition: background 180ms ease;
     }
+
+    .voice-orb svg { width: 42%; height: auto; }
 
     .voice-orb.connected {
       background: #dcfce7;
@@ -201,32 +236,58 @@ const translations = {
 
     .status {
       font-weight: 700;
-      margin-bottom: 16px;
+      margin: 0;
+    }
+
+    .voice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .voice-actions button {
+      width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .hint {
       font-size: 0.9rem;
-      margin: 12px 0;
+      margin: 0;
     }
 
     .stop-button {
-      width: 100%;
       color: #991b1b;
       border-color: #991b1b;
     }
 
     .transcript {
-      margin-top: 16px;
-      padding: 12px;
+      flex: 0 1 auto;
+      min-height: 3rem;
+      max-height: 8rem;
+      overflow: auto;
+      padding: 0.75rem;
       background: var(--bg);
-      border-radius: 8px;
+      border-radius: 0.5rem;
       text-align: left;
       overflow-wrap: anywhere;
     }
 
+    .transcript p { margin: 0.35rem 0 0; }
+
     .error {
       color: #991b1b;
       font-weight: 600;
+      margin: 0;
+    }
+
+    :host-context(.high-contrast) .voice-orb.connected:not(.speaking),
+    :host-context(.high-contrast) .stop-button,
+    :host-context(.high-contrast) .error {
+      color: var(--ink);
+      border-color: var(--border);
+      background: var(--surface);
     }
 
     @keyframes pulse {

@@ -1,128 +1,133 @@
-<form class="panel" (submit)="submit($event)">
-  <h2>{{ a.t("form") }}</h2>
-  <div class="profile-summary">
-    <strong>{{ a.t("savedInterests") }}</strong>
-    <div class="chips">
-      @for (interest of preferences.active().interests; track interest) {
-        <span>{{ a.t(interestLabels[interest]) }}</span>
-      } @empty {
-        <span>{{ a.t("allInterests") }}</span>
-      }
-    </div>
-    <p>{{ a.t("preferencesHint") }}</p>
-    <label class="check"><input type="checkbox" [checked]="allInterests()" (change)="allInterests.set(checked($event))" />{{ a.t("searchAll") }}</label>
-  </div>
-
-  <fieldset class="origin-choice">
-    <legend>{{ a.t("start") }}</legend>
-    <p id="location-hint" role="status">
-      @if (store.resolvingOrigin()) {
-        {{ a.t("originResolving") }}
-      } @else {
-        @if (store.draftOrigin(); as origin) {
-          {{ a.t("originSelected") }}: {{ origin.query }}
-        } @else {
-          {{ a.t("locationHint") }}
-        }
-      }
-    </p>
-    @if (store.originError(); as error) { <p role="alert">{{ a.t(error) }}</p> }
-    <button class="origin-button" type="button" aria-controls="origin-map-host" aria-describedby="location-hint"
-      [disabled]="store.loading() || store.resolvingOrigin()" (click)="pickOrigin()">
-      {{ a.t(store.draftOrigin() ? (store.pickingOrigin() ? 'cancelOrigin' : 'changeOrigin') : 'pickOrigin') }}
-    </button>
-  </fieldset>
-  <label
-    >{{ a.t("date") }}
-    <input
-      type="date"
-      required
-      [value]="date()"
-      (input)="date.set(readInput($event))"
-    />
-  </label>
-  <div class="pair">
-    <label
-      >{{ a.t("from") }}
-      <input
-        type="time"
-        required
-        [value]="start()"
-        (input)="start.set(readInput($event))"
-      />
-    </label>
-    <label
-      >{{ a.t("to") }}
-      <input
-        type="time"
-        required
-        [value]="end()"
-        (input)="end.set(readInput($event))"
-      />
-    </label>
-  </div>
-  <label
-    >{{ a.t("budget") }}
-    <input
-      type="number"
-      min="0"
-      step="0.01"
-      required
-      [value]="budget()"
-      (input)="budget.set(readInput($event))"
-    />
-  </label>
-  <button type="button" (click)="budget.set('0')">0 PLN</button>
-
-  <label class="check">
-    <input type="checkbox" [disabled]="+budget() <= 0" [checked]="+budget() > 0 && allowUnknownPrices()"
-      (change)="allowUnknownPrices.set(checked($event))" />
-    {{ a.t("allowUnknown") }}
-  </label>
-
-  <fieldset>
-    <legend>{{ a.t("transportOptions") }}</legend>
-    <label class="check"><input type="checkbox" [checked]="walkOnly()" (change)="walkOnly.set(checked($event))" />{{ a.t("walkOnly") }}</label>
-    <label class="check">
-      <input type="checkbox" [disabled]="walkOnly()" [checked]="!walkOnly() && carAvailable()" (change)="carAvailable.set(checked($event))" />
-      {{ a.t("carAvailable") }}
-    </label>
-    <label class="check">
-      <input type="checkbox" [checked]="hasTransitPass()" (change)="hasTransitPass.set(checked($event))" />
-      {{ a.t("hasTransitPass") }}
-    </label>
-    <label class="check">
-      <input type="checkbox" [checked]="hasBikeOrScooter()" (change)="hasBikeOrScooter.set(checked($event))" />
-      {{ a.t("hasBikeOrScooter") }}
-    </label>
-    <p>{{ a.t("unsupportedTransport") }}</p>
-  </fieldset>
-
-  <fieldset>
-    <legend>{{ a.t("dayNeeds") }}</legend>
-    @for (need of needs; track need.id) {
-      <label class="check">
-        <input
-          type="checkbox"
-          [checked]="access()[need.id]"
-          (change)="setNeed(need.id, $event)"
-        />
-        {{ a.t(need.label) }}
-      </label>
-    }
-    <label class="check">
-      <input
-        type="checkbox"
-        [checked]="indoor()"
-        (change)="indoor.set(checked($event))"
-      />
-      {{ a.t("indoor") }}
-    </label>
-  </fieldset>
-  @if (invalid()) {
-    <p role="alert">{{ a.t("invalid") }}</p>
-  }
-  <button class="primary" type="submit" [disabled]="store.loading() || store.resolvingOrigin() || !store.draftOrigin() || store.pickingOrigin()">
-    {{ store.loading() ? a.t("loading") : a.t("submit") }}
+<div class="plan-action">
+  <button class="primary plan-trigger" type="button" [disabled]="blocked()" (click)="openWizard()">
+    {{ a.t(store.loading() ? 'loading' : store.resolvingOrigin() ? 'originResolving' : (!store.draftOrigin() || store.pickingOrigin()) ? 'wizardPickPoint' : 'submit') }}
   </button>
-</form>
+</div>
+<dialog #wizard class="plan-wizard" aria-labelledby="wizard-heading">
+  <form (submit)="submit($event)">
+    <div class="wizard-top">
+      <p class="wizard-progress">{{ a.t('wizardStep') }} {{ step() + 1 }} / {{ steps.length }}</p>
+      <button class="wizard-close" type="button" (click)="closeWizard()" [attr.aria-label]="a.t('wizardClose')">×</button>
+    </div>
+    <progress [value]="step() + 1" [max]="steps.length" [attr.aria-label]="a.t('wizardStep')"></progress>
+    <h2 #wizardHeading id="wizard-heading" tabindex="-1" autofocus>{{ a.t(steps[step()]) }}</h2>
+    @switch (step()) {
+      @case (0) {
+        <label
+          >{{ a.t("date") }}
+          <input
+            type="date"
+            required
+            [value]="date()"
+            (input)="date.set(readInput($event))"
+          />
+        </label>
+      }
+      @case (1) {
+        <div class="pair">
+          <label
+            >{{ a.t("from") }}
+            <input
+              type="time"
+              required
+              [value]="start()"
+              (input)="start.set(readInput($event))"
+            />
+          </label>
+          <label
+            >{{ a.t("to") }}
+            <input
+              type="time"
+              required
+              [value]="end()"
+              (input)="end.set(readInput($event))"
+            />
+          </label>
+        </div>
+      }
+      @case (2) {
+        <label
+          >{{ a.t("budget") }}
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            required
+            [value]="budget()"
+            (input)="budget.set(readInput($event))"
+          />
+        </label>
+        <button type="button" (click)="budget.set('0')">0 PLN</button>
+
+        <label class="check">
+          <input type="checkbox" [disabled]="+budget() <= 0" [checked]="+budget() > 0 && allowUnknownPrices()"
+            (change)="allowUnknownPrices.set(checked($event))" />
+          {{ a.t("allowUnknown") }}
+        </label>
+      }
+      @case (3) {
+        <fieldset>
+          <legend>{{ a.t("transportOptions") }}</legend>
+          <label class="check"><input type="checkbox" [checked]="walkOnly()" (change)="walkOnly.set(checked($event))" />{{ a.t("walkOnly") }}</label>
+          <label class="check">
+            <input type="checkbox" [disabled]="walkOnly()" [checked]="!walkOnly() && carAvailable()" (change)="carAvailable.set(checked($event))" />
+            {{ a.t("carAvailable") }}
+          </label>
+          <label class="check">
+            <input type="checkbox" [checked]="hasTransitPass()" (change)="hasTransitPass.set(checked($event))" />
+            {{ a.t("hasTransitPass") }}
+          </label>
+          <label class="check">
+            <input type="checkbox" [checked]="hasBikeOrScooter()" (change)="hasBikeOrScooter.set(checked($event))" />
+            {{ a.t("hasBikeOrScooter") }}
+          </label>
+          <p>{{ a.t("unsupportedTransport") }}</p>
+        </fieldset>
+      }
+      @case (4) {
+        <fieldset>
+          <legend>{{ a.t("dayNeeds") }}</legend>
+          @for (need of needs; track need.id) {
+            <label class="check">
+              <input
+                type="checkbox"
+                [checked]="access()[need.id]"
+                (change)="setNeed(need.id, $event)"
+              />
+              {{ a.t(need.label) }}
+            </label>
+          }
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="indoor()"
+              (change)="indoor.set(checked($event))"
+            />
+            {{ a.t("indoor") }}
+          </label>
+        </fieldset>
+      }
+      @case (5) {
+        <div class="profile-summary">
+          <strong>{{ a.t("savedInterests") }}</strong>
+          <div class="chips">
+            @for (interest of preferences.active().interests; track interest) {
+              <span>{{ a.t(interestLabels[interest]) }}</span>
+            } @empty {
+              <span>{{ a.t("allInterests") }}</span>
+            }
+          </div>
+          <p>{{ a.t("preferencesHint") }}</p>
+          <label class="check"><input type="checkbox" [checked]="allInterests()" (change)="allInterests.set(checked($event))" />{{ a.t("searchAll") }}</label>
+        </div>
+      }
+    }
+    @if (invalid() || !stepValid()) {
+      <p role="alert" class="wizard-error">{{ a.t(step() === 0 ? 'wizardInvalidDate' : step() === 1 ? 'wizardInvalidTime' : step() === 2 ? 'wizardInvalidBudget' : 'invalid') }}</p>
+    }
+    <div class="wizard-actions">
+      <button type="button" (click)="step() === 0 ? closeWizard() : back()">{{ a.t(step() === 0 ? 'wizardClose' : 'back') }}</button>
+      <button class="primary" type="submit" [disabled]="blocked() || !stepValid()">{{ a.t(step() === steps.length - 1 ? 'submit' : 'next') }}</button>
+    </div>
+  </form>
+</dialog>

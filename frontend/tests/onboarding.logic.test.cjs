@@ -6,14 +6,13 @@ if (!build) throw new Error("Use: node scripts/test-onboarding.mjs");
 const {
   PREFERENCES_STORAGE_KEY,
   defaultPreferences,
-  appearancePreset,
   parsePreferences,
   interestsChanged,
 } = require(join(build, "models/user-preferences.model.js"));
 const { readPreferences, writePreferences } = require(
   join(build, "utils/preferences-storage.js"),
 );
-const { buildPlanRequest } = require(join(build, "utils/planner-request.js"));
+const { buildPlanRequest, validPlanDate, validPlanTimeWindow, validPlanBudget } = require(join(build, "utils/planner-request.js"));
 const { toBackendRequest, mapStartLocation } = require(join(build, "utils/plan-request.adapter.js"));
 const { mockPlan } = require(join(build, "services/mock-plan.js"));
 const { words } = require(join(build, "i18n/translations.js"));
@@ -136,19 +135,34 @@ test("unexpected fields are not copied from storage", () => {
   assert.equal("email" in parsed, false);
   assert.equal("admin" in parsed, false);
 });
-test("simple preset increases readability and enables a single column", () => {
-  assert.deepEqual(appearancePreset("simple"), {
-    textSize: "large",
-    highContrast: true,
-    simpleLayout: true,
+test("legacy single-column preference is disabled without losing other settings", () => {
+  const old = { ...defaultPreferences(), language: "en", interests: ["sport"],
+    appearance: { textSize: "large", highContrast: true, simpleLayout: true } };
+  assert.deepEqual(parsePreferences(JSON.stringify(old)), {
+    ...old, appearance: { ...old.appearance, simpleLayout: false },
   });
+});
+test("legacy extra-large text migrates to large without losing preferences", () => {
+  const old = { ...defaultPreferences(), language: "ua", interests: ["muzyka"],
+    appearance: { textSize: "extra-large", highContrast: true, simpleLayout: true } };
+  assert.deepEqual(parsePreferences(JSON.stringify(old)), {
+    ...old, appearance: { textSize: "large", highContrast: true, simpleLayout: false },
+  });
+});
+test("only standard and large text labels remain", () => {
+  assert.equal(words.textStandard[0], "Standardowy (100%)");
+  assert.equal(words.textLarge[0], "Duży (125%)");
+  assert.equal("textExtraLarge" in words, false);
+});
+test("all activities label is explicit in every supported language", () => {
+  assert.deepEqual(words.allInterests, ["Wszystkie aktywności", "All activities", "Усі активності"]);
 });
 test("appearance-only edits do not invalidate a plan", () => {
   const previous = { ...defaultPreferences(), interests: ["sport"] };
   assert.equal(
     interestsChanged(previous, {
       ...previous,
-      appearance: appearancePreset("simple"),
+      appearance: { textSize: "large", highContrast: true, simpleLayout: false },
     }),
     false,
   );
@@ -262,10 +276,10 @@ test("visual preferences are never added to the API contract", () => {
     "transport_preferences",
   ]);
 });
-test("simple appearance does not infer a mobility need", () => {
+test("larger high-contrast appearance does not infer a mobility need", () => {
   const value = {
     ...defaultPreferences(),
-    appearance: appearancePreset("simple"),
+    appearance: { textSize: "large", highContrast: true, simpleLayout: false },
   };
   assert.deepEqual(
     buildPlanRequest(input(), value).user_context.accessibility_needs,
@@ -441,4 +455,21 @@ test('verified district survives map request and backend serialization', () => {
   const origin = mapStartLocation(54.37123456,18.62543219,'Wrzeszcz Dolny');
   const request = buildPlanRequest(input({origin,query:undefined,coordinates:undefined}), defaultPreferences());
   assert.deepEqual(toBackendRequest(request).user_context.start_location,{query:'Wrzeszcz Dolny',lat:54.371235,lng:18.625432});
+});
+
+
+test("wizard validates date before continuing", () => {
+  assert.equal(validPlanDate("2026-12-02"), true);
+  assert.equal(validPlanDate("2026-02-29"), false);
+  assert.equal(validPlanDate(""), false);
+});
+test("wizard validates increasing time window", () => {
+  assert.equal(validPlanTimeWindow("12:00", "20:00"), true);
+  assert.equal(validPlanTimeWindow("20:00", "12:00"), false);
+  assert.equal(validPlanTimeWindow("12:00", "12:00"), false);
+  assert.equal(validPlanTimeWindow("24:00", "23:59"), false);
+});
+test("wizard accepts zero and cents but rejects invalid budgets", () => {
+  for (const value of ["0", "25.50", "0.01"]) assert.equal(validPlanBudget(value), true);
+  for (const value of ["", "-1", "12.345", "Infinity", "abc"]) assert.equal(validPlanBudget(value), false);
 });

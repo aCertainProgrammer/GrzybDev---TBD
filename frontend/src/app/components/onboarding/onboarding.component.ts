@@ -11,10 +11,8 @@ import {
 import { environment } from "../../../environments/environment";
 import { Language } from "../../models/plan.model";
 import {
-  AppearancePreset,
   Interest,
   TextSize,
-  appearancePreset,
 } from "../../models/user-preferences.model";
 import {
   AccessibilityService,
@@ -47,23 +45,9 @@ export class OnboardingComponent {
       label: "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
     },
   ];
-  readonly presets: readonly {
-    id: AppearancePreset;
-    title: TranslationKey;
-    body: TranslationKey;
-  }[] = [
-    { id: "standard", title: "presetStandard", body: "presetStandardBody" },
-    {
-      id: "comfortable",
-      title: "presetComfortable",
-      body: "presetComfortableBody",
-    },
-    { id: "simple", title: "presetSimple", body: "presetSimpleBody" },
-  ];
   readonly sizes: readonly { id: TextSize; label: TranslationKey }[] = [
     { id: "standard", label: "textStandard" },
     { id: "large", label: "textLarge" },
-    { id: "extra-large", label: "textExtraLarge" },
   ];
   readonly interests: readonly { id: Interest; label: TranslationKey }[] = [
     { id: "muzyka", label: "music" },
@@ -87,16 +71,6 @@ export class OnboardingComponent {
         onCleanup(() => clearTimeout(timer));
       }
     });
-  }
-
-  isPreset(id: AppearancePreset): boolean {
-    const current = this.preferences.active().appearance;
-    const preset = appearancePreset(id);
-    return (
-      current.textSize === preset.textSize &&
-      current.highContrast === preset.highContrast &&
-      current.simpleLayout === preset.simpleLayout
-    );
   }
 
   checked(event: Event): boolean {

@@ -26,7 +26,12 @@ import { AccessibilityService } from "../../services/accessibility.service";
     @if (store.canPickOrigin()) {
       <button type="button" class="origin-center" (click)="pickCenter()">{{ a.t('pickMapCenter') }}</button>
     } @else if (!store.resolvingOrigin() && store.draftOrigin()) { <p role="status">{{ a.t('originSelected') }}: {{ store.draftOrigin()?.query }}</p> }
-    @if (store.originError(); as error) { <p>{{ a.t(error) }}</p> }
+    @if (store.draftOrigin()) {
+      <button type="button" class="origin-button" [disabled]="store.loading() || store.resolvingOrigin()" (click)="toggleOrigin()">
+        {{ a.t(store.pickingOrigin() ? 'cancelOrigin' : 'changeOrigin') }}
+      </button>
+    }
+    @if (store.originError(); as error) { <p role="alert">{{ a.t(error) }}</p> }
     <p><a href="https://services3.arcgis.com/rZ8P4EROuRgBtX11/ArcGIS/rest/services/ZREALIZOWANE_PROJEKTY_LINKI/FeatureServer/3" target="_blank" rel="noopener noreferrer">{{ a.t('districtSource') }}</a></p>
   </section>`,
 })
@@ -117,6 +122,12 @@ export class MapComponent implements AfterViewInit, OnDestroy {
     this.observer = new ResizeObserver(() => this.map?.invalidateSize());
     this.observer.observe(this.host().nativeElement);
     this.ready.set(true);
+  }
+  toggleOrigin(): void {
+    if (this.store.loading() || this.store.resolvingOrigin()) return;
+    this.store.pickingOrigin.update(value => !value);
+    this.store.originError.set(null);
+    if (this.store.pickingOrigin()) this.host().nativeElement.focus({ preventScroll: true });
   }
   pickCenter(): void {
     const center = this.map?.getCenter();
