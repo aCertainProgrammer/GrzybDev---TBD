@@ -2,6 +2,7 @@
 .PHONY: start
 
 start: node_modules/.make-installed
+	npm run build
 	npm start
 
 node_modules/.make-installed: package.json package-lock.json
