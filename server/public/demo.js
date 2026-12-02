@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const modes = { walk: 'Pieszo', car: 'Samochód', transit: 'Komunikacja miejska', tram: 'Tramwaj', bus: 'Autobus', rail: 'Pociąg', wait: 'Oczekiwanie' };
+const modes = { walk: 'Pieszo', car: 'Samochód', bicycle: 'Własny rower / hulajnoga', transit: 'Komunikacja miejska', tram: 'Tramwaj', bus: 'Autobus', rail: 'Pociąg', wait: 'Oczekiwanie' };
 const reasons = { unknown_price: 'Brak potwierdzonej ceny', over_budget: 'Przekracza budżet', too_many_transfers: 'Za dużo przesiadek',
   too_much_walking: 'Przekroczony limit chodzenia', car_not_at_origin: 'Samochód niedostępny w punkcie startu',
   accessibility_unverified: 'Dostępność trasy niepotwierdzona', route_has_barriers: 'Potwierdzone bariery na trasie',
@@ -33,7 +33,7 @@ function render(data) {
     for (const item of data.timeline) {
       const description = item.type === 'transit'
         ? `${modes[item.mode] ?? item.mode}${item.line ? ` ${item.line}` : ''}: ${item.from_stop ?? 'brak danych'} -> ${item.to_stop ?? 'brak danych'}`
-        : item.title ?? item.note;
+        : item.type === 'activity' ? `${item.title} · ${item.cost.display}` : item.note;
       list.append(el('li', `${item.start_date_time} - ${item.end_date_time}: ${description}`));
     }
     target.append(list);

@@ -101,15 +101,39 @@ Po zmianie konfiguracji proxy uruchom frontend ponownie.
 
 ## Budżet, dostępność, ograniczenia
 
-Domyślnie trasowanie uwzględnia przejścia i komunikację miejską; backend nie wymaga `car_available` od frontendu. Nieznanych cen biletów nie podstawia jako 0 zł. Bez podanych taryf takie przejazdy mogą być odrzucane na rzecz spacerów. Dla świadomego dopuszczenia nieznanych cen nadal działa opcjonalna flaga kompatybilności:
+Planer dobiera wydarzenia po co najmniej jednym wybranym tagu lub kategorii. Gdy brakuje obu pól, szuka pełnej nazwy zainteresowania w tytule. Przy braku dopasowań zwraca pusty plan. Pusta lista zainteresowań dopuszcza wszystkie kategorie.
 
-```json
-"planner_options": { "allow_unknown_transport_prices": true }
-```
+Przy porównywalnych wydarzeniach planer preferuje znaną cenę i współrzędne. Wydarzenie bez ceny może trafić do planu także przy budżecie 0 zł. Wtedy `cost.amount_pln` ma wartość `null`, a `cost.display` zawiera „Cena nieznana”. Suma znanych kosztów musi mieścić się w budżecie. Pole `summary.has_unknown_prices` sygnalizuje, że rzeczywisty koszt może być wyższy.
 
-Dodaje się ją na poziomie głównym requestu, **obok** `user_context`; nie zmienia publicznego formatu response. Zwrócony koszt jest wówczas niepełny, a `summary.has_unknown_prices` jest ustawiony na `true`. Użytkownik nadal nie ma gwarancji zmieszczenia się w budżecie. Dla budżetu `0 zł` nieznane ceny nie są dopuszczane.
+Gdy brakuje współrzędnych początku lub końca przejazdu, planer może zostawić czas przed wydarzeniem z adnotacją „Dojazd do sprawdzenia”. Czas, koszt i wykonalność takiego dojazdu wymagają potwierdzenia. Jeśli rozpoznana trasa nie mieści się w oknie czasowym albo narusza wymagania, planer ją odrzuca.
 
-Dostępność lokalu i całej trasy są odrębne; nieznane udogodnienia nie są automatycznie uznawane za dostępne. OTP bazuje na rozkładach GTFS i mapie OSM, więc nie dowodzi rzeczywistych opóźnień ani dostępności miejsc w pojeździe. Rzeczywiste daty muszą mieścić się w zakresie pobranego GTFS. Backend nie pobiera pogody i nie generuje planu B.
+Przy dodatnim budżecie planer dopuszcza także trasy z nieznaną taryfą. Aby wymagać wycenionego dojazdu, dodaj obok `user_context` pole `"planner_options": { "allow_unknown_transport_prices": false }`. Przy budżecie 0 zł połączenie z podaną trasą i nieznaną taryfą jest odrzucane.
+
+Dostępność lokalu i całej trasy są odrębne; nieznane udogodnienia nie są automatycznie uznawane za dostępne. OTP bazuje na rozkładach GTFS i mapie OSM, więc nie dowodzi rzeczywistych opóźnień ani dostępności miejsc w pojeździe. Rozkładowe przejazdy wymagają pokrycia daty przez GTFS. Poza zakresem rozkładu planer sprawdza pozostałe dozwolone środki transportu. Backend nie pobiera pogody i nie generuje planu B.
+
+## Powtórki, adresy i wybór transportu
+
+Plan dzienny zawiera maksymalnie jedno kino i jeden escape room. Kolejne terminy konkretnej oferty są alternatywami. Pole `activity_id` oznacza wspólny identyfikator oferty, a `id` lub `event_id` identyfikuje rekord w obrębie domeny wydawcy. Serwer łączy także warianty na podstawie znormalizowanej nazwy, rodzaju i miejsca. Przy wyborze spośród wielu ofert uwzględnia różne rodzaje, godziny, pokrycie zainteresowań, dojazdy i przerwy.
+
+Przy brakującym GPS serwer sprawdza pełny adres w lokalnie wczytanych wydarzeniach, również z innych dni. Następnie dla adresów bez rozstrzygnięcia korzysta domyślnie z usługi GUGiK. Dotyczy to adresu wydarzenia oraz adresu startowego. Na zewnątrz przekazywane są miasto, ulica i numer budynku. Sam adres uliczny bez miasta jest interpretowany w kontekście Gdańska. Można jawnie przekazać miasto w tekście adresu lub w opcjonalnym polu `city`. Niezgodny numer, sprzeczne punkty lokalne lub kilka różnych trafień pozostawiają pozycję nieustaloną. Wyniki są buforowane w pamięci, a równoległe wyszukania tego samego adresu współdzielą zapytanie. Synchroniczny planer offline korzysta z lokalnych dopasowań. [Dokumentacja GUGiK](https://services.gugik.gov.pl/uug/opis.html)
+
+Opcjonalne ustawienia serwera w `.env`:
+
+- `GEOCODER_URL` — pełny adres własnego endpointu wyszukiwania zgodnego z Nominatim, np. `http://localhost:8081/search`, jeżeli taka usługa działa lokalnie. Pomiń zmienną dla GUGiK. Wartość `off` włącza wyłącznie dopasowania lokalne. [Format Search API](https://nominatim.org/release-docs/latest/api/Search/)
+- `LOCAL_TRANSIT_AGENCY_IDS` — identyfikatory operatorów objętych domyślnym biletem miejskim, oddzielone przecinkami. Domyślna konfiguracja aplikacji używa `ZTM:0` dla autobusów i tramwajów. Dopasuj listę do identyfikatorów w swoim grafie OTP.
+
+**Frontend.** Gotowy request do `POST /api/plan` jest w `examples/request.mobility.json`. To dokładny JSON używany w teście HTTP. Gdy użytkownik zostawia wybór automatyczny, pomiń `transport_preferences.modes`. Wyślij flagi `has_transit_pass`, `has_bike_or_scooter` i `car_available` w `user_context`. Planer rozważa spacer i komunikację oraz zadeklarowane pojazdy. Gdy użytkownik wybierze tryby ręcznie, wyślij ich dokładną listę, np. `"transport_preferences":{"modes":["walk"]}` dla „tylko pieszo”. Lista `["walk","transit"]` oznacza jawny wybór tych dwóch trybów. Widok powinien pokazywać `timeline[].mode` w wierszach transportowych. Własny rower i hulajnoga mają wspólny profil `bicycle`.
+
+Własny samochód, rower i hulajnoga kosztują 0 zł w budżecie planu. Użycie pojazdu na następnym odcinku wymaga jego obecności w punkcie wyjazdu. Dla biletu obejmującego wskazanych operatorów prześlij `transport_preferences.transit_pass_agency_ids`; jawna lista zastępuje domyślne pokrycie. Flaga `has_transit_pass: false` wyłącza bilet. Dla przejazdu mieszanego planer uwzględnia cenę nieobjętych odcinków lub oznacza koszt jako nieznany. Przy awarii jednego trybu zwraca wykonalny plan innym dozwolonym środkiem.
+
+## Cenniki miejsc w Gdańsku
+
+Serwer ma lokalną kopię stawek z 2 grudnia 2026 r. dla [Heliosa Metropolia](https://helios.pl/gdansk/kino-helios-metropolia/cennik) i [Escape Time](https://escapetime.pl/cennik). Stosuje je do wydarzeń ze źródła, którym brakuje kwoty. Cena podana przy wydarzeniu ma pierwszeństwo, również gdy wynosi 0 zł. Cenniki nie tworzą terminów seansów ani rezerwacji.
+
+- **Helios Metropolia.** Domyślna wycena zakłada jeden bilet kupowany w kasie w dniu seansu. Dla seansów repertuarowych obowiązują progi zakupu z wyprzedzeniem i SuperWtorek. Rozpoznane cykle specjalne mają własne stawki. Przy seansie 3D planer dolicza okulary, jeśli użytkownik nie zadeklarował własnych.
+- **Escape Time.** Kwota obejmuje całą grę. Serwer rozpoznaje dziesięć pokoi i uwzględnia dzień tygodnia. Domyślna cena w pokojach ze stałą stawką dotyczy grupy 2–5 osób. Szósta osoba kosztuje dodatkowo 40 zł. W pokojach „Ale Cyrk” i „Sala Przesłuchań” bez liczby graczy odpowiedź zawiera warianty w `cost.display`, a `cost.amount_pln` pozostaje puste. Przy ocenie budżetu planer uwzględnia najniższą możliwą cenę tej gry.
+
+Opcjonalne pola w `user_context` pozwalają doprecyzować wycenę. `group_size` oznacza liczbę osób, `booking_date` datę zakupu biletu do kina w formacie YYYY-MM-DD, a `booking_online: true` dolicza 1,50 zł za bilet. `own_3d_glasses: true` oznacza własne okulary dla uczestników. `salon_kultury_card: true` stosuje stawkę z kartą dla uczestników Salonu Kultury. Kwotę oraz warunki wyceny klient odczytuje z dotychczasowych pól `cost.amount_pln` i `cost.display`.
 
 ## Testy
 

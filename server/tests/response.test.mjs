@@ -27,7 +27,7 @@ test('contract: sync plan has exactly the original README keys, including nested
   assertPlanContract(mapped);
   assert.equal(mapped.summary.activities_count,1);
   assert.equal(mapped.summary.estimated_cost_pln,0);
-  assert.equal(mapped.summary.total_duration_minutes,480);
+  assert.equal(mapped.summary.total_duration_minutes,102);
   assert.deepEqual(mapped.weather,result([]).weather);
   assert.equal(mapped.hash,original.hash);
 });

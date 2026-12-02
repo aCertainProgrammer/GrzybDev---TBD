@@ -29,7 +29,7 @@ test('matches the supplied example and maintains API shape', () => {
   const p = buildPlan(sourceRequest,[sourceEvent]);
   assert.equal(p.summary.activities_count,1);
   assert.equal(p.summary.estimated_cost_pln,0);
-  assert.equal(p.summary.total_duration_minutes,480);
+  assert.equal(p.summary.total_duration_minutes,102);
   assert.equal(activities(p)[0].source.url,sourceEvent.source.url);
   assert.equal(activities(p)[0].location.distance_from_start_km,0.3);
   assert.equal('tags' in activities(p)[0],false);
@@ -44,17 +44,18 @@ test('total budget, not budget per activity; alternatives beat greedy expensive 
   assert.equal(p.summary.estimated_cost_pln,50);
   assertTimeline(p);
 });
-test('zero budget rejects unknown and paid events even with opt-in',()=>{
-  const p=buildPlan(req({budget_pln:0}),[event('Nieznane','12:30','13:00',{cost:price(null)}),event('Platne','13:30','14:00',{cost:price(1)}),event('Darmowe','15:00','16:00')],{allowUnknownPrices:true});
-  assert.deepEqual(activities(p).map(x=>x.title),['Darmowe']);
+test('zero budget allows an unpriced activity and excludes a known positive price',()=>{
+  const p=buildPlan(req({budget_pln:0}),[event('Nieznane','12:30','13:00',{cost:price(null)}),event('Platne','13:30','14:00',{cost:price(1)}),event('Darmowe','15:00','16:00')]);
+  assert.deepEqual(activities(p).map(x=>x.title),['Nieznane','Darmowe']);
+  assert.equal(p.summary.has_unknown_prices,true);
 });
-test('unknown price strict default, opt-in flags uncertainty without inventing a price',()=>{
+test('unknown price is shown by default, with a strict opt-out',()=>{
   const e=event('Nieznane','12:30','13:00',{cost:price(null)});
-  assert.equal(buildPlan(sourceRequest,[e]).summary.activities_count,0);
-  const p=buildPlan(sourceRequest,[e],{allowUnknownPrices:true});
+  assert.equal(buildPlan(sourceRequest,[e],{allowUnknownPrices:false}).summary.activities_count,0);
+  const p=buildPlan(sourceRequest,[e]);
   assert.equal(p.summary.has_unknown_prices,true);
   assert.equal(p.summary.estimated_cost_pln,0);
-  assert.equal(activities(p)[0].cost.amount_pln,null);
+  assert.deepEqual(activities(p)[0].cost,{amount_pln:null,display:'Cena nieznana'});
 });
 test('category or tag matching is normalized; unrelated events are excluded',()=>{
   const es=[event('Pasuje','12:30','13:00',{category:'kultura',tags:['MUZYKA']}),event('Nie pasuje','13:30','14:00',{category:'historia',tags:[]})];
@@ -85,9 +86,11 @@ test('a short gap does not allow impossible travel',()=>{
 test('no invented coordinates, links, or invalid dates',()=>{
   const es=[event('No coords','12:30','13:00',{location:{...sourceEvent.location,lat:null,lng:null}}),event('No source','13:00','14:00',{source:{name:'x',url:null}}),event('Bad date','14:00','15:00',{start_date_time:'31.11.2026 14:00'})];
   const p=buildPlan(sourceRequest,es);
-  assert.deepEqual(p.timeline,[]);
-  assert.equal(p.summary.activities_count,0);
-  assert.equal(p.summary.total_duration_minutes,0);
+  assert.deepEqual(activities(p).map(x=>x.title),['No coords']);
+  assert.equal(activities(p)[0].location.distance_from_start_km,null);
+  assert.equal(p.timeline.some(x=>x.type==='transit'),false);
+  assert.match(p.timeline[0].note,/Dojazd do sprawdzenia/);
+  assertTimeline(p);
 });
 test('indoor_only is strict; weather is metadata only',()=>{
   const es=[event('Outdoor','12:30','13:00',{is_indoor:false}),event('Indoor','13:30','14:00',{is_indoor:true}),event('Unknown','14:30','15:00',{is_indoor:null})];
@@ -124,4 +127,34 @@ test('accepts array or envelope',()=>{
   assert.deepEqual(readEvents({Events:[sourceEvent]}),[sourceEvent]);
   assert.deepEqual(readEvents({events:[sourceEvent]}),[sourceEvent]);
   assert.deepEqual(readEvents(sourceEvent),[sourceEvent]);
+});
+
+test('unlabelled titles match a whole interest, and an unrelated activity never fills a gap', () => {
+  const events = [
+    event('Warsztaty ceramiczne', '12:30', '13:00', {category:null, tags:[]}),
+    event('Antywarsztaty', '13:30', '14:00', {category:null, tags:[]}),
+    event('Wystawa', '15:00', '16:00', {category:'sztuka', tags:[]}),
+  ];
+  assert.deepEqual(activities(buildPlan(req({tags:['warsztaty']}),events)).map(x=>x.title), ['Warsztaty ceramiczne']);
+  assert.deepEqual(buildPlan(req({tags:['kino']}),events).timeline, []);
+});
+
+test('known price and coordinates take priority, even before shortlisting and when deduplicating', () => {
+  const complete = event('Zajęcia', '12:30', '13:30');
+  const incomplete = {...complete, cost:{}, location:{...complete.location,lat:null}};
+  const other = event('A', '12:30', '13:30', {cost:{}});
+  for (const feed of [[incomplete,other,complete],[complete,incomplete,other]]) {
+    const plan = buildPlan(sourceRequest,feed,{maxCandidateEvents:1});
+    assert.equal(activities(plan)[0].title,complete.title);
+    assert.deepEqual(activities(plan)[0].cost,complete.cost);
+    assert.equal(activities(plan)[0].location.lat,complete.location.lat);
+  }
+});
+
+test('flexible exhibition slots keep a single visit within the requested window', () => {
+  const exhibit = event('Wystawa ilustracji','10:00','18:00',{category:'wystawa'});
+  const p = buildPlan(req({tags:['wystawa']}),[exhibit]);
+  assert.equal(activities(p).length,1);
+  assert.equal(p.summary.total_duration_minutes,60);
+  assert.equal(activities(p)[0].start_date_time,'01.12.2026 12:00');
 });

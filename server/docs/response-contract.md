@@ -22,8 +22,8 @@ Błędy HTTP nie są poprawnymi planami i mają format `{ "error": "KOD", "messa
 - 404 `NOT_FOUND` — dowolny inny adres, w tym `/`, `/health`, `/api/transport/options`.
 - 405 `METHOD_NOT_ALLOWED` — inna metoda niż POST dla `/api/plan`.
 - 503 `NO_EVENTS_LOADED` — brak **poprawnych** wydarzeń w źródle.
-- 503 `GTFS_DATE_UNAVAILABLE` — znany zakres rozkładu nie obejmuje daty zapytania.
-- 503 `ROUTING_UNAVAILABLE` — problem z dostawcą tras OTP.
+- 503 `GTFS_DATE_UNAVAILABLE` — brak rozkładu na daną datę i brak wykonalnej alternatywy w dozwolonych trybach.
+- 503 `ROUTING_UNAVAILABLE` — awaria OTP uniemożliwiła wyznaczenie planu. Poprawna odpowiedź „brak trasy” może dać pusty plan HTTP 200.
 - 500 `INTERNAL_ERROR` — nieoczekiwany błąd serwera.
 
 Przy danych dla innych dni/braku zgodności z filtrami może być poprawny pusty plan 200. Dla **pustego źródła wydarzeń** nie może.
