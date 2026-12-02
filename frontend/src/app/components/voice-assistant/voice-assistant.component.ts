@@ -4,7 +4,8 @@ import {
   ChangeDetectionStrategy,
   inject,
   computed,
-  OnDestroy
+  OnDestroy,
+  HostListener
 } from '@angular/core';
 
 import { ElevenLabsService } from '../../services/elevenlabs.service';
@@ -24,6 +25,11 @@ const translations = {
     privacy: 'Rozmowa wymaga dostępu do mikrofonu. Głos jest przetwarzany przez ElevenLabs.',
     transcript: 'Ostatnia wypowiedź:',
     error: 'Wystąpił błąd asystenta głosowego.',
+    pushToTalk: 'Push-to-Talk',
+    holdToTalk: 'Trzymaj by mówić',
+    talking: 'Słucham…',
+    muted: 'Mikrofon wyciszony',
+    pttHint: 'Przytrzymaj przycisk lub użyj spacji, gdy przycisk jest aktywny.',
   },
 
   en: {
@@ -39,6 +45,11 @@ const translations = {
     privacy: 'The conversation requires microphone access. Voice is processed by ElevenLabs.',
     transcript: 'Last message:',
     error: 'A voice assistant error occurred.',
+    pushToTalk: 'Push-to-Talk',
+    holdToTalk: 'Hold to speak',
+    talking: 'Listening…',
+    muted: 'Microphone muted',
+    pttHint: 'Hold the button or use the spacebar when the button is focused.',
   },
 
   ua: {
@@ -54,6 +65,11 @@ const translations = {
     privacy: 'Для розмови потрібен доступ до мікрофона. Голос обробляється ElevenLabs.',
     transcript: 'Останнє повідомлення:',
     error: 'Сталася помилка голосового помічника.',
+    pushToTalk: 'Режим Push-to-Talk',
+    holdToTalk: 'Утримуйте, щоб говорити',
+    talking: 'Слухаю…',
+    muted: 'Мікрофон вимкнено',
+    pttHint: 'Утримуйте кнопку або натисніть пробіл, коли кнопка у фокусі.',
   },
 } as const;
 
@@ -79,6 +95,13 @@ const translations = {
             voice.status() === 'connected' &&
             voice.mode() === 'speaking'
           "
+          [class.recording]="voice.isTalking()"
+          [class.muted]="
+            voice.status() === 'connected' &&
+            voice.pushToTalk() &&
+            !voice.isTalking() &&
+            voice.mode() !== 'speaking'
+          "
           aria-hidden="true">
 
           <svg
@@ -92,6 +115,14 @@ const translations = {
             <rect x="9" y="2" width="6" height="12" rx="3"/>
             <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
             <path d="M12 19v3M8 22h8"/>
+
+            @if (
+              voice.status() === 'connected' &&
+              voice.pushToTalk() &&
+              !voice.isTalking()
+            ) {
+              <path d="M3 3l18 18"/>
+            }
 
           </svg>
 
@@ -123,6 +154,7 @@ const translations = {
       }
 
       <div class="voice-actions">
+
         @switch (voice.status()) {
 
           @case ('disconnected') {
@@ -151,6 +183,51 @@ const translations = {
           }
 
           @case ('connected') {
+
+            @if (voice.pushToTalk()) {
+
+              <button
+                type="button"
+                class="ptt-button"
+                [class.recording]="voice.isTalking()"
+                [attr.aria-pressed]="voice.isTalking()"
+                [attr.aria-label]="labels().holdToTalk"
+                (pointerdown)="onTalkPointerDown($event)"
+                (pointerup)="voice.stopTalking()"
+                (pointerleave)="voice.stopTalking()"
+                (pointercancel)="voice.stopTalking()"
+                (lostpointercapture)="voice.stopTalking()"
+                (keydown.space)="$event.preventDefault(); voice.startTalking()"
+                (keyup.space)="$event.preventDefault(); voice.stopTalking()"
+                (keydown.enter)="$event.preventDefault(); voice.startTalking()"
+                (keyup.enter)="$event.preventDefault(); voice.stopTalking()"
+                (contextmenu)="$event.preventDefault()"
+                (blur)="voice.stopTalking()">
+
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true">
+
+                  <rect x="9" y="2" width="6" height="12" rx="3"/>
+                  <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+                  <path d="M12 19v3M8 22h8"/>
+
+                </svg>
+
+                <span>{{ labels().holdToTalk }}</span>
+
+              </button>
+
+              <p class="hint ptt-hint">
+                {{ labels().pttHint }}
+              </p>
+
+            }
 
             <button
               type="button"
@@ -234,6 +311,18 @@ const translations = {
       animation: pulse 1.3s infinite;
     }
 
+    .voice-orb.muted {
+      background: var(--bg);
+      color: var(--ink);
+      animation: none;
+    }
+
+    .voice-orb.recording {
+      background: #166534;
+      color: white;
+      animation: pulse 1.3s infinite;
+    }
+
     .status {
       font-weight: 700;
       margin: 0;
@@ -260,6 +349,63 @@ const translations = {
     .stop-button {
       color: #991b1b;
       border-color: #991b1b;
+    }
+
+    .ptt-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .ptt-toggle input {
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .ptt-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 64px;
+      padding: 1rem;
+      border: 2px solid var(--accent);
+      border-radius: 0.75rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition:
+        background 180ms ease,
+        color 180ms ease;
+    }
+
+    .ptt-button svg {
+      flex-shrink: 0;
+    }
+
+    .ptt-button.recording {
+      background: #166534;
+      border-color: #166534;
+      color: white;
+    }
+
+    .ptt-button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .ptt-hint {
+      margin-bottom: 0.25rem;
     }
 
     .transcript {
@@ -290,6 +436,13 @@ const translations = {
       background: var(--surface);
     }
 
+    :host-context(.high-contrast) .ptt-button.recording,
+    :host-context(.high-contrast) .voice-orb.recording {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
     @keyframes pulse {
       0%, 100% {
         box-shadow: 0 0 0 0 #17665c30;
@@ -301,7 +454,8 @@ const translations = {
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .voice-orb {
+      .voice-orb,
+      .ptt-button {
         animation: none !important;
         transition: none;
       }
@@ -330,16 +484,54 @@ export class VoiceAssistantComponent implements OnDestroy {
         return labels.disconnecting;
 
       case 'connected':
-        return this.voice.mode() === 'speaking'
-          ? labels.speaking
-          : labels.listening;
+        if (this.voice.isTalking()) {
+          return labels.talking;
+        }
+
+        if (this.voice.mode() === 'speaking') {
+          return labels.speaking;
+        }
+
+        if (this.voice.pushToTalk()) {
+          return labels.muted;
+        }
+
+        return labels.listening;
 
       default:
         return labels.ready;
     }
   });
 
+  onTalkPointerDown(event: PointerEvent): void {
+    if (event.button !== 0 || !event.isPrimary) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const button = event.currentTarget as HTMLButtonElement;
+
+    button.focus({ preventScroll: true });
+    button.setPointerCapture(event.pointerId);
+
+    this.voice.startTalking();
+  }
+
+  @HostListener('window:blur')
+  onWindowBlur(): void {
+    this.voice.stopTalking();
+  }
+
+  @HostListener('document:visibilitychange')
+  onVisibilityChange(): void {
+    if (document.hidden) {
+      this.voice.stopTalking();
+    }
+  }
+
   ngOnDestroy(): void {
+    this.voice.stopTalking();
     void this.voice.stop();
   }
 }

@@ -44,108 +44,177 @@ export class ElevenLabsService {
   readonly error = signal<string | null>(null);
   readonly transcript = signal('');
 
-  async start(): Promise<void> {
-    if (this.starting || this.preferences.onboardingOpen() || this.status() !== 'disconnected') {
+  // Push-to-Talk
+  readonly pushToTalk = signal(true);
+  readonly isTalking = signal(false);
+
+  setPushToTalk(enabled: boolean): void {
+    this.pushToTalk.set(enabled);
+    this.isTalking.set(false);
+
+    this.conversation?.setMicMuted(enabled);
+  }
+
+  startTalking(): void {
+    if (
+      this.status() !== 'connected' ||
+      !this.conversation ||
+      !this.pushToTalk() ||
+      this.isTalking()
+    ) {
       return;
     }
 
-    if (!environment.elevenLabsAgentId.trim()) {
-      this.error.set(
-        'Asystent głosowy nie jest skonfigurowany. Uzupełnij AGENT_ID w frontend/.env i uruchom frontend ponownie.'
-      );
-      return;
-    }
+    this.conversation.setMicMuted(false);
+    this.isTalking.set(true);
+  }
 
-    this.starting = true;
-    this.cancelStart = false;
-    this.status.set('connecting');
-    this.error.set(null);
-    this.transcript.set('');
+  stopTalking(): void {
+    this.isTalking.set(false);
 
-    try {
-      const stream =
-        await navigator.mediaDevices.getUserMedia({
-          audio: true,
-        });
-
-      stream.getTracks().forEach(track => track.stop());
-      if (this.cancelStart || this.preferences.onboardingOpen()) {
-        this.status.set('disconnected');
-        return;
-      }
-
-      this.conversation = await Conversation.startSession({
-        agentId: environment.elevenLabsAgentId,
-        connectionType: 'webrtc',
-
-        onDisconnect: () => {
-          this.zone.run(() => {
-            this.conversation = null;
-            this.status.set('disconnected');
-            this.mode.set('listening');
-          });
-        },
-
-        onModeChange: ({ mode }) => {
-          this.zone.run(() => this.mode.set(mode));
-        },
-
-        onMessage: ({ message }) => {
-          this.zone.run(() => this.transcript.set(message));
-        },
-
-        onError: message => {
-          console.error('[ElevenLabs]', message);
-
-          this.zone.run(() =>
-            this.error.set(String(message))
-          );
-        },
-
-        clientTools: {
-          generate_plan: parameters =>
-            this.zone.run(() =>
-              this.generatePlan(parameters)
-            ),
-
-          modify_plan: parameters =>
-            this.zone.run(() =>
-              this.modifyPlan(parameters)
-            ),
-
-          get_current_plan: () =>
-            this.zone.run(() =>
-              this.getCurrentPlan()
-            ),
-
-          set_accessibility_mode: parameters =>
-            this.zone.run(() =>
-              this.setAccessibilityMode(parameters)
-            ),
-        },
-      });
-
-      this.status.set('connected');
-      if (this.cancelStart || this.preferences.onboardingOpen()) {
-        await this.stop();
-      }
-    } catch (error: unknown) {
-      this.conversation = null;
-      this.status.set('disconnected');
-
-      this.error.set(
-        error instanceof Error
-          ? error.message
-          : 'Nie udało się rozpocząć rozmowy.'
-      );
-
-      console.error('[ElevenLabs]', error);
-    } finally {
-      this.starting = false;
+    if (this.pushToTalk()) {
+      this.conversation?.setMicMuted(true);
     }
   }
 
+  async start(): Promise<void> {
+  if (
+    this.starting ||
+    this.preferences.onboardingOpen() ||
+    this.status() !== 'disconnected'
+  ) {
+    return;
+  }
+
+  if (!environment.elevenLabsAgentId.trim()) {
+    this.error.set(
+      'Asystent głosowy nie jest skonfigurowany. Uzupełnij AGENT_ID w frontend/.env i uruchom frontend ponownie.'
+    );
+    return;
+  }
+
+  this.starting = true;
+  this.cancelStart = false;
+  this.status.set('connecting');
+  this.error.set(null);
+  this.transcript.set('');
+  this.isTalking.set(false);
+
+  try {
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio: true,
+      });
+
+    stream.getTracks().forEach(track => track.stop());
+
+    if (this.cancelStart || this.preferences.onboardingOpen()) {
+      this.status.set('disconnected');
+      return;
+    }
+
+    // Selected application language.
+    const language = this.accessibility.language();
+
+    const agentLanguage = {
+      pl: 'pl',
+      en: 'en',
+      ua: 'uk',
+    } as const;
+
+    const firstMessages = {
+      pl: 'Cześć! Jak mogę pomóc Ci zaplanować dzień w Gdańsku?',
+      en: 'Hello! How can I help you plan your day in Gdańsk?',
+      ua: 'Привіт! Як я можу допомогти вам спланувати день у Гданську?',
+    } as const;
+
+    this.conversation = await Conversation.startSession({
+      agentId: environment.elevenLabsAgentId,
+      connectionType: 'webrtc',
+
+      overrides: {
+        agent: {
+          language: agentLanguage[language],
+          firstMessage: firstMessages[language],
+        },
+      },
+
+      onDisconnect: () => {
+        this.zone.run(() => {
+          this.conversation = null;
+          this.status.set('disconnected');
+          this.mode.set('listening');
+          this.isTalking.set(false);
+        });
+      },
+
+      onModeChange: ({ mode }) => {
+        this.zone.run(() => this.mode.set(mode));
+      },
+
+      onMessage: ({ message }) => {
+        this.zone.run(() => this.transcript.set(message));
+      },
+
+      onError: message => {
+        console.error('[ElevenLabs]', message);
+
+        this.zone.run(() =>
+          this.error.set(String(message))
+        );
+      },
+
+      clientTools: {
+        generate_plan: parameters =>
+          this.zone.run(() =>
+            this.generatePlan(parameters)
+          ),
+
+        modify_plan: parameters =>
+          this.zone.run(() =>
+            this.modifyPlan(parameters)
+          ),
+
+        get_current_plan: () =>
+          this.zone.run(() =>
+            this.getCurrentPlan()
+          ),
+
+        set_accessibility_mode: parameters =>
+          this.zone.run(() =>
+            this.setAccessibilityMode(parameters)
+          ),
+      },
+    });
+
+    this.isTalking.set(false);
+    this.conversation.setMicMuted(this.pushToTalk());
+
+    this.status.set('connected');
+
+    if (this.cancelStart || this.preferences.onboardingOpen()) {
+      await this.stop();
+    }
+  } catch (error: unknown) {
+    this.conversation = null;
+    this.status.set('disconnected');
+    this.isTalking.set(false);
+
+    this.error.set(
+      error instanceof Error
+        ? error.message
+        : 'Nie udało się rozpocząć rozmowy.'
+    );
+
+    console.error('[ElevenLabs]', error);
+  } finally {
+    this.starting = false;
+  }
+}
+
   async stop(): Promise<void> {
+    this.stopTalking();
+
     if (this.starting) this.cancelStart = true;
     if (!this.conversation || this.status() === 'disconnecting') {
       return;
@@ -159,6 +228,7 @@ export class ElevenLabsService {
       this.conversation = null;
       this.status.set('disconnected');
       this.mode.set('listening');
+      this.isTalking.set(false);
     } catch (error: unknown) {
       this.status.set('connected');
 
