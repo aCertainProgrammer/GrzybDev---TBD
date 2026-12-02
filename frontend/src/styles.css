@@ -1,14 +1,21 @@
 :root {
   font:
-    100%/1.5 system-ui,
+    100%/1.5 Aptos, "Segoe UI", system-ui,
     sans-serif;
-  --bg: #f0f5f5;
+  --bg: #f2f5fa;
   --surface: #fff;
-  --ink: #18343e;
-  --accent: #17665c;
-  --border: #70858d;
-  --focus: #b44c00;
-  --header: #153e50;
+  --ink: #182e4a;
+  --accent: #245786;
+  --brick: #a71f36;
+  --border: #75899f;
+  --focus: #165aa3;
+  --header: #142e50;
+  --harbour-blue: #1c4e80;
+  --harbour-pale: #eaf1fa;
+  --muted: #465e79;
+  --panel-edge: #c6d3e2;
+  --panel-shadow: 0 4px 18px rgb(20 46 80 / 8%);
+  --heading-font: "Aptos Display", Aptos, "Segoe UI", system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
   color-scheme: light;
@@ -199,7 +206,7 @@ a {
   z-index: 0;
 }
 .number-pin {
-  background: #17665c;
+  background: var(--accent);
   color: #fff;
   border: 2px solid #fff;
   border-radius: 50%;
@@ -208,8 +215,8 @@ a {
   font: bold 16px system-ui;
 }
 .active-pin {
-  background: #b44c00;
-  outline: 3px solid #222;
+  background: var(--header);
+  outline: 3px solid var(--accent);
 }
 .simple-layout .layout,
 .simple-layout .results {
@@ -312,4 +319,223 @@ a {
   :root[data-text-size="large"] .side-column .voice-panel, :root[data-text-size="large"] .side-column .map-panel { height: auto; overflow: visible; }
   :root[data-text-size="large"] .side-column .map-frame { flex: none; }
   :root[data-text-size="large"] .side-column .map { height: 420px; }
+}
+
+
+/* Gdansk visual identity: harbour-blue with restrained brick-red details.
+   Appearance only: the existing grid, sticky panels and dialog sizes stay intact. */
+:root:not(.high-contrast) body {
+  background-image: radial-gradient(ellipse at 10% 0%, #edf4fb 0, transparent 38rem),
+    radial-gradient(ellipse at 100% 0%, #ddeafa 0, transparent 44rem);
+}
+:root:not(.high-contrast) header {
+  background: linear-gradient(110deg, var(--header) 0%, var(--harbour-blue) 100%);
+  box-shadow: inset 0 -2px 0 var(--brick), 0 4px 16px rgb(20 46 80 / 15%);
+}
+header h1, .welcome-bar h1, h2, h3, h4 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+:root:not(.high-contrast) h2,
+:root:not(.high-contrast) .welcome-bar h1 {
+  color: var(--header);
+}
+:root:not(.high-contrast) .welcome-bar h1 {
+  text-decoration: underline;
+  text-decoration-color: var(--brick);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+:root:not(.high-contrast) .panel {
+  border-color: var(--panel-edge);
+  border-radius: 1rem;
+  box-shadow: var(--panel-shadow);
+}
+:root:not(.high-contrast) .voice-panel {
+  box-shadow: inset 0 4px 0 var(--harbour-blue), var(--panel-shadow);
+}
+:root:not(.high-contrast) .map-panel {
+  box-shadow: inset 0 4px 0 var(--harbour-blue), var(--panel-shadow);
+}
+:root:not(.high-contrast) button {
+  font-weight: 600;
+  border-radius: .65rem;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+:root:not(.high-contrast) button:not(.primary):not([aria-pressed="true"]):not(:disabled):hover {
+  background: var(--harbour-pale);
+  border-color: var(--harbour-blue);
+}
+:root:not(.high-contrast) button.primary:not(:disabled),
+:root:not(.high-contrast) button[aria-pressed="true"]:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+:root:not(.high-contrast) button.primary:not(:disabled):hover,
+:root:not(.high-contrast) button[aria-pressed="true"]:not(:disabled):hover {
+  background: #183e64;
+  border-color: #183e64;
+}
+:root:not(.high-contrast) button:disabled {
+  background: #e2e8f0;
+  color: #46566b;
+  border-color: #a1afbf;
+  opacity: 1;
+  box-shadow: none;
+}
+:root:not(.high-contrast) header button:not([aria-pressed="true"]):not(:disabled) {
+  background: transparent;
+  color: #fff;
+  border-color: #b8cce3;
+}
+:root:not(.high-contrast) header button:not([aria-pressed="true"]):not(:disabled):hover {
+  background: #315d89;
+  color: #fff;
+  border-color: #fff;
+}
+:root:not(.high-contrast) header :focus-visible {
+  outline-color: #fff;
+}
+:root:not(.high-contrast) input:not([type="checkbox"]):not([type="radio"]) {
+  border-radius: .65rem;
+  background: #fbfcfe;
+}
+:root:not(.high-contrast) a {
+  color: var(--harbour-blue);
+  text-underline-offset: .18em;
+}
+:root:not(.high-contrast) .notice {
+  background: var(--harbour-pale);
+  border-color: var(--harbour-blue);
+  border-radius: .65rem;
+}
+:root:not(.high-contrast) .chips span {
+  background: var(--harbour-pale);
+  color: var(--header);
+  border-color: var(--panel-edge);
+  border-radius: .55rem;
+}
+:root:not(.high-contrast) app-onboarding .stepper button {
+  border-radius: 0;
+  background: transparent;
+}
+:root:not(.high-contrast) app-onboarding .stepper button[aria-current="step"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+:root:not(.high-contrast) app-onboarding .stepper button[aria-current="step"] span {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+:root:not(.high-contrast) app-onboarding .interest-card,
+:root:not(.high-contrast) app-onboarding .choice-option {
+  border-radius: .75rem;
+}
+:root:not(.high-contrast) app-onboarding .interest-card:has(input:checked),
+:root:not(.high-contrast) app-onboarding .choice-option:has(input:checked) {
+  background: var(--harbour-pale);
+}
+:root:not(.high-contrast) app-onboarding .reading-preview {
+  background: var(--harbour-pale);
+  border-radius: .55rem;
+}
+:root:not(.high-contrast) app-planner-form .plan-wizard {
+  border-color: var(--panel-edge);
+  border-radius: 1rem;
+  box-shadow: inset 0 4px 0 var(--accent), 0 20px 60px rgb(20 46 80 / 26%);
+}
+:root:not(.high-contrast) app-planner-form .plan-wizard::backdrop {
+  background: rgb(20 46 80 / 68%);
+}
+:root:not(.high-contrast) app-planner-form .wizard-progress {
+  color: var(--harbour-blue);
+}
+:root:not(.high-contrast) app-timeline .roadmap {
+  --rail-line: #8da7c3;
+}
+:root:not(.high-contrast) app-timeline .roadmap-summary {
+  border-top-color: var(--harbour-blue);
+}
+:root:not(.high-contrast) app-timeline .summary-grid > div {
+  background: var(--harbour-pale);
+  color: var(--header);
+}
+:root:not(.high-contrast) app-timeline .roadmap-stop.transit {
+  --stop-accent: var(--harbour-blue);
+}
+:root:not(.high-contrast) app-timeline .roadmap-stop.break {
+  --stop-accent: #465e79;
+}
+:root:not(.high-contrast) app-timeline .stop-card {
+  border-top-color: var(--panel-edge);
+  border-right-color: var(--panel-edge);
+  border-bottom-color: var(--panel-edge);
+  border-radius: .85rem;
+  box-shadow: var(--panel-shadow);
+}
+:root:not(.high-contrast) app-timeline .break .stop-card {
+  background: var(--harbour-pale);
+  box-shadow: none;
+}
+:root:not(.high-contrast) app-timeline .stop-card .category {
+  letter-spacing: .035em;
+}
+:root:not(.high-contrast) app-timeline .stop-details summary {
+  color: var(--harbour-blue);
+}
+:root:not(.high-contrast) .map-frame {
+  border-radius: .75rem;
+}
+:root:not(.high-contrast) .map {
+  border-radius: .75rem;
+  box-shadow: 0 0 0 1px var(--panel-edge);
+}
+.number-pin {
+  background: var(--accent);
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+.active-pin {
+  background: var(--header);
+  outline-color: var(--accent);
+}
+:root:not(.high-contrast) .number-pin {
+  box-shadow: 0 2px 6px rgb(20 46 80 / 35%);
+}
+:root:not(.high-contrast) app-voice-assistant .voice-orb:not(.connected) {
+  background: radial-gradient(circle at 35% 25%, #fff, var(--harbour-pale));
+  color: var(--harbour-blue);
+  border-color: var(--harbour-blue);
+  box-shadow: 0 0 0 7px rgb(28 78 128 / 8%);
+}
+:root:not(.high-contrast) app-voice-assistant .voice-orb.connected:not(.speaking) {
+  background: var(--harbour-pale);
+  color: var(--harbour-blue);
+  border-color: var(--harbour-blue);
+}
+:root:not(.high-contrast) app-voice-assistant .voice-orb.speaking {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  animation-name: gdansk-voice-pulse;
+}
+@keyframes gdansk-voice-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(36 87 134 / 22%); }
+  50% { box-shadow: 0 0 0 12px rgb(36 87 134 / 8%); }
+}
+:root:not(.high-contrast) app-voice-assistant .hint,
+:root:not(.high-contrast) .privacy-note {
+  color: var(--muted);
+}
+:root.high-contrast {
+  --heading-font: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+:root.high-contrast h1, :root.high-contrast h2, :root.high-contrast h3, :root.high-contrast h4 { letter-spacing: normal; }
+:root.high-contrast .number-pin { background: #000; color: #fff; }
+:root.high-contrast .active-pin { background: #003c31; outline-color: #000; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.high-contrast) button { transition: none; }
+  :root:not(.high-contrast) app-voice-assistant .voice-orb { animation: none !important; }
 }
