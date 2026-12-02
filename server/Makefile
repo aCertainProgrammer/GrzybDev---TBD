@@ -2,6 +2,7 @@
 .PHONY: start
 
 start: node_modules/.make-installed
+	cp .env.example .env
 	npm start
 
 node_modules/.make-installed: package.json package-lock.json
