@@ -2,7 +2,7 @@
 
 ## 1. Nasze funkcjonalności
 
-* **Wybieranie miejsca startowego na podstawie mapy** – Dla użytokwników starszych lub osób, które nie pochodzą z Gdańska nawigowanie po nazwach ulic może sprawiać trudność, wybranie punktu początkowego jest prostrze.
+* **Wybieranie miejsca startowego na podstawie mapy** – Dla użytkowników starszych lub osób, które nie pochodzą z Gdańska nawigowanie po nazwach ulic może sprawiać trudność, wybranie punktu początkowego jest prostsze.
 * **Głosowy asystent planu** – Dla osób niewidomych, pomaga ułożyć i przeczytać plan 
 * **Opcja wysokiego kontrastu** – Dla użytkowników niedowidzących, pozwala przeczytać plan
 * **Wybór języka** – Dla osób, które nie posługują się językiem polskim
@@ -21,7 +21,7 @@ Wszystkie propozycje pochodzą z prawdziwych, aktualnych źródeł (każde wydar
 
 ## 3. Jak uruchomić projekt
 
-### Wywołwyanie moudłów
+### Wywołwyanie modułów
 
 * W głównym katalogu projektu należy wywołać
 
